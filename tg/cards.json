@@ -216,16 +216,16 @@
    ]
   },
   {
-   "id": "bike-apollo-m5-300-efi",
+   "id": "bike-apollo-f4-300-yb300h",
    "kind": "bike",
    "brand": "Apollo",
-   "name": "M5 300 EFI",
-   "photo": "img/bikes/apollo-m5-300-efi.webp",
+   "name": "F4 300 (YB300H)",
+   "photo": "img/bikes/apollo-f4-300-yb300h.webp",
    "chips": [
     "Эндуро",
-    "ZS175FMN PR5 EFI",
-    "276 см³",
-    "25 л.с."
+    "LX176FMN (YB300H)",
+    "286 см³",
+    "24.5 л.с."
    ]
   },
   {
@@ -623,16 +623,16 @@
    ]
   },
   {
-   "id": "bike-irbis-ttr125r",
+   "id": "bike-husqvarna-norden-901",
    "kind": "bike",
-   "brand": "Irbis",
-   "name": "TTR125R",
-   "photo": "img/bikes/irbis-ttr125r.webp",
+   "brand": "Husqvarna",
+   "name": "Norden 901",
+   "photo": "img/bikes/husqvarna-norden-901.webp",
    "chips": [
-    "Питбайк",
-    "1P54FMI",
-    "124 см³",
-    "8.6 л.с."
+    "Тур-эндуро",
+    "LC8c 890",
+    "889 см³",
+    "105 л.с."
    ]
   },
   {
@@ -647,6 +647,43 @@
    "area": "gen"
   },
   {
+   "id": "bike-hyosung-gt250r",
+   "kind": "bike",
+   "brand": "Hyosung",
+   "name": "GT250R",
+   "photo": "img/bikes/hyosung-gt250r.webp",
+   "chips": [
+    "Спорт",
+    "Hyosung 250 V2 (карб.)",
+    "249 см³",
+    "28 л.с."
+   ]
+  },
+  {
+   "id": "bike-irbis-ttr125r",
+   "kind": "bike",
+   "brand": "Irbis",
+   "name": "TTR125R",
+   "photo": "img/bikes/irbis-ttr125r.webp",
+   "chips": [
+    "Питбайк",
+    "1P54FMI",
+    "124 см³",
+    "8.6 л.с."
+   ]
+  },
+  {
+   "id": "tip-pads",
+   "kind": "tip",
+   "title": "Замена тормозных колодок",
+   "meta": [
+    "30 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "pads"
+  },
+  {
    "id": "bike-jhl-h6-ybs300",
    "kind": "bike",
    "brand": "JHL",
@@ -657,6 +694,43 @@
     "LX176MN",
     "295 см³",
     "29 л.с."
+   ]
+  },
+  {
+   "id": "bike-jawa-250-559",
+   "kind": "bike",
+   "brand": "Jawa",
+   "name": "250 559",
+   "photo": "img/bikes/jawa-250-559.webp",
+   "chips": [
+    "Классика",
+    "Jawa 250",
+    "248 см³",
+    "14 л.с."
+   ]
+  },
+  {
+   "id": "tip-coolant",
+   "kind": "tip",
+   "title": "Замена антифриза",
+   "meta": [
+    "40 мин",
+    "средне"
+   ],
+   "only": "для моторов с жидкостным охлаждением",
+   "area": "cooling"
+  },
+  {
+   "id": "bike-kawasaki-kdx200",
+   "kind": "bike",
+   "brand": "Kawasaki",
+   "name": "KDX200",
+   "photo": "img/bikes/kawasaki-kdx200.webp",
+   "chips": [
+    "Кросс-эндуро",
+    "KDX200",
+    "198 см³",
+    "32 л.с."
    ]
   },
   {
@@ -673,15 +747,15 @@
    ]
   },
   {
-   "id": "tip-pads",
+   "id": "tip-used-check",
    "kind": "tip",
-   "title": "Замена тормозных колодок",
+   "title": "Осмотр б/у мотоцикла перед покупкой",
    "meta": [
-    "30 мин",
+    "1 ч",
     "просто"
    ],
    "only": "",
-   "area": "pads"
+   "area": "compression"
   },
   {
    "id": "bike-kove-450-rally-ex",
@@ -697,6 +771,43 @@
    ]
   },
   {
+   "id": "bike-osaka-008-300",
+   "kind": "bike",
+   "brand": "Osaka",
+   "name": "008 300",
+   "photo": "img/bikes/osaka-008-300.webp",
+   "chips": [
+    "Эндуро",
+    "ZS175FMM",
+    "276 см³",
+    "25 л.с."
+   ]
+  },
+  {
+   "id": "tip-wheelbearings",
+   "kind": "tip",
+   "title": "Замена подшипников колеса",
+   "meta": [
+    "1 ч",
+    "средне"
+   ],
+   "only": "",
+   "area": "wheelbearings"
+  },
+  {
+   "id": "bike-pwr-fs250",
+   "kind": "bike",
+   "brand": "PWR",
+   "name": "FS250",
+   "photo": "img/bikes/pwr-fs250.webp",
+   "chips": [
+    "Эндуро",
+    "ZS172FMM-3A",
+    "249 см³",
+    "23 л.с."
+   ]
+  },
+  {
    "id": "bike-pitonmoto-mx8-edge-nb300",
    "kind": "bike",
    "brand": "Pitonmoto",
@@ -708,17 +819,6 @@
     "280 см³",
     "26 л.с."
    ]
-  },
-  {
-   "id": "tip-coolant",
-   "kind": "tip",
-   "title": "Замена антифриза",
-   "meta": [
-    "40 мин",
-    "средне"
-   ],
-   "only": "для моторов с жидкостным охлаждением",
-   "area": "cooling"
   },
   {
    "id": "bike-promax-blackout-nb300",
@@ -747,15 +847,15 @@
    ]
   },
   {
-   "id": "tip-used-check",
+   "id": "tip-oil-level",
    "kind": "tip",
-   "title": "Осмотр б/у мотоцикла перед покупкой",
+   "title": "Как правильно проверить уровень масла",
    "meta": [
-    "1 ч",
+    "10 мин",
     "просто"
    ],
    "only": "",
-   "area": "compression"
+   "area": "oil"
   },
   {
    "id": "bike-roliz-sport-005",
@@ -784,15 +884,28 @@
    ]
   },
   {
-   "id": "tip-wheelbearings",
+   "id": "tip-gripheat-install",
    "kind": "tip",
-   "title": "Замена подшипников колеса",
+   "title": "Установка подогрева ручек",
    "meta": [
-    "1 ч",
+    "1.5–2 ч",
     "средне"
    ],
    "only": "",
-   "area": "wheelbearings"
+   "area": "gen"
+  },
+  {
+   "id": "bike-sanchez-fury-nb300",
+   "kind": "bike",
+   "brand": "Sanchez",
+   "name": "Fury NB300",
+   "photo": "img/bikes/sanchez-fury-nb300.webp",
+   "chips": [
+    "Эндуро",
+    "ZS174MN-5",
+    "280 см³",
+    "26 л.с."
+   ]
   },
   {
    "id": "bike-sharmax-powermax-300-air",
@@ -806,6 +919,17 @@
     "271 см³",
     "26 л.с."
    ]
+  },
+  {
+   "id": "tip-steering-bearings",
+   "kind": "tip",
+   "title": "Замена подшипников рулевой колонки",
+   "meta": [
+    "2–3 ч",
+    "сложно"
+   ],
+   "only": "",
+   "area": "steering-bearings"
   },
   {
    "id": "bike-stels-enduro-250",
@@ -834,6 +958,17 @@
    ]
   },
   {
+   "id": "tip-charging",
+   "kind": "tip",
+   "title": "Проверка зарядки",
+   "meta": [
+    "30 мин",
+    "средне"
+   ],
+   "only": "",
+   "area": "gen"
+  },
+  {
    "id": "bike-ycf-bigy-125-mx",
    "kind": "bike",
    "brand": "YCF",
@@ -845,17 +980,6 @@
     "124 см³",
     "8.6 л.с."
    ]
-  },
-  {
-   "id": "tip-oil-level",
-   "kind": "tip",
-   "title": "Как правильно проверить уровень масла",
-   "meta": [
-    "10 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "oil"
   },
   {
    "id": "bike-zuumav-k6-300",
@@ -871,6 +995,17 @@
    ]
   },
   {
+   "id": "tip-carb-float",
+   "kind": "tip",
+   "title": "Карбюратор: уровень поплавка",
+   "meta": [
+    "40 мин",
+    "средне"
+   ],
+   "only": "для карбюраторных моторов",
+   "area": "carb"
+  },
+  {
    "id": "bike-motoland-xt250-hs",
    "kind": "bike",
    "brand": "Motoland",
@@ -882,17 +1017,6 @@
     "249 см³",
     "23 л.с."
    ]
-  },
-  {
-   "id": "tip-gripheat-install",
-   "kind": "tip",
-   "title": "Установка подогрева ручек",
-   "meta": [
-    "1.5–2 ч",
-    "средне"
-   ],
-   "only": "",
-   "area": "gen"
   },
   {
    "id": "bike-kayo-k1-300",
@@ -908,6 +1032,17 @@
    ]
   },
   {
+   "id": "tip-fork-oil",
+   "kind": "tip",
+   "title": "Замена масла в вилке",
+   "meta": [
+    "1.5 ч",
+    "средне"
+   ],
+   "only": "",
+   "area": "fork"
+  },
+  {
    "id": "bike-regulmoto-athlete-300",
    "kind": "bike",
    "brand": "Regulmoto",
@@ -919,17 +1054,6 @@
     "271 см³",
     "26 л.с."
    ]
-  },
-  {
-   "id": "tip-steering-bearings",
-   "kind": "tip",
-   "title": "Замена подшипников рулевой колонки",
-   "meta": [
-    "2–3 ч",
-    "сложно"
-   ],
-   "only": "",
-   "area": "steering-bearings"
   },
   {
    "id": "bike-avantis-enduro-250-carb-ars",
@@ -945,6 +1069,17 @@
    ]
   },
   {
+   "id": "tip-coil-test",
+   "kind": "tip",
+   "title": "Проверка зажигания мультиметром",
+   "meta": [
+    "30 мин",
+    "средне"
+   ],
+   "only": "",
+   "area": "spark"
+  },
+  {
    "id": "bike-progasi-endurance-300",
    "kind": "bike",
    "brand": "Progasi",
@@ -956,17 +1091,6 @@
     "280 см³",
     "31 л.с."
    ]
-  },
-  {
-   "id": "tip-charging",
-   "kind": "tip",
-   "title": "Проверка зарядки",
-   "meta": [
-    "30 мин",
-    "средне"
-   ],
-   "only": "",
-   "area": "gen"
   },
   {
    "id": "bike-bse-ph10-125",
@@ -982,6 +1106,17 @@
    ]
   },
   {
+   "id": "tip-led-install",
+   "kind": "tip",
+   "title": "Установка LED-фары",
+   "meta": [
+    "40 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "gen"
+  },
+  {
    "id": "bike-racer-enduro-rc250gy-c2",
    "kind": "bike",
    "brand": "Racer",
@@ -995,28 +1130,28 @@
    ]
   },
   {
-   "id": "tip-carb-float",
-   "kind": "tip",
-   "title": "Карбюратор: уровень поплавка",
-   "meta": [
-    "40 мин",
-    "средне"
-   ],
-   "only": "для карбюраторных моторов",
-   "area": "carb"
-  },
-  {
-   "id": "bike-apollo-rxf-freeride-125",
+   "id": "bike-apollo-f5-300-175fmm",
    "kind": "bike",
    "brand": "Apollo",
-   "name": "RXF Freeride 125",
-   "photo": "img/bikes/apollo-rxf-freeride-125.webp",
+   "name": "F5 300 (175FMM)",
+   "photo": "img/bikes/apollo-f5-300-175fmm.webp",
    "chips": [
-    "Питбайк",
-    "1P54FMI",
-    "124 см³",
-    "8.6 л.с."
+    "Эндуро",
+    "ZS175FMM",
+    "276 см³",
+    "25 л.с."
    ]
+  },
+  {
+   "id": "tip-sprocket-change",
+   "kind": "tip",
+   "title": "Замена звёзд и подбор передаточного",
+   "meta": [
+    "1 ч",
+    "просто"
+   ],
+   "only": "",
+   "area": "gearbox"
   },
   {
    "id": "bike-aprilia-dorsoduro-1200",
@@ -1032,17 +1167,6 @@
    ]
   },
   {
-   "id": "tip-fork-oil",
-   "kind": "tip",
-   "title": "Замена масла в вилке",
-   "meta": [
-    "1.5 ч",
-    "средне"
-   ],
-   "only": "",
-   "area": "fork"
-  },
-  {
    "id": "bike-ataki-s004-300",
    "kind": "bike",
    "brand": "Ataki",
@@ -1054,6 +1178,17 @@
     "271 см³",
     "26 л.с."
    ]
+  },
+  {
+   "id": "tip-clutch-cable",
+   "kind": "tip",
+   "title": "Регулировка троса сцепления",
+   "meta": [
+    "10 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "clutch"
   },
   {
    "id": "bike-bmw-f-700-gs",
@@ -1069,17 +1204,6 @@
    ]
   },
   {
-   "id": "tip-coil-test",
-   "kind": "tip",
-   "title": "Проверка зажигания мультиметром",
-   "meta": [
-    "30 мин",
-    "средне"
-   ],
-   "only": "",
-   "area": "spark"
-  },
-  {
    "id": "bike-brz-x5-pr300",
    "kind": "bike",
    "brand": "BRZ",
@@ -1091,6 +1215,17 @@
     "271 см³",
     "26 л.с."
    ]
+  },
+  {
+   "id": "tip-piston2t",
+   "kind": "tip",
+   "title": "Замена поршня 2T",
+   "meta": [
+    "2–3 ч",
+    "сложно"
+   ],
+   "only": "для двухтактников",
+   "area": "cyl"
   },
   {
    "id": "bike-bajaj-dominar-400",
@@ -1106,17 +1241,6 @@
    ]
   },
   {
-   "id": "tip-led-install",
-   "kind": "tip",
-   "title": "Установка LED-фары",
-   "meta": [
-    "40 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "gen"
-  },
-  {
    "id": "bike-benelli-bn-125",
    "kind": "bike",
    "brand": "Benelli",
@@ -1128,6 +1252,17 @@
     "125 см³",
     "11 л.с."
    ]
+  },
+  {
+   "id": "tip-filter-install",
+   "kind": "tip",
+   "title": "Установка фильтра нулевого сопротивления",
+   "meta": [
+    "40 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "carb"
   },
   {
    "id": "bike-beta-rr-200-2t",
@@ -1143,17 +1278,6 @@
    ]
   },
   {
-   "id": "tip-sprocket-change",
-   "kind": "tip",
-   "title": "Замена звёзд и подбор передаточного",
-   "meta": [
-    "1 ч",
-    "просто"
-   ],
-   "only": "",
-   "area": "gearbox"
-  },
-  {
    "id": "bike-buell-xb12s-lightning",
    "kind": "bike",
    "brand": "Buell",
@@ -1165,6 +1289,17 @@
     "1202 см³",
     "103 л.с."
    ]
+  },
+  {
+   "id": "tip-valves-dohc",
+   "kind": "tip",
+   "title": "Проверка клапанов (DOHC, шайбы)",
+   "meta": [
+    "2–4 ч",
+    "сложно"
+   ],
+   "only": "",
+   "area": "head"
   },
   {
    "id": "bike-cagiva-navigator-1000",
@@ -1180,17 +1315,6 @@
    ]
   },
   {
-   "id": "tip-clutch-cable",
-   "kind": "tip",
-   "title": "Регулировка троса сцепления",
-   "meta": [
-    "10 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "clutch"
-  },
-  {
    "id": "bike-darex-timer-300",
    "kind": "bike",
    "brand": "Darex",
@@ -1202,6 +1326,17 @@
     "276 см³",
     "25 л.с."
    ]
+  },
+  {
+   "id": "tip-ground-check",
+   "kind": "tip",
+   "title": "Проверка масс и падения напряжения",
+   "meta": [
+    "40 мин",
+    "средне"
+   ],
+   "only": "",
+   "area": "gen"
   },
   {
    "id": "bike-ducati-748",
@@ -1217,17 +1352,6 @@
    ]
   },
   {
-   "id": "tip-piston2t",
-   "kind": "tip",
-   "title": "Замена поршня 2T",
-   "meta": [
-    "2–3 ч",
-    "сложно"
-   ],
-   "only": "для двухтактников",
-   "area": "cyl"
-  },
-  {
    "id": "bike-gr-gr2-300-pro",
    "kind": "bike",
    "brand": "GR",
@@ -1237,130 +1361,6 @@
     "Эндуро",
     "ZS174MN-5",
     "280 см³",
-    "26 л.с."
-   ]
-  },
-  {
-   "id": "bike-gr8-t300l-rr",
-   "kind": "bike",
-   "brand": "GR8",
-   "name": "T300L RR",
-   "photo": "img/bikes/gr8-t300l-rr.webp",
-   "chips": [
-    "Кросс-эндуро",
-    "2T 300",
-    "293 см³",
-    "44 л.с."
-   ]
-  },
-  {
-   "id": "tip-filter-install",
-   "kind": "tip",
-   "title": "Установка фильтра нулевого сопротивления",
-   "meta": [
-    "40 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "carb"
-  },
-  {
-   "id": "bike-gasgas-ec-200",
-   "kind": "bike",
-   "brand": "GasGas",
-   "name": "EC 200",
-   "photo": "img/bikes/gasgas-ec-200.webp",
-   "chips": [
-    "Кросс-эндуро",
-    "GasGas EC 200 2T",
-    "199 см³",
-    "38 л.с."
-   ]
-  },
-  {
-   "id": "bike-harley-davidson-dyna-super-glide",
-   "kind": "bike",
-   "brand": "Harley-Davidson",
-   "name": "Dyna Super Glide",
-   "photo": "img/bikes/harley-davidson-dyna-super-glide.webp",
-   "chips": [
-    "Чоппер",
-    "Evolution 1340",
-    "1340 см³",
-    "63 л.с."
-   ]
-  },
-  {
-   "id": "tip-valves-dohc",
-   "kind": "tip",
-   "title": "Проверка клапанов (DOHC, шайбы)",
-   "meta": [
-    "2–4 ч",
-    "сложно"
-   ],
-   "only": "",
-   "area": "head"
-  },
-  {
-   "id": "bike-hasky-f6-racing",
-   "kind": "bike",
-   "brand": "Hasky",
-   "name": "F6 Racing",
-   "photo": "img/bikes/hasky-f6-racing.webp",
-   "chips": [
-    "Эндуро",
-    "ZS PR300",
-    "271 см³",
-    "25 л.с."
-   ]
-  },
-  {
-   "id": "bike-honda-cb1000-hornet",
-   "kind": "bike",
-   "brand": "Honda",
-   "name": "CB1000 Hornet",
-   "photo": "img/bikes/honda-cb1000-hornet.webp",
-   "chips": [
-    "Нейкед",
-    "SC77E",
-    "999 см³",
-    "152 л.с."
-   ]
-  },
-  {
-   "id": "tip-ground-check",
-   "kind": "tip",
-   "title": "Проверка масс и падения напряжения",
-   "meta": [
-    "40 мин",
-    "средне"
-   ],
-   "only": "",
-   "area": "gen"
-  },
-  {
-   "id": "bike-irbis-ttr150",
-   "kind": "bike",
-   "brand": "Irbis",
-   "name": "TTR150",
-   "photo": "img/bikes/irbis-ttr150.webp",
-   "chips": [
-    "Питбайк",
-    "1P60FMK",
-    "156 см³",
-    "14 л.с."
-   ]
-  },
-  {
-   "id": "bike-jhl-lx3-pr300",
-   "kind": "bike",
-   "brand": "JHL",
-   "name": "LX3 PR300",
-   "photo": "img/bikes/jhl-lx3-pr300.webp",
-   "chips": [
-    "Эндуро",
-    "ZS PR300",
-    "271 см³",
     "26 л.с."
    ]
   },
@@ -1376,6 +1376,204 @@
    "area": "carb"
   },
   {
+   "id": "bike-gr8-t300l-rr",
+   "kind": "bike",
+   "brand": "GR8",
+   "name": "T300L RR",
+   "photo": "img/bikes/gr8-t300l-rr.webp",
+   "chips": [
+    "Кросс-эндуро",
+    "2T 300",
+    "293 см³",
+    "44 л.с."
+   ]
+  },
+  {
+   "id": "bike-gasgas-ec-200",
+   "kind": "bike",
+   "brand": "GasGas",
+   "name": "EC 200",
+   "photo": "img/bikes/gasgas-ec-200.webp",
+   "chips": [
+    "Кросс-эндуро",
+    "GasGas EC 200 2T",
+    "199 см³",
+    "38 л.с."
+   ]
+  },
+  {
+   "id": "tip-regulator-replace",
+   "kind": "tip",
+   "title": "Замена реле-регулятора",
+   "meta": [
+    "30 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "gen"
+  },
+  {
+   "id": "bike-harley-davidson-dyna-super-glide",
+   "kind": "bike",
+   "brand": "Harley-Davidson",
+   "name": "Dyna Super Glide",
+   "photo": "img/bikes/harley-davidson-dyna-super-glide.webp",
+   "chips": [
+    "Чоппер",
+    "Evolution 1340",
+    "1340 см³",
+    "63 л.с."
+   ]
+  },
+  {
+   "id": "bike-hasky-f6-racing",
+   "kind": "bike",
+   "brand": "Hasky",
+   "name": "F6 Racing",
+   "photo": "img/bikes/hasky-f6-racing.webp",
+   "chips": [
+    "Эндуро",
+    "ZS PR300",
+    "271 см³",
+    "25 л.с."
+   ]
+  },
+  {
+   "id": "tip-hourmeter-install",
+   "kind": "tip",
+   "title": "Установка счётчика моточасов",
+   "meta": [
+    "30 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "spark"
+  },
+  {
+   "id": "bike-honda-cb1000-hornet",
+   "kind": "bike",
+   "brand": "Honda",
+   "name": "CB1000 Hornet",
+   "photo": "img/bikes/honda-cb1000-hornet.webp",
+   "chips": [
+    "Нейкед",
+    "SC77E",
+    "999 см³",
+    "152 л.с."
+   ]
+  },
+  {
+   "id": "bike-husqvarna-nuda-900",
+   "kind": "bike",
+   "brand": "Husqvarna",
+   "name": "Nuda 900",
+   "photo": "img/bikes/husqvarna-nuda-900.webp",
+   "chips": [
+    "Нейкед",
+    "Nuda 898",
+    "898 см³",
+    "105 л.с."
+   ]
+  },
+  {
+   "id": "tip-rings-gap",
+   "kind": "tip",
+   "title": "Кольца: зазор в замке и правильная установка",
+   "meta": [
+    "30 мин",
+    "средне"
+   ],
+   "only": "",
+   "area": "cyl"
+  },
+  {
+   "id": "bike-hyosung-gv250-aquila",
+   "kind": "bike",
+   "brand": "Hyosung",
+   "name": "GV250 Aquila",
+   "photo": "img/bikes/hyosung-gv250-aquila.webp",
+   "chips": [
+    "Чоппер",
+    "Hyosung 250 V2 (карб.)",
+    "249 см³",
+    "28 л.с."
+   ]
+  },
+  {
+   "id": "bike-irbis-ttr150",
+   "kind": "bike",
+   "brand": "Irbis",
+   "name": "TTR150",
+   "photo": "img/bikes/irbis-ttr150.webp",
+   "chips": [
+    "Питбайк",
+    "1P60FMK",
+    "156 см³",
+    "14 л.с."
+   ]
+  },
+  {
+   "id": "tip-skid-install",
+   "kind": "tip",
+   "title": "Установка защиты картера",
+   "meta": [
+    "30–40 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "chain"
+  },
+  {
+   "id": "bike-jhl-lx3-pr300",
+   "kind": "bike",
+   "brand": "JHL",
+   "name": "LX3 PR300",
+   "photo": "img/bikes/jhl-lx3-pr300.webp",
+   "chips": [
+    "Эндуро",
+    "ZS PR300",
+    "271 см³",
+    "26 л.с."
+   ]
+  },
+  {
+   "id": "bike-jawa-350-360",
+   "kind": "bike",
+   "brand": "Jawa",
+   "name": "350 360",
+   "photo": "img/bikes/jawa-350-360.webp",
+   "chips": [
+    "Классика",
+    "Jawa 354/360",
+    "344 см³",
+    "18 л.с."
+   ]
+  },
+  {
+   "id": "tip-throttle-cable",
+   "kind": "tip",
+   "title": "Замена и регулировка троса газа",
+   "meta": [
+    "40 мин",
+    "средне"
+   ],
+   "only": "",
+   "area": "carb"
+  },
+  {
+   "id": "bike-kawasaki-klr650",
+   "kind": "bike",
+   "brand": "Kawasaki",
+   "name": "KLR650",
+   "photo": "img/bikes/kawasaki-klr650.webp",
+   "chips": [
+    "Тур-эндуро",
+    "KLR650",
+    "651 см³",
+    "42 л.с."
+   ]
+  },
+  {
    "id": "bike-kews-k16-nb300",
    "kind": "bike",
    "brand": "Kews",
@@ -1387,6 +1585,17 @@
     "280 см³",
     "26 л.с."
    ]
+  },
+  {
+   "id": "tip-oil-centrifuge",
+   "kind": "tip",
+   "title": "Чистка масляной центрифуги и сетки (горизонтальные и CG-моторы)",
+   "meta": [
+    "1–1.5 ч",
+    "средне"
+   ],
+   "only": "",
+   "area": "oil"
   },
   {
    "id": "bike-kove-450-rally-pro",
@@ -1402,17 +1611,6 @@
    ]
   },
   {
-   "id": "tip-regulator-replace",
-   "kind": "tip",
-   "title": "Замена реле-регулятора",
-   "meta": [
-    "30 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "gen"
-  },
-  {
    "id": "bike-promax-rx1-cb300rl",
    "kind": "bike",
    "brand": "Promax",
@@ -1424,6 +1622,17 @@
     "271 см³",
     "27 л.с."
    ]
+  },
+  {
+   "id": "tip-exhaust-install",
+   "kind": "tip",
+   "title": "Установка прямотока или полной системы выпуска",
+   "meta": [
+    "1 ч",
+    "средне"
+   ],
+   "only": "",
+   "area": "exhaust"
   },
   {
    "id": "bike-rockot-zx300-red-fury",
@@ -1439,17 +1648,6 @@
    ]
   },
   {
-   "id": "tip-hourmeter-install",
-   "kind": "tip",
-   "title": "Установка счётчика моточасов",
-   "meta": [
-    "30 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "spark"
-  },
-  {
    "id": "bike-roliz-sport-007",
    "kind": "bike",
    "brand": "Roliz",
@@ -1461,6 +1659,17 @@
     "271 см³",
     "26 л.с."
    ]
+  },
+  {
+   "id": "tip-clutch-inspect",
+   "kind": "tip",
+   "title": "Дефектовка сцепления: замер дисков и пружин",
+   "meta": [
+    "1.5 ч",
+    "средне"
+   ],
+   "only": "",
+   "area": "clutch"
   },
   {
    "id": "bike-stn-g8-pro-nb300",
@@ -1476,17 +1685,6 @@
    ]
   },
   {
-   "id": "tip-rings-gap",
-   "kind": "tip",
-   "title": "Кольца: зазор в замке и правильная установка",
-   "meta": [
-    "30 мин",
-    "средне"
-   ],
-   "only": "",
-   "area": "cyl"
-  },
-  {
    "id": "bike-sharmax-sport-250",
    "kind": "bike",
    "brand": "Sharmax",
@@ -1498,6 +1696,17 @@
     "249 см³",
     "23 л.с."
    ]
+  },
+  {
+   "id": "tip-wiring-repair",
+   "kind": "tip",
+   "title": "Ремонт проводки: пайка, термоусадка, разъёмы",
+   "meta": [
+    "30 мин – 2 ч",
+    "средне"
+   ],
+   "only": "",
+   "area": "gen"
   },
   {
    "id": "bike-stels-flame-200",
@@ -1513,17 +1722,6 @@
    ]
   },
   {
-   "id": "tip-skid-install",
-   "kind": "tip",
-   "title": "Установка защиты картера",
-   "meta": [
-    "30–40 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "chain"
-  },
-  {
    "id": "bike-zuumav-k8-nb300",
    "kind": "bike",
    "brand": "Zuumav",
@@ -1535,6 +1733,17 @@
     "280 см³",
     "26 л.с."
    ]
+  },
+  {
+   "id": "tip-swingarm-bushings",
+   "kind": "tip",
+   "title": "Замена втулок и подшипников маятника",
+   "meta": [
+    "1.5–3 ч",
+    "средне"
+   ],
+   "only": "",
+   "area": "swingarm-bushings"
   },
   {
    "id": "bike-motoland-xr250",
@@ -1550,17 +1759,6 @@
    ]
   },
   {
-   "id": "tip-throttle-cable",
-   "kind": "tip",
-   "title": "Замена и регулировка троса газа",
-   "meta": [
-    "40 мин",
-    "средне"
-   ],
-   "only": "",
-   "area": "carb"
-  },
-  {
    "id": "bike-kayo-t4-250",
    "kind": "bike",
    "brand": "Kayo",
@@ -1574,6 +1772,17 @@
    ]
   },
   {
+   "id": "tip-muffler-repack",
+   "kind": "tip",
+   "title": "Перенабивка глушителя (2T и 4T)",
+   "meta": [
+    "1 ч",
+    "просто"
+   ],
+   "only": "",
+   "area": "exhaust"
+  },
+  {
    "id": "bike-regulmoto-crosstrec-300",
    "kind": "bike",
    "brand": "Regulmoto",
@@ -1585,17 +1794,6 @@
     "280 см³",
     "28 л.с."
    ]
-  },
-  {
-   "id": "tip-oil-centrifuge",
-   "kind": "tip",
-   "title": "Чистка масляной центрифуги и сетки (горизонтальные и CG-моторы)",
-   "meta": [
-    "1–1.5 ч",
-    "средне"
-   ],
-   "only": "",
-   "area": "oil"
   },
   {
    "id": "bike-avantis-enduro-300-pro-carb",
@@ -1624,17 +1822,6 @@
    ]
   },
   {
-   "id": "tip-exhaust-install",
-   "kind": "tip",
-   "title": "Установка прямотока или полной системы выпуска",
-   "meta": [
-    "1 ч",
-    "средне"
-   ],
-   "only": "",
-   "area": "exhaust"
-  },
-  {
    "id": "bike-bse-z5-250",
    "kind": "bike",
    "brand": "BSE",
@@ -1646,6 +1833,17 @@
     "249 см³",
     "25 л.с."
    ]
+  },
+  {
+   "id": "tip-starter-brushes",
+   "kind": "tip",
+   "title": "Ремонт стартера: щётки и коллектор",
+   "meta": [
+    "1 ч",
+    "средне"
+   ],
+   "only": "",
+   "area": "gen"
   },
   {
    "id": "bike-racer-bros-rc300-gy8b",
@@ -1661,15 +1859,28 @@
    ]
   },
   {
-   "id": "tip-clutch-inspect",
+   "id": "bike-apollo-m5-300-efi",
+   "kind": "bike",
+   "brand": "Apollo",
+   "name": "M5 300 EFI",
+   "photo": "img/bikes/apollo-m5-300-efi.webp",
+   "chips": [
+    "Эндуро",
+    "ZS175FMN PR5 EFI",
+    "276 см³",
+    "25 л.с."
+   ]
+  },
+  {
+   "id": "tip-intake-boot",
    "kind": "tip",
-   "title": "Дефектовка сцепления: замер дисков и пружин",
+   "title": "Впускной патрубок: поиск подсоса и замена",
    "meta": [
-    "1.5 ч",
-    "средне"
+    "40 мин",
+    "просто"
    ],
    "only": "",
-   "area": "clutch"
+   "area": "carb"
   },
   {
    "id": "bike-aprilia-dorsoduro-750",
@@ -1698,12 +1909,12 @@
    ]
   },
   {
-   "id": "tip-wiring-repair",
+   "id": "tip-lithium-battery",
    "kind": "tip",
-   "title": "Ремонт проводки: пайка, термоусадка, разъёмы",
+   "title": "Установка литиевого аккумулятора",
    "meta": [
-    "30 мин – 2 ч",
-    "средне"
+    "30 мин",
+    "просто"
    ],
    "only": "",
    "area": "gen"
@@ -1735,15 +1946,15 @@
    ]
   },
   {
-   "id": "tip-swingarm-bushings",
+   "id": "tip-breather-clean",
    "kind": "tip",
-   "title": "Замена втулок и подшипников маятника",
+   "title": "Сапун картера: чистка и проверка",
    "meta": [
-    "1.5–3 ч",
-    "средне"
+    "30 мин",
+    "просто"
    ],
    "only": "",
-   "area": "swingarm-bushings"
+   "area": "oil"
   },
   {
    "id": "bike-benelli-imperiale-400",
@@ -1772,15 +1983,15 @@
    ]
   },
   {
-   "id": "tip-muffler-repack",
+   "id": "tip-cockpit-setup",
    "kind": "tip",
-   "title": "Перенабивка глушителя (2T и 4T)",
+   "title": "Посадка: руль, рычаги и педали под себя",
    "meta": [
-    "1 ч",
+    "30 мин",
     "просто"
    ],
    "only": "",
-   "area": "exhaust"
+   "area": "cockpit-setup"
   },
   {
    "id": "bike-cagiva-w16-600",
@@ -1809,6 +2020,17 @@
    ]
   },
   {
+   "id": "tip-caliper-rebuild",
+   "kind": "tip",
+   "title": "Переборка суппорта: манжеты и поршни",
+   "meta": [
+    "1.5–2 ч",
+    "средне"
+   ],
+   "only": "",
+   "area": "caliper-rebuild"
+  },
+  {
    "id": "bike-gasgas-ec-250",
    "kind": "bike",
    "brand": "GasGas",
@@ -1835,15 +2057,15 @@
    ]
   },
   {
-   "id": "tip-starter-brushes",
+   "id": "tip-spring-prep",
    "kind": "tip",
-   "title": "Ремонт стартера: щётки и коллектор",
+   "title": "Подготовка к сезону после зимы",
    "meta": [
     "1 ч",
-    "средне"
+    "просто"
    ],
    "only": "",
-   "area": "gen"
+   "area": "spring-prep"
   },
   {
    "id": "bike-hasky-f7-pro",
@@ -1872,15 +2094,52 @@
    ]
   },
   {
-   "id": "tip-intake-boot",
+   "id": "tip-first-service",
    "kind": "tip",
-   "title": "Впускной патрубок: поиск подсоса и замена",
+   "title": "Первое ТО нового мотоцикла после обкатки",
    "meta": [
-    "40 мин",
+    "2–3 ч",
+    "средне"
+   ],
+   "only": "",
+   "area": "first-service"
+  },
+  {
+   "id": "bike-husqvarna-svartpilen-125",
+   "kind": "bike",
+   "brand": "Husqvarna",
+   "name": "Svartpilen 125",
+   "photo": "img/bikes/husqvarna-svartpilen-125.webp",
+   "chips": [
+    "Нейкед",
+    "KTM 125",
+    "125 см³",
+    "15 л.с."
+   ]
+  },
+  {
+   "id": "bike-hyosung-st7",
+   "kind": "bike",
+   "brand": "Hyosung",
+   "name": "ST7",
+   "photo": "img/bikes/hyosung-st7.webp",
+   "chips": [
+    "Чоппер",
+    "Hyosung 678 V2",
+    "678 см³",
+    "65 л.с."
+   ]
+  },
+  {
+   "id": "tip-breakin",
+   "kind": "tip",
+   "title": "Обкатка нового или отремонтированного мотора",
+   "meta": [
+    "300–500 км",
     "просто"
    ],
    "only": "",
-   "area": "carb"
+   "area": "cyl"
   },
   {
    "id": "bike-irbis-ttr250",
@@ -1909,15 +2168,52 @@
    ]
   },
   {
-   "id": "tip-lithium-battery",
+   "id": "tip-tire-mount",
    "kind": "tip",
-   "title": "Установка литиевого аккумулятора",
+   "title": "Замена покрышки и бортзамка",
    "meta": [
-    "30 мин",
+    "1 ч",
+    "средне"
+   ],
+   "only": "",
+   "area": "tire-mount"
+  },
+  {
+   "id": "bike-jawa-350-634",
+   "kind": "bike",
+   "brand": "Jawa",
+   "name": "350 634",
+   "photo": "img/bikes/jawa-350-634.webp",
+   "chips": [
+    "Классика",
+    "Jawa 634/638",
+    "344 см³",
+    "25 л.с."
+   ]
+  },
+  {
+   "id": "bike-kawasaki-kx450",
+   "kind": "bike",
+   "brand": "Kawasaki",
+   "name": "KX450",
+   "photo": "img/bikes/kawasaki-kx450.webp",
+   "chips": [
+    "Кросс-эндуро",
+    "KX450",
+    "449 см³",
+    "56 л.с."
+   ]
+  },
+  {
+   "id": "tip-chain",
+   "kind": "tip",
+   "title": "Натяжка и смазка цепи",
+   "meta": [
+    "20 мин",
     "просто"
    ],
    "only": "",
-   "area": "gen"
+   "area": "gearbox"
   },
   {
    "id": "bike-kews-k23-nb300",
@@ -1946,22 +2242,22 @@
    ]
   },
   {
-   "id": "tip-breather-clean",
+   "id": "tip-airfilter",
    "kind": "tip",
-   "title": "Сапун картера: чистка и проверка",
+   "title": "Обслуживание воздушного фильтра",
    "meta": [
     "30 мин",
     "просто"
    ],
    "only": "",
-   "area": "oil"
+   "area": "carb"
   },
   {
-   "id": "bike-motoland-xt300-hs-21-18",
+   "id": "bike-motoland-xt300",
    "kind": "bike",
    "brand": "Motoland",
-   "name": "XT300 HS 21/18",
-   "photo": "img/bikes/motoland-xt300-hs-21-18.webp",
+   "name": "XT300",
+   "photo": "img/bikes/motoland-xt300.webp",
    "chips": [
     "Эндуро",
     "ZS174MN-5",
@@ -1983,15 +2279,15 @@
    ]
   },
   {
-   "id": "tip-cockpit-setup",
+   "id": "tip-carb-tune",
    "kind": "tip",
-   "title": "Посадка: руль, рычаги и педали под себя",
+   "title": "Настройка карбюратора по свече",
    "meta": [
-    "30 мин",
-    "просто"
+    "1–2 ч",
+    "средне"
    ],
-   "only": "",
-   "area": "cockpit-setup"
+   "only": "для карбюраторных моторов",
+   "area": "carb"
   },
   {
    "id": "bike-regulmoto-nibbi-300",
@@ -2020,15 +2316,15 @@
    ]
   },
   {
-   "id": "tip-caliper-rebuild",
+   "id": "tip-spokes",
    "kind": "tip",
-   "title": "Переборка суппорта: манжеты и поршни",
+   "title": "Протяжка спиц",
    "meta": [
-    "1.5–2 ч",
+    "1 ч",
     "средне"
    ],
    "only": "",
-   "area": "caliper-rebuild"
+   "area": "spokes"
   },
   {
    "id": "bike-progasi-endurance-450",
@@ -2057,15 +2353,15 @@
    ]
   },
   {
-   "id": "tip-spring-prep",
+   "id": "tip-idle-set",
    "kind": "tip",
-   "title": "Подготовка к сезону после зимы",
+   "title": "Регулировка холостого хода карбюратора",
    "meta": [
-    "1 ч",
+    "15 мин",
     "просто"
    ],
-   "only": "",
-   "area": "spring-prep"
+   "only": "для карбюраторных моторов",
+   "area": "carb"
   },
   {
    "id": "bike-racer-caiman-rc250xzr-x",
@@ -2081,6 +2377,30 @@
    ]
   },
   {
+   "id": "bike-apollo-m6-300-efi",
+   "kind": "bike",
+   "brand": "Apollo",
+   "name": "M6 300 EFI",
+   "photo": "img/bikes/apollo-m6-300-efi.webp",
+   "chips": [
+    "Эндуро",
+    "ZS175FMN PR5 EFI",
+    "276 см³",
+    "24 л.с."
+   ]
+  },
+  {
+   "id": "tip-brake-bedding",
+   "kind": "tip",
+   "title": "Притирка новых колодок и диска",
+   "meta": [
+    "20 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "brake-bedding"
+  },
+  {
    "id": "bike-aprilia-etv-1000-caponord",
    "kind": "bike",
    "brand": "Aprilia",
@@ -2092,17 +2412,6 @@
     "998 см³",
     "98 л.с."
    ]
-  },
-  {
-   "id": "tip-first-service",
-   "kind": "tip",
-   "title": "Первое ТО нового мотоцикла после обкатки",
-   "meta": [
-    "2–3 ч",
-    "средне"
-   ],
-   "only": "",
-   "area": "first-service"
   },
   {
    "id": "bike-bmw-f-800-gs",
@@ -2118,6 +2427,17 @@
    ]
   },
   {
+   "id": "tip-sag",
+   "kind": "tip",
+   "title": "Настройка провиса подвески (SAG)",
+   "meta": [
+    "30 мин",
+    "средне"
+   ],
+   "only": "",
+   "area": "sag"
+  },
+  {
    "id": "bike-brz-x8-nb300",
    "kind": "bike",
    "brand": "BRZ",
@@ -2129,17 +2449,6 @@
     "280 см³",
     "27 л.с."
    ]
-  },
-  {
-   "id": "tip-breakin",
-   "kind": "tip",
-   "title": "Обкатка нового или отремонтированного мотора",
-   "meta": [
-    "300–500 км",
-    "просто"
-   ],
-   "only": "",
-   "area": "cyl"
   },
   {
    "id": "bike-bajaj-pulsar-ns200",
@@ -2155,6 +2464,17 @@
    ]
   },
   {
+   "id": "tip-interlock-check",
+   "kind": "tip",
+   "title": "Блокировки запуска: подножка, сцепление, нейтраль, кнопка Kill",
+   "meta": [
+    "30 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "gen"
+  },
+  {
    "id": "bike-benelli-tnt-899",
    "kind": "bike",
    "brand": "Benelli",
@@ -2166,17 +2486,6 @@
     "898 см³",
     "120 л.с."
    ]
-  },
-  {
-   "id": "tip-tire-mount",
-   "kind": "tip",
-   "title": "Замена покрышки и бортзамка",
-   "meta": [
-    "1 ч",
-    "средне"
-   ],
-   "only": "",
-   "area": "tire-mount"
   },
   {
    "id": "bike-ducati-848",
@@ -2192,6 +2501,17 @@
    ]
   },
   {
+   "id": "tip-tubeless-plug",
+   "kind": "tip",
+   "title": "Ремонт бескамерной шины жгутом в дороге",
+   "meta": [
+    "20 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "tubeless-plug"
+  },
+  {
    "id": "bike-gasgas-ec-300",
    "kind": "bike",
    "brand": "GasGas",
@@ -2203,17 +2523,6 @@
     "300 см³",
     "50 л.с."
    ]
-  },
-  {
-   "id": "tip-chain",
-   "kind": "tip",
-   "title": "Натяжка и смазка цепи",
-   "meta": [
-    "20 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "gearbox"
   },
   {
    "id": "bike-harley-davidson-dyna-wide-glide",
@@ -2229,6 +2538,17 @@
    ]
   },
   {
+   "id": "tip-oil2t-mix",
+   "kind": "tip",
+   "title": "Приготовление смеси 2T",
+   "meta": [
+    "5 мин",
+    "просто"
+   ],
+   "only": "для двухтактников",
+   "area": "oil"
+  },
+  {
    "id": "bike-honda-cb1100-ex-rs",
    "kind": "bike",
    "brand": "Honda",
@@ -2240,17 +2560,6 @@
     "1140 см³",
     "88 л.с."
    ]
-  },
-  {
-   "id": "tip-airfilter",
-   "kind": "tip",
-   "title": "Обслуживание воздушного фильтра",
-   "meta": [
-    "30 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "carb"
   },
   {
    "id": "bike-irbis-ttr250r",
@@ -2266,6 +2575,17 @@
    ]
   },
   {
+   "id": "tip-cvt",
+   "kind": "tip",
+   "title": "Вариатор скутера: ремень, ролики, сцепление",
+   "meta": [
+    "1–1.5 ч",
+    "средне"
+   ],
+   "only": "для скутеров",
+   "area": "cvt"
+  },
+  {
    "id": "bike-jhl-mx-yb300h",
    "kind": "bike",
    "brand": "JHL",
@@ -2279,15 +2599,41 @@
    ]
   },
   {
-   "id": "tip-carb-tune",
+   "id": "bike-jawa-350-639",
+   "kind": "bike",
+   "brand": "Jawa",
+   "name": "350 639",
+   "photo": "img/bikes/jawa-350-639.webp",
+   "chips": [
+    "Классика",
+    "Jawa 634/638",
+    "344 см³",
+    "26 л.с."
+   ]
+  },
+  {
+   "id": "tip-moped-clutch",
    "kind": "tip",
-   "title": "Настройка карбюратора по свече",
+   "title": "Регулировка сцепления полуавтомата (мопед)",
    "meta": [
-    "1–2 ч",
-    "средне"
+    "15 мин",
+    "просто"
    ],
-   "only": "для карбюраторных моторов",
-   "area": "carb"
+   "only": "для мопедов и питбайков",
+   "area": "clutch"
+  },
+  {
+   "id": "bike-kawasaki-ninja-650",
+   "kind": "bike",
+   "brand": "Kawasaki",
+   "name": "Ninja 650",
+   "photo": "img/bikes/kawasaki-ninja-650.webp",
+   "chips": [
+    "Спорт",
+    "Kawasaki 649",
+    "649 см³",
+    "72 л.с."
+   ]
   },
   {
    "id": "bike-kews-k28-pro-ybs300",
@@ -2303,6 +2649,17 @@
    ]
   },
   {
+   "id": "tip-headlight-bulb",
+   "kind": "tip",
+   "title": "Замена лампы фары и регулировка луча",
+   "meta": [
+    "20 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "gen"
+  },
+  {
    "id": "bike-stn-v8-pro-nb300",
    "kind": "bike",
    "brand": "STN",
@@ -2316,28 +2673,28 @@
    ]
   },
   {
-   "id": "tip-spokes",
+   "id": "bike-motoland-xt300-hs-21-18",
+   "kind": "bike",
+   "brand": "Motoland",
+   "name": "XT300 HS 21/18",
+   "photo": "img/bikes/motoland-xt300-hs-21-18.webp",
+   "chips": [
+    "Эндуро",
+    "ZS174MN-5",
+    "280 см³",
+    "26 л.с."
+   ]
+  },
+  {
+   "id": "tip-suspension-clickers",
    "kind": "tip",
-   "title": "Протяжка спиц",
+   "title": "Настройка подвески: преднатяг, сжатие, отбой",
    "meta": [
-    "1 ч",
+    "30–60 мин",
     "средне"
    ],
    "only": "",
-   "area": "spokes"
-  },
-  {
-   "id": "bike-motoland-xt300-hs",
-   "kind": "bike",
-   "brand": "Motoland",
-   "name": "XT300 HS",
-   "photo": "img/bikes/motoland-xt300-hs.webp",
-   "chips": [
-    "Эндуро",
-    "ZS175FMM",
-    "276 см³",
-    "25 л.с."
-   ]
+   "area": "sag"
   },
   {
    "id": "bike-kayo-k2-250",
@@ -2353,17 +2710,6 @@
    ]
   },
   {
-   "id": "tip-idle-set",
-   "kind": "tip",
-   "title": "Регулировка холостого хода карбюратора",
-   "meta": [
-    "15 мин",
-    "просто"
-   ],
-   "only": "для карбюраторных моторов",
-   "area": "carb"
-  },
-  {
    "id": "bike-regulmoto-legend-300-pro",
    "kind": "bike",
    "brand": "Regulmoto",
@@ -2375,6 +2721,17 @@
     "295 см³",
     "29 л.с."
    ]
+  },
+  {
+   "id": "tip-wash-bike",
+   "kind": "tip",
+   "title": "Мойка мотоцикла без вреда для техники",
+   "meta": [
+    "30–60 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "wash-bike"
   },
   {
    "id": "bike-avantis-a2-lux-300",
@@ -2390,17 +2747,6 @@
    ]
   },
   {
-   "id": "tip-brake-bedding",
-   "kind": "tip",
-   "title": "Притирка новых колодок и диска",
-   "meta": [
-    "20 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "brake-bedding"
-  },
-  {
    "id": "bike-progasi-gaudi-300",
    "kind": "bike",
    "brand": "Progasi",
@@ -2412,6 +2758,17 @@
     "280 см³",
     "25 л.с."
    ]
+  },
+  {
+   "id": "tip-fieldkit",
+   "kind": "tip",
+   "title": "Что брать с собой в лес",
+   "meta": [
+    "—",
+    "просто"
+   ],
+   "only": "",
+   "area": "fieldkit"
   },
   {
    "id": "bike-bse-m2-250",
@@ -2427,17 +2784,6 @@
    ]
   },
   {
-   "id": "tip-sag",
-   "kind": "tip",
-   "title": "Настройка провиса подвески (SAG)",
-   "meta": [
-    "30 мин",
-    "средне"
-   ],
-   "only": "",
-   "area": "sag"
-  },
-  {
    "id": "bike-racer-enduro-300-rc300-gy8a",
    "kind": "bike",
    "brand": "Racer",
@@ -2448,6 +2794,30 @@
     "ZS PR300",
     "271 см³",
     "26 л.с."
+   ]
+  },
+  {
+   "id": "tip-tube",
+   "kind": "tip",
+   "title": "Замена камеры в поле",
+   "meta": [
+    "40 мин",
+    "средне"
+   ],
+   "only": "",
+   "area": "tube"
+  },
+  {
+   "id": "bike-apollo-rxf-freeride-125",
+   "kind": "bike",
+   "brand": "Apollo",
+   "name": "RXF Freeride 125",
+   "photo": "img/bikes/apollo-rxf-freeride-125.webp",
+   "chips": [
+    "Питбайк",
+    "1P54FMI",
+    "124 см³",
+    "8.6 л.с."
    ]
   },
   {
@@ -2464,15 +2834,15 @@
    ]
   },
   {
-   "id": "tip-interlock-check",
+   "id": "tip-cush-drive",
    "kind": "tip",
-   "title": "Блокировки запуска: подножка, сцепление, нейтраль, кнопка Kill",
+   "title": "Демпфер ступицы заднего колеса",
    "meta": [
-    "30 мин",
+    "40 мин",
     "просто"
    ],
    "only": "",
-   "area": "gen"
+   "area": "cush-drive"
   },
   {
    "id": "bike-bmw-f-800-gt",
@@ -2501,15 +2871,15 @@
    ]
   },
   {
-   "id": "tip-tubeless-plug",
+   "id": "tip-neutral-switch",
    "kind": "tip",
-   "title": "Ремонт бескамерной шины жгутом в дороге",
+   "title": "Проверка и замена датчика нейтрали",
    "meta": [
-    "20 мин",
+    "30 мин",
     "просто"
    ],
    "only": "",
-   "area": "tubeless-plug"
+   "area": "gearbox"
   },
   {
    "id": "bike-benelli-trk-502",
@@ -2538,17 +2908,6 @@
    ]
   },
   {
-   "id": "tip-oil2t-mix",
-   "kind": "tip",
-   "title": "Приготовление смеси 2T",
-   "meta": [
-    "5 мин",
-    "просто"
-   ],
-   "only": "для двухтактников",
-   "area": "oil"
-  },
-  {
    "id": "bike-harley-davidson-electra-glide-ultra-limited",
    "kind": "bike",
    "brand": "Harley-Davidson",
@@ -2575,15 +2934,15 @@
    ]
   },
   {
-   "id": "tip-cvt",
+   "id": "tip-drum-adjust",
    "kind": "tip",
-   "title": "Вариатор скутера: ремень, ролики, сцепление",
+   "title": "Барабанный тормоз: регулировка и смазка кулака",
    "meta": [
-    "1–1.5 ч",
-    "средне"
+    "40 мин",
+    "просто"
    ],
-   "only": "для скутеров",
-   "area": "cvt"
+   "only": "",
+   "area": "drum-adjust"
   },
   {
    "id": "bike-irbis-xr250r",
@@ -2612,15 +2971,28 @@
    ]
   },
   {
-   "id": "tip-moped-clutch",
+   "id": "tip-chain-slider",
    "kind": "tip",
-   "title": "Регулировка сцепления полуавтомата (мопед)",
+   "title": "Замена слайдера маятника и роликов цепи",
    "meta": [
-    "15 мин",
+    "40 мин",
     "просто"
    ],
-   "only": "для мопедов и питбайков",
-   "area": "clutch"
+   "only": "",
+   "area": "gearbox"
+  },
+  {
+   "id": "bike-kawasaki-versys-x-300",
+   "kind": "bike",
+   "brand": "Kawasaki",
+   "name": "Versys-X 300",
+   "photo": "img/bikes/kawasaki-versys-x-300.webp",
+   "chips": [
+    "Тур-эндуро",
+    "EX300",
+    "296 см³",
+    "40 л.с."
+   ]
   },
   {
    "id": "bike-kews-k28-ybs300",
@@ -2633,6 +3005,289 @@
     "LX176MN",
     "295 см³",
     "29 л.с."
+   ]
+  },
+  {
+   "id": "tip-long-trip",
+   "kind": "tip",
+   "title": "Подготовка к дальней поездке",
+   "meta": [
+    "2–3 ч",
+    "просто"
+   ],
+   "only": "",
+   "area": "long-trip"
+  },
+  {
+   "id": "bike-motoland-xt300-hs",
+   "kind": "bike",
+   "brand": "Motoland",
+   "name": "XT300 HS",
+   "photo": "img/bikes/motoland-xt300-hs.webp",
+   "chips": [
+    "Эндуро",
+    "ZS175FMM",
+    "276 см³",
+    "25 л.с."
+   ]
+  },
+  {
+   "id": "bike-kayo-t4-300",
+   "kind": "bike",
+   "brand": "Kayo",
+   "name": "T4 300",
+   "photo": "img/bikes/kayo-t4-300.webp",
+   "chips": [
+    "Эндуро",
+    "ZS PR300",
+    "271 см³",
+    "26 л.с."
+   ]
+  },
+  {
+   "id": "tip-ford",
+   "kind": "tip",
+   "title": "Брод: подготовка и если мотор хлебнул воды",
+   "meta": [
+    "—",
+    "средне"
+   ],
+   "only": "",
+   "area": "cyl"
+  },
+  {
+   "id": "bike-regulmoto-athlete-250",
+   "kind": "bike",
+   "brand": "Regulmoto",
+   "name": "Athlete 250",
+   "photo": "img/bikes/regulmoto-athlete-250.webp",
+   "chips": [
+    "Эндуро",
+    "ZS172FMM-3A",
+    "249 см³",
+    "23 л.с."
+   ]
+  },
+  {
+   "id": "bike-avantis-a6-300-lux-motard",
+   "kind": "bike",
+   "brand": "Avantis",
+   "name": "A6 300 Lux Motard",
+   "photo": "img/bikes/avantis-a6-300-lux-motard.webp",
+   "chips": [
+    "Мотард",
+    "ZS174MN-3",
+    "280 см³",
+    "26 л.с."
+   ]
+  },
+  {
+   "id": "tip-post-crash",
+   "kind": "tip",
+   "title": "Осмотр после падения",
+   "meta": [
+    "30–60 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "post-crash"
+  },
+  {
+   "id": "bike-progasi-hardcore-450",
+   "kind": "bike",
+   "brand": "Progasi",
+   "name": "Hardcore 450",
+   "photo": "img/bikes/progasi-hardcore-450.webp",
+   "chips": [
+    "Эндуро",
+    "ZS194MQ",
+    "449 см³",
+    "45 л.с."
+   ]
+  },
+  {
+   "id": "bike-bse-j1",
+   "kind": "bike",
+   "brand": "BSE",
+   "name": "J1",
+   "photo": "img/bikes/bse-j1.webp",
+   "chips": [
+    "Эндуро",
+    "ZS177MM",
+    "249 см³",
+    "28 л.с."
+   ]
+  },
+  {
+   "id": "tip-fan-check",
+   "kind": "tip",
+   "title": "Вентилятор радиатора: проверка, датчик и реле",
+   "meta": [
+    "30 мин",
+    "просто"
+   ],
+   "only": "для моторов с жидкостным охлаждением",
+   "area": "cooling"
+  },
+  {
+   "id": "bike-racer-enduro-l150-rc150-23x",
+   "kind": "bike",
+   "brand": "Racer",
+   "name": "Enduro L150 RC150-23X",
+   "photo": "img/bikes/racer-enduro-l150-rc150-23x.webp",
+   "chips": [
+    "Лёгкий эндуро",
+    "162FMJ",
+    "149 см³",
+    "11.2 л.с."
+   ]
+  },
+  {
+   "id": "bike-aprilia-moto-6-5",
+   "kind": "bike",
+   "brand": "Aprilia",
+   "name": "Moto 6.5",
+   "photo": "img/bikes/aprilia-moto-6-5.webp",
+   "chips": [
+    "Классика",
+    "Rotax 652 (карб.)",
+    "652 см³",
+    "45 л.с."
+   ]
+  },
+  {
+   "id": "tip-carb-altitude",
+   "kind": "tip",
+   "title": "Карбюратор в горах и в жару: поправка смеси",
+   "meta": [
+    "30–60 мин",
+    "средне"
+   ],
+   "only": "для карбюраторных моторов",
+   "area": "carb"
+  },
+  {
+   "id": "bike-bmw-f-800-r",
+   "kind": "bike",
+   "brand": "BMW",
+   "name": "F 800 R",
+   "photo": "img/bikes/bmw-f-800-r.webp",
+   "chips": [
+    "Нейкед",
+    "BMW F800",
+    "798 см³",
+    "87 л.с."
+   ]
+  },
+  {
+   "id": "bike-benelli-trk-502x",
+   "kind": "bike",
+   "brand": "Benelli",
+   "name": "TRK 502X",
+   "photo": "img/bikes/benelli-trk-502x.webp",
+   "chips": [
+    "Тур-эндуро",
+    "TRK 502",
+    "500 см³",
+    "47.6 л.с."
+   ]
+  },
+  {
+   "id": "tip-oilcooler",
+   "kind": "tip",
+   "title": "Установка маслорадиатора",
+   "meta": [
+    "1.5 ч",
+    "средне"
+   ],
+   "only": "для моторов с воздушным охлаждением",
+   "area": "cooling"
+  },
+  {
+   "id": "bike-ducati-996",
+   "kind": "bike",
+   "brand": "Ducati",
+   "name": "996",
+   "photo": "img/bikes/ducati-996.webp",
+   "chips": [
+    "Спорт",
+    "Desmoquattro 996",
+    "996 см³",
+    "112 л.с."
+   ]
+  },
+  {
+   "id": "bike-harley-davidson-fat-boy",
+   "kind": "bike",
+   "brand": "Harley-Davidson",
+   "name": "Fat Boy",
+   "photo": "img/bikes/harley-davidson-fat-boy.webp",
+   "chips": [
+    "Чоппер",
+    "Evolution 1340",
+    "1340 см³",
+    "63 л.с."
+   ]
+  },
+  {
+   "id": "tip-fork-align",
+   "kind": "tip",
+   "title": "Выставление вилки после падения",
+   "meta": [
+    "20 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "fork-align"
+  },
+  {
+   "id": "bike-honda-cb300r",
+   "kind": "bike",
+   "brand": "Honda",
+   "name": "CB300R",
+   "photo": "img/bikes/honda-cb300r.webp",
+   "chips": [
+    "Нейкед",
+    "NC51E",
+    "286 см³",
+    "31 л.с."
+   ]
+  },
+  {
+   "id": "bike-jhl-z6-nb300",
+   "kind": "bike",
+   "brand": "JHL",
+   "name": "Z6 NB300",
+   "photo": "img/bikes/jhl-z6-nb300.webp",
+   "chips": [
+    "Эндуро",
+    "ZS174MN-5",
+    "280 см³",
+    "26 л.с."
+   ]
+  },
+  {
+   "id": "tip-shiftlever-fix",
+   "kind": "tip",
+   "title": "Лапка КПП после падения: выправить и заменить сальник вала",
+   "meta": [
+    "40 мин",
+    "просто"
+   ],
+   "only": "",
+   "area": "gearbox"
+  },
+  {
+   "id": "bike-kawasaki-z650",
+   "kind": "bike",
+   "brand": "Kawasaki",
+   "name": "Z650",
+   "photo": "img/bikes/kawasaki-z650.webp",
+   "chips": [
+    "Нейкед",
+    "Kawasaki 649",
+    "649 см³",
+    "68 л.с."
    ]
   },
   {
@@ -2649,263 +3304,15 @@
    ]
   },
   {
-   "id": "tip-headlight-bulb",
+   "id": "tip-radiator-leak",
    "kind": "tip",
-   "title": "Замена лампы фары и регулировка луча",
+   "title": "Течь радиатора и патрубков: поиск и ремонт",
    "meta": [
-    "20 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "gen"
-  },
-  {
-   "id": "bike-kayo-t4-300",
-   "kind": "bike",
-   "brand": "Kayo",
-   "name": "T4 300",
-   "photo": "img/bikes/kayo-t4-300.webp",
-   "chips": [
-    "Эндуро",
-    "ZS PR300",
-    "271 см³",
-    "26 л.с."
-   ]
-  },
-  {
-   "id": "bike-regulmoto-athlete-250",
-   "kind": "bike",
-   "brand": "Regulmoto",
-   "name": "Athlete 250",
-   "photo": "img/bikes/regulmoto-athlete-250.webp",
-   "chips": [
-    "Эндуро",
-    "ZS172FMM-3A",
-    "249 см³",
-    "23 л.с."
-   ]
-  },
-  {
-   "id": "tip-suspension-clickers",
-   "kind": "tip",
-   "title": "Настройка подвески: преднатяг, сжатие, отбой",
-   "meta": [
-    "30–60 мин",
+    "1 ч",
     "средне"
    ],
-   "only": "",
-   "area": "sag"
-  },
-  {
-   "id": "bike-avantis-a6-300-lux-motard",
-   "kind": "bike",
-   "brand": "Avantis",
-   "name": "A6 300 Lux Motard",
-   "photo": "img/bikes/avantis-a6-300-lux-motard.webp",
-   "chips": [
-    "Мотард",
-    "ZS174MN-3",
-    "280 см³",
-    "26 л.с."
-   ]
-  },
-  {
-   "id": "bike-progasi-hardcore-450",
-   "kind": "bike",
-   "brand": "Progasi",
-   "name": "Hardcore 450",
-   "photo": "img/bikes/progasi-hardcore-450.webp",
-   "chips": [
-    "Эндуро",
-    "ZS194MQ",
-    "449 см³",
-    "45 л.с."
-   ]
-  },
-  {
-   "id": "tip-wash-bike",
-   "kind": "tip",
-   "title": "Мойка мотоцикла без вреда для техники",
-   "meta": [
-    "30–60 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "wash-bike"
-  },
-  {
-   "id": "bike-bse-j3d-300",
-   "kind": "bike",
-   "brand": "BSE",
-   "name": "J3D 300",
-   "photo": "img/bikes/bse-j3d-300.webp",
-   "chips": [
-    "Эндуро",
-    "ZS PR300",
-    "271 см³",
-    "26 л.с."
-   ]
-  },
-  {
-   "id": "bike-racer-enduro-l150-rc150-23x",
-   "kind": "bike",
-   "brand": "Racer",
-   "name": "Enduro L150 RC150-23X",
-   "photo": "img/bikes/racer-enduro-l150-rc150-23x.webp",
-   "chips": [
-    "Лёгкий эндуро",
-    "162FMJ",
-    "149 см³",
-    "11.2 л.с."
-   ]
-  },
-  {
-   "id": "tip-fieldkit",
-   "kind": "tip",
-   "title": "Что брать с собой в лес",
-   "meta": [
-    "—",
-    "просто"
-   ],
-   "only": "",
-   "area": "fieldkit"
-  },
-  {
-   "id": "bike-aprilia-moto-6-5",
-   "kind": "bike",
-   "brand": "Aprilia",
-   "name": "Moto 6.5",
-   "photo": "img/bikes/aprilia-moto-6-5.webp",
-   "chips": [
-    "Классика",
-    "Rotax 652 (карб.)",
-    "652 см³",
-    "45 л.с."
-   ]
-  },
-  {
-   "id": "bike-bmw-f-800-r",
-   "kind": "bike",
-   "brand": "BMW",
-   "name": "F 800 R",
-   "photo": "img/bikes/bmw-f-800-r.webp",
-   "chips": [
-    "Нейкед",
-    "BMW F800",
-    "798 см³",
-    "87 л.с."
-   ]
-  },
-  {
-   "id": "tip-tube",
-   "kind": "tip",
-   "title": "Замена камеры в поле",
-   "meta": [
-    "40 мин",
-    "средне"
-   ],
-   "only": "",
-   "area": "tube"
-  },
-  {
-   "id": "bike-benelli-trk-502x",
-   "kind": "bike",
-   "brand": "Benelli",
-   "name": "TRK 502X",
-   "photo": "img/bikes/benelli-trk-502x.webp",
-   "chips": [
-    "Тур-эндуро",
-    "TRK 502",
-    "500 см³",
-    "47.6 л.с."
-   ]
-  },
-  {
-   "id": "bike-ducati-996",
-   "kind": "bike",
-   "brand": "Ducati",
-   "name": "996",
-   "photo": "img/bikes/ducati-996.webp",
-   "chips": [
-    "Спорт",
-    "Desmoquattro 996",
-    "996 см³",
-    "112 л.с."
-   ]
-  },
-  {
-   "id": "tip-cush-drive",
-   "kind": "tip",
-   "title": "Демпфер ступицы заднего колеса",
-   "meta": [
-    "40 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "cush-drive"
-  },
-  {
-   "id": "bike-harley-davidson-fat-boy",
-   "kind": "bike",
-   "brand": "Harley-Davidson",
-   "name": "Fat Boy",
-   "photo": "img/bikes/harley-davidson-fat-boy.webp",
-   "chips": [
-    "Чоппер",
-    "Evolution 1340",
-    "1340 см³",
-    "63 л.с."
-   ]
-  },
-  {
-   "id": "bike-honda-cb300r",
-   "kind": "bike",
-   "brand": "Honda",
-   "name": "CB300R",
-   "photo": "img/bikes/honda-cb300r.webp",
-   "chips": [
-    "Нейкед",
-    "NC51E",
-    "286 см³",
-    "31 л.с."
-   ]
-  },
-  {
-   "id": "tip-neutral-switch",
-   "kind": "tip",
-   "title": "Проверка и замена датчика нейтрали",
-   "meta": [
-    "30 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "gearbox"
-  },
-  {
-   "id": "bike-jhl-z6-nb300",
-   "kind": "bike",
-   "brand": "JHL",
-   "name": "Z6 NB300",
-   "photo": "img/bikes/jhl-z6-nb300.webp",
-   "chips": [
-    "Эндуро",
-    "ZS174MN-5",
-    "280 см³",
-    "26 л.с."
-   ]
-  },
-  {
-   "id": "bike-motoland-wrx300-nc",
-   "kind": "bike",
-   "brand": "Motoland",
-   "name": "WRX300 NC",
-   "photo": "img/bikes/motoland-wrx300-nc.webp",
-   "chips": [
-    "Эндуро",
-    "ZS182MN",
-    "283 см³",
-    "34 л.с."
-   ]
+   "only": "для моторов с жидкостным охлаждением",
+   "area": "cooling"
   },
   {
    "id": "bike-kayo-k2-300",
@@ -2934,15 +3341,15 @@
    ]
   },
   {
-   "id": "tip-drum-adjust",
+   "id": "tip-waterpump-seal",
    "kind": "tip",
-   "title": "Барабанный тормоз: регулировка и смазка кулака",
+   "title": "Помпа: замена сальника и крыльчатки",
    "meta": [
-    "40 мин",
-    "просто"
+    "2–3 ч",
+    "сложно"
    ],
-   "only": "",
-   "area": "drum-adjust"
+   "only": "для моторов с жидкостным охлаждением",
+   "area": "cooling"
   },
   {
    "id": "bike-avantis-a6-lux-300",
@@ -2971,27 +3378,27 @@
    ]
   },
   {
-   "id": "tip-chain-slider",
+   "id": "tip-engine-mounts",
    "kind": "tip",
-   "title": "Замена слайдера маятника и роликов цепи",
+   "title": "Крепление двигателя и подушки: проверка и протяжка",
    "meta": [
     "40 мин",
     "просто"
    ],
    "only": "",
-   "area": "gearbox"
+   "area": "engine-mounts"
   },
   {
-   "id": "bike-bse-rtc-300",
+   "id": "bike-bse-j3d-250",
    "kind": "bike",
    "brand": "BSE",
-   "name": "RTC 300",
-   "photo": "img/bikes/bse-rtc-300.webp",
+   "name": "J3D 250",
+   "photo": "img/bikes/bse-j3d-250.webp",
    "chips": [
     "Эндуро",
-    "ZS174MN-5",
-    "280 см³",
-    "26 л.с."
+    "165FMM",
+    "223 см³",
+    "16.3 л.с."
    ]
   },
   {
@@ -3008,15 +3415,15 @@
    ]
   },
   {
-   "id": "tip-long-trip",
+   "id": "tip-chain-rivet",
    "kind": "tip",
-   "title": "Подготовка к дальней поездке",
+   "title": "Клёпка замка цепи (заклёпочный замок)",
    "meta": [
-    "2–3 ч",
-    "просто"
+    "30 мин",
+    "средне"
    ],
    "only": "",
-   "area": "long-trip"
+   "area": "gearbox"
   },
   {
    "id": "bike-aprilia-pegaso-650",
@@ -3045,15 +3452,15 @@
    ]
   },
   {
-   "id": "tip-ford",
+   "id": "tip-oil-leak-find",
    "kind": "tip",
-   "title": "Брод: подготовка и если мотор хлебнул воды",
+   "title": "Поиск течи масла",
    "meta": [
-    "—",
-    "средне"
+    "1 ч",
+    "просто"
    ],
    "only": "",
-   "area": "cyl"
+   "area": "oil"
   },
   {
    "id": "bike-benelli-trk-702x",
@@ -3082,15 +3489,15 @@
    ]
   },
   {
-   "id": "tip-post-crash",
+   "id": "tip-brake-clean",
    "kind": "tip",
-   "title": "Осмотр после падения",
+   "title": "Чистка тормозного суппорта",
    "meta": [
-    "30–60 мин",
-    "просто"
+    "1 ч",
+    "средне"
    ],
    "only": "",
-   "area": "post-crash"
+   "area": "pads"
   },
   {
    "id": "bike-harley-davidson-heritage-classic",
@@ -3119,15 +3526,15 @@
    ]
   },
   {
-   "id": "tip-fan-check",
+   "id": "tip-csseal",
    "kind": "tip",
-   "title": "Вентилятор радиатора: проверка, датчик и реле",
+   "title": "Замена сальника у передней звезды",
    "meta": [
-    "30 мин",
-    "просто"
+    "1 ч",
+    "средне"
    ],
-   "only": "для моторов с жидкостным охлаждением",
-   "area": "cooling"
+   "only": "",
+   "area": "gearbox"
   },
   {
    "id": "bike-jhl-z6-ybs300",
@@ -3143,39 +3550,39 @@
    ]
   },
   {
-   "id": "bike-motoland-300-enduro-gl300",
+   "id": "bike-motoland-wrx300-nc",
    "kind": "bike",
    "brand": "Motoland",
-   "name": "300 Enduro GL300",
-   "photo": "img/bikes/motoland-300-enduro-gl300.webp",
+   "name": "WRX300 NC",
+   "photo": "img/bikes/motoland-wrx300-nc.webp",
    "chips": [
     "Эндуро",
-    "LX176MN",
-    "295 см³",
-    "29 л.с."
+    "ZS182MN",
+    "283 см³",
+    "34 л.с."
    ]
   },
   {
-   "id": "tip-carb-altitude",
+   "id": "tip-mousse-install",
    "kind": "tip",
-   "title": "Карбюратор в горах и в жару: поправка смеси",
+   "title": "Установка мусса вместо камеры",
    "meta": [
-    "30–60 мин",
-    "средне"
+    "1–1.5 ч",
+    "сложно"
    ],
-   "only": "для карбюраторных моторов",
-   "area": "carb"
+   "only": "",
+   "area": "mousse-install"
   },
   {
-   "id": "bike-kayo-t6-300",
+   "id": "bike-kayo-t2-300-enduro",
    "kind": "bike",
    "brand": "Kayo",
-   "name": "T6 300",
-   "photo": "img/bikes/kayo-t6-300.webp",
+   "name": "T2 300 Enduro",
+   "photo": "img/bikes/kayo-t2-300-enduro.webp",
    "chips": [
     "Эндуро",
-    "ZS174MN-5",
-    "280 см³",
+    "ZS PR300",
+    "271 см³",
     "26 л.с."
    ]
   },
@@ -3193,14 +3600,14 @@
    ]
   },
   {
-   "id": "tip-oilcooler",
+   "id": "tip-thermostat-replace",
    "kind": "tip",
-   "title": "Установка маслорадиатора",
+   "title": "Проверка и замена термостата",
    "meta": [
-    "1.5 ч",
+    "1 ч",
     "средне"
    ],
-   "only": "для моторов с воздушным охлаждением",
+   "only": "для моторов с жидкостным охлаждением",
    "area": "cooling"
   },
   {
@@ -3230,26 +3637,26 @@
    ]
   },
   {
-   "id": "tip-fork-align",
+   "id": "tip-speedo-fix",
    "kind": "tip",
-   "title": "Выставление вилки после падения",
+   "title": "Не работает спидометр: тросик, привод, датчик",
    "meta": [
-    "20 мин",
+    "30–60 мин",
     "просто"
    ],
    "only": "",
-   "area": "fork-align"
+   "area": "speedo-fix"
   },
   {
-   "id": "bike-bse-t8",
+   "id": "bike-bse-j3d-300",
    "kind": "bike",
    "brand": "BSE",
-   "name": "T8",
-   "photo": "img/bikes/bse-t8.webp",
+   "name": "J3D 300",
+   "photo": "img/bikes/bse-j3d-300.webp",
    "chips": [
     "Эндуро",
-    "ZS174MN-5",
-    "280 см³",
+    "ZS PR300",
+    "271 см³",
     "26 л.с."
    ]
   },
@@ -3267,15 +3674,15 @@
    ]
   },
   {
-   "id": "tip-shiftlever-fix",
+   "id": "tip-fuse-hunt",
    "kind": "tip",
-   "title": "Лапка КПП после падения: выправить и заменить сальник вала",
+   "title": "Горят предохранители: поиск замыкания",
    "meta": [
-    "40 мин",
-    "просто"
+    "1 ч",
+    "средне"
    ],
    "only": "",
-   "area": "gearbox"
+   "area": "gen"
   },
   {
    "id": "bike-aprilia-rs-125",
@@ -3304,15 +3711,15 @@
    ]
   },
   {
-   "id": "tip-radiator-leak",
+   "id": "tip-usb-install",
    "kind": "tip",
-   "title": "Течь радиатора и патрубков: поиск и ремонт",
+   "title": "Установка USB-розетки на руль",
    "meta": [
-    "1 ч",
-    "средне"
+    "40 мин",
+    "просто"
    ],
-   "only": "для моторов с жидкостным охлаждением",
-   "area": "cooling"
+   "only": "",
+   "area": "gen"
   },
   {
    "id": "bike-benelli-tornado-tre-900",
@@ -3341,15 +3748,15 @@
    ]
   },
   {
-   "id": "tip-waterpump-seal",
+   "id": "tip-handguards-install",
    "kind": "tip",
-   "title": "Помпа: замена сальника и крыльчатки",
+   "title": "Установка защиты рук",
    "meta": [
-    "2–3 ч",
-    "сложно"
+    "40 мин",
+    "просто"
    ],
-   "only": "для моторов с жидкостным охлаждением",
-   "area": "cooling"
+   "only": "",
+   "area": "handguards-install"
   },
   {
    "id": "bike-harley-davidson-heritage-softail-classic",
@@ -3378,35 +3785,35 @@
    ]
   },
   {
-   "id": "tip-engine-mounts",
+   "id": "tip-wheel-balance",
    "kind": "tip",
-   "title": "Крепление двигателя и подушки: проверка и протяжка",
+   "title": "Балансировка колеса",
    "meta": [
     "40 мин",
     "просто"
    ],
    "only": "",
-   "area": "engine-mounts"
+   "area": "wheel-balance"
   },
   {
-   "id": "bike-motoland-alpha",
+   "id": "bike-motoland-300-enduro-gl300",
    "kind": "bike",
    "brand": "Motoland",
-   "name": "Alpha",
-   "photo": "img/bikes/motoland-alpha.webp",
+   "name": "300 Enduro GL300",
+   "photo": "img/bikes/motoland-300-enduro-gl300.webp",
    "chips": [
-    "Мопед",
-    "139FMB",
-    "50 см³",
-    "4.8 л.с."
+    "Эндуро",
+    "LX176MN",
+    "295 см³",
+    "29 л.с."
    ]
   },
   {
-   "id": "bike-kayo-k6-300",
+   "id": "bike-kayo-t6-300",
    "kind": "bike",
    "brand": "Kayo",
-   "name": "K6 300",
-   "photo": "img/bikes/kayo-k6-300.webp",
+   "name": "T6 300",
+   "photo": "img/bikes/kayo-t6-300.webp",
    "chips": [
     "Эндуро",
     "ZS174MN-5",
@@ -3415,15 +3822,15 @@
    ]
   },
   {
-   "id": "tip-chain-rivet",
+   "id": "tip-exhaust",
    "kind": "tip",
-   "title": "Клёпка замка цепи (заклёпочный замок)",
+   "title": "Замена прокладки выпуска",
    "meta": [
     "30 мин",
-    "средне"
+    "просто"
    ],
    "only": "",
-   "area": "gearbox"
+   "area": "exhaust"
   },
   {
    "id": "bike-regulmoto-cr-x-300",
@@ -3452,15 +3859,15 @@
    ]
   },
   {
-   "id": "tip-oil-leak-find",
+   "id": "tip-kick-repair",
    "kind": "tip",
-   "title": "Поиск течи масла",
+   "title": "Ремонт кикстартера: храповик и пружина",
    "meta": [
-    "1 ч",
-    "просто"
+    "1.5–2 ч",
+    "средне"
    ],
    "only": "",
-   "area": "oil"
+   "area": "clutch"
   },
   {
    "id": "bike-progasi-kids-power-110",
@@ -3476,28 +3883,28 @@
    ]
   },
   {
-   "id": "bike-bse-z1-250",
+   "id": "bike-bse-m8",
    "kind": "bike",
    "brand": "BSE",
-   "name": "Z1 250",
-   "photo": "img/bikes/bse-z1-250.webp",
+   "name": "M8",
+   "photo": "img/bikes/bse-m8.webp",
    "chips": [
     "Эндуро",
-    "ZS172FMM",
-    "249 см³",
-    "21 л.с."
+    "ZS174MN-5",
+    "280 см³",
+    "26 л.с."
    ]
   },
   {
-   "id": "tip-brake-clean",
+   "id": "tip-starter-clutch",
    "kind": "tip",
-   "title": "Чистка тормозного суппорта",
+   "title": "Обгонная муфта стартера: стартер крутит, а мотор нет",
    "meta": [
-    "1 ч",
-    "средне"
+    "2–3 ч",
+    "сложно"
    ],
    "only": "",
-   "area": "pads"
+   "area": "gen"
   },
   {
    "id": "bike-racer-fighter-rc300ck-n",
@@ -3526,15 +3933,15 @@
    ]
   },
   {
-   "id": "tip-csseal",
+   "id": "tip-choke-service",
    "kind": "tip",
-   "title": "Замена сальника у передней звезды",
+   "title": "Обогатитель (подсос): шток, трос, плунжер",
    "meta": [
-    "1 ч",
-    "средне"
+    "40 мин",
+    "просто"
    ],
-   "only": "",
-   "area": "gearbox"
+   "only": "для карбюраторных моторов",
+   "area": "carb"
   },
   {
    "id": "bike-bmw-f-850-gs-adventure",
@@ -3563,15 +3970,15 @@
    ]
   },
   {
-   "id": "tip-mousse-install",
+   "id": "tip-vacuum-petcock",
    "kind": "tip",
-   "title": "Установка мусса вместо камеры",
+   "title": "Вакуумный бензокран: проверка и ремонт",
    "meta": [
-    "1–1.5 ч",
-    "сложно"
+    "40 мин",
+    "средне"
    ],
-   "only": "",
-   "area": "mousse-install"
+   "only": "для карбюраторных моторов",
+   "area": "carb"
   },
   {
    "id": "bike-ducati-hypermotard-698-mono",
@@ -3600,15 +4007,15 @@
    ]
   },
   {
-   "id": "tip-thermostat-replace",
+   "id": "tip-pipe-decoke-2t",
    "kind": "tip",
-   "title": "Проверка и замена термостата",
+   "title": "Очистка резонатора 2T от нагара",
    "meta": [
-    "1 ч",
+    "2 ч + ночь",
     "средне"
    ],
-   "only": "для моторов с жидкостным охлаждением",
-   "area": "cooling"
+   "only": "для двухтактников",
+   "area": "exhaust"
   },
   {
    "id": "bike-honda-cb600f-hornet",
@@ -3624,35 +4031,35 @@
    ]
   },
   {
-   "id": "bike-motoland-300-enduro-garet",
+   "id": "bike-motoland-fx-300",
    "kind": "bike",
    "brand": "Motoland",
-   "name": "300 Enduro Garet",
-   "photo": "img/bikes/motoland-300-enduro-garet.webp",
+   "name": "FX 300",
+   "photo": "img/bikes/motoland-fx-300.webp",
    "chips": [
-    "Тур-эндуро",
-    "ZS PR300",
-    "271 см³",
-    "25 л.с."
+    "Эндуро",
+    "ZS174MN-3",
+    "280 см³",
+    "26 л.с."
    ]
   },
   {
-   "id": "tip-speedo-fix",
+   "id": "tip-reed",
    "kind": "tip",
-   "title": "Не работает спидометр: тросик, привод, датчик",
+   "title": "Проверка лепесткового клапана 2T",
    "meta": [
-    "30–60 мин",
-    "просто"
+    "1 ч",
+    "средне"
    ],
-   "only": "",
-   "area": "speedo-fix"
+   "only": "для двухтактников",
+   "area": "carb"
   },
   {
-   "id": "bike-kayo-k6-r-300",
+   "id": "bike-kayo-k6-300",
    "kind": "bike",
    "brand": "Kayo",
-   "name": "K6-R 300",
-   "photo": "img/bikes/kayo-k6-r-300.webp",
+   "name": "K6 300",
+   "photo": "img/bikes/kayo-k6-300.webp",
    "chips": [
     "Эндуро",
     "ZS174MN-5",
@@ -3674,15 +4081,15 @@
    ]
   },
   {
-   "id": "tip-fuse-hunt",
+   "id": "tip-gearoil-2t",
    "kind": "tip",
-   "title": "Горят предохранители: поиск замыкания",
+   "title": "Замена масла КПП на двухтактнике",
    "meta": [
-    "1 ч",
-    "средне"
+    "20 мин",
+    "просто"
    ],
-   "only": "",
-   "area": "gen"
+   "only": "для двухтактников",
+   "area": "oil"
   },
   {
    "id": "bike-avantis-dakar-250-twincam",
@@ -3711,27 +4118,27 @@
    ]
   },
   {
-   "id": "tip-usb-install",
+   "id": "tip-scooter-gearoil",
    "kind": "tip",
-   "title": "Установка USB-розетки на руль",
+   "title": "Скутер: замена масла в редукторе",
    "meta": [
-    "40 мин",
+    "20 мин",
     "просто"
    ],
-   "only": "",
-   "area": "gen"
+   "only": "для скутеров",
+   "area": "scooter-gearoil"
   },
   {
-   "id": "bike-bse-z2-250",
+   "id": "bike-bse-mx125",
    "kind": "bike",
    "brand": "BSE",
-   "name": "Z2 250",
-   "photo": "img/bikes/bse-z2-250.webp",
+   "name": "MX125",
+   "photo": "img/bikes/bse-mx125.webp",
    "chips": [
-    "Эндуро",
-    "ZS172FMM-3A",
-    "249 см³",
-    "23 л.с."
+    "Питбайк",
+    "1P54FMI",
+    "124 см³",
+    "8.6 л.с."
    ]
   },
   {
@@ -3745,413 +4152,6 @@
     "ZS172FMM",
     "249 см³",
     "21 л.с."
-   ]
-  },
-  {
-   "id": "tip-handguards-install",
-   "kind": "tip",
-   "title": "Установка защиты рук",
-   "meta": [
-    "40 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "handguards-install"
-  },
-  {
-   "id": "bike-aprilia-rs-50",
-   "kind": "bike",
-   "brand": "Aprilia",
-   "name": "RS 50",
-   "photo": "img/bikes/aprilia-rs-50.webp",
-   "chips": [
-    "Спорт",
-    "Minarelli AM6",
-    "49 см³",
-    "4 л.с."
-   ]
-  },
-  {
-   "id": "bike-bmw-f-900-r",
-   "kind": "bike",
-   "brand": "BMW",
-   "name": "F 900 R",
-   "photo": "img/bikes/bmw-f-900-r.webp",
-   "chips": [
-    "Нейкед",
-    "BMW F900",
-    "895 см³",
-    "105 л.с."
-   ]
-  },
-  {
-   "id": "tip-wheel-balance",
-   "kind": "tip",
-   "title": "Балансировка колеса",
-   "meta": [
-    "40 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "wheel-balance"
-  },
-  {
-   "id": "bike-ducati-monster",
-   "kind": "bike",
-   "brand": "Ducati",
-   "name": "Monster",
-   "photo": "img/bikes/ducati-monster.webp",
-   "chips": [
-    "Нейкед",
-    "Ducati 937",
-    "937 см³",
-    "111 л.с."
-   ]
-  },
-  {
-   "id": "bike-harley-davidson-low-rider-st",
-   "kind": "bike",
-   "brand": "Harley-Davidson",
-   "name": "Low Rider ST",
-   "photo": "img/bikes/harley-davidson-low-rider-st.webp",
-   "chips": [
-    "Чоппер",
-    "Milwaukee-Eight 117",
-    "1923 см³",
-    "103 л.с."
-   ]
-  },
-  {
-   "id": "tip-exhaust",
-   "kind": "tip",
-   "title": "Замена прокладки выпуска",
-   "meta": [
-    "30 мин",
-    "просто"
-   ],
-   "only": "",
-   "area": "exhaust"
-  },
-  {
-   "id": "bike-honda-cb650f",
-   "kind": "bike",
-   "brand": "Honda",
-   "name": "CB650F",
-   "photo": "img/bikes/honda-cb650f.webp",
-   "chips": [
-    "Нейкед",
-    "Honda 649 (2014–2018)",
-    "649 см³",
-    "87 л.с."
-   ]
-  },
-  {
-   "id": "bike-motoland-300-enduro-st-neon",
-   "kind": "bike",
-   "brand": "Motoland",
-   "name": "300 Enduro ST Neon",
-   "photo": "img/bikes/motoland-300-enduro-st-neon.webp",
-   "chips": [
-    "Эндуро",
-    "ZS175FMM",
-    "276 см³",
-    "24 л.с."
-   ]
-  },
-  {
-   "id": "tip-kick-repair",
-   "kind": "tip",
-   "title": "Ремонт кикстартера: храповик и пружина",
-   "meta": [
-    "1.5–2 ч",
-    "средне"
-   ],
-   "only": "",
-   "area": "clutch"
-  },
-  {
-   "id": "bike-kayo-k1-l-300-mx",
-   "kind": "bike",
-   "brand": "Kayo",
-   "name": "K1-L 300 MX",
-   "photo": "img/bikes/kayo-k1-l-300-mx.webp",
-   "chips": [
-    "Эндуро",
-    "ZS175FMM",
-    "276 см³",
-    "24 л.с."
-   ]
-  },
-  {
-   "id": "bike-regulmoto-cr-z-350",
-   "kind": "bike",
-   "brand": "Regulmoto",
-   "name": "CR-Z 350",
-   "photo": "img/bikes/regulmoto-cr-z-350.webp",
-   "chips": [
-    "Эндуро",
-    "NB350",
-    "315 см³",
-    "32 л.с."
-   ]
-  },
-  {
-   "id": "tip-starter-clutch",
-   "kind": "tip",
-   "title": "Обгонная муфта стартера: стартер крутит, а мотор нет",
-   "meta": [
-    "2–3 ч",
-    "сложно"
-   ],
-   "only": "",
-   "area": "gen"
-  },
-  {
-   "id": "bike-avantis-fx-250",
-   "kind": "bike",
-   "brand": "Avantis",
-   "name": "FX 250",
-   "photo": "img/bikes/avantis-fx-250.webp",
-   "chips": [
-    "Эндуро",
-    "ZS172FMM-3A",
-    "249 см³",
-    "23 л.с."
-   ]
-  },
-  {
-   "id": "bike-progasi-palma-250-ng",
-   "kind": "bike",
-   "brand": "Progasi",
-   "name": "Palma 250 NG",
-   "photo": "img/bikes/progasi-palma-250-ng.webp",
-   "chips": [
-    "Эндуро",
-    "ZS172FMM-3A",
-    "249 см³",
-    "23 л.с."
-   ]
-  },
-  {
-   "id": "tip-choke-service",
-   "kind": "tip",
-   "title": "Обогатитель (подсос): шток, трос, плунжер",
-   "meta": [
-    "40 мин",
-    "просто"
-   ],
-   "only": "для карбюраторных моторов",
-   "area": "carb"
-  },
-  {
-   "id": "bike-bse-z3-300",
-   "kind": "bike",
-   "brand": "BSE",
-   "name": "Z3 300",
-   "photo": "img/bikes/bse-z3-300.webp",
-   "chips": [
-    "Эндуро",
-    "ZS PR300",
-    "271 см³",
-    "26 л.с."
-   ]
-  },
-  {
-   "id": "bike-racer-k2-rc300-gy8a",
-   "kind": "bike",
-   "brand": "Racer",
-   "name": "K2 RC300-GY8A",
-   "photo": "img/bikes/racer-k2-rc300-gy8a.webp",
-   "chips": [
-    "Эндуро",
-    "170FMN",
-    "270 см³",
-    "19.7 л.с."
-   ]
-  },
-  {
-   "id": "tip-vacuum-petcock",
-   "kind": "tip",
-   "title": "Вакуумный бензокран: проверка и ремонт",
-   "meta": [
-    "40 мин",
-    "средне"
-   ],
-   "only": "для карбюраторных моторов",
-   "area": "carb"
-  },
-  {
-   "id": "bike-aprilia-rs-660",
-   "kind": "bike",
-   "brand": "Aprilia",
-   "name": "RS 660",
-   "photo": "img/bikes/aprilia-rs-660.webp",
-   "chips": [
-    "Спорт",
-    "Aprilia 660",
-    "659 см³",
-    "100 л.с."
-   ]
-  },
-  {
-   "id": "bike-bmw-g-310-gs",
-   "kind": "bike",
-   "brand": "BMW",
-   "name": "G 310 GS",
-   "photo": "img/bikes/bmw-g-310-gs.webp",
-   "chips": [
-    "Тур-эндуро",
-    "BMW G310",
-    "313 см³",
-    "34 л.с."
-   ]
-  },
-  {
-   "id": "tip-pipe-decoke-2t",
-   "kind": "tip",
-   "title": "Очистка резонатора 2T от нагара",
-   "meta": [
-    "2 ч + ночь",
-    "средне"
-   ],
-   "only": "для двухтактников",
-   "area": "exhaust"
-  },
-  {
-   "id": "bike-ducati-monster-1100",
-   "kind": "bike",
-   "brand": "Ducati",
-   "name": "Monster 1100",
-   "photo": "img/bikes/ducati-monster-1100.webp",
-   "chips": [
-    "Нейкед",
-    "Ducati 1100 DS",
-    "1078 см³",
-    "95 л.с."
-   ]
-  },
-  {
-   "id": "bike-harley-davidson-road-glide",
-   "kind": "bike",
-   "brand": "Harley-Davidson",
-   "name": "Road Glide",
-   "photo": "img/bikes/harley-davidson-road-glide.webp",
-   "chips": [
-    "Турер",
-    "Evolution 1340",
-    "1340 см³",
-    "63 л.с."
-   ]
-  },
-  {
-   "id": "tip-reed",
-   "kind": "tip",
-   "title": "Проверка лепесткового клапана 2T",
-   "meta": [
-    "1 ч",
-    "средне"
-   ],
-   "only": "для двухтактников",
-   "area": "carb"
-  },
-  {
-   "id": "bike-honda-cb650r",
-   "kind": "bike",
-   "brand": "Honda",
-   "name": "CB650R",
-   "photo": "img/bikes/honda-cb650r.webp",
-   "chips": [
-    "Нейкед",
-    "Honda 649 (2019+)",
-    "649 см³",
-    "95 л.с."
-   ]
-  },
-  {
-   "id": "bike-motoland-500-enduro-norton",
-   "kind": "bike",
-   "brand": "Motoland",
-   "name": "500 Enduro Norton",
-   "photo": "img/bikes/motoland-500-enduro-norton.webp",
-   "chips": [
-    "Тур-эндуро",
-    "LX525",
-    "494 см³",
-    "47 л.с."
-   ]
-  },
-  {
-   "id": "tip-gearoil-2t",
-   "kind": "tip",
-   "title": "Замена масла КПП на двухтактнике",
-   "meta": [
-    "20 мин",
-    "просто"
-   ],
-   "only": "для двухтактников",
-   "area": "oil"
-  },
-  {
-   "id": "bike-kayo-k6-250",
-   "kind": "bike",
-   "brand": "Kayo",
-   "name": "K6 250",
-   "photo": "img/bikes/kayo-k6-250.webp",
-   "chips": [
-    "Эндуро",
-    "ZS177MM",
-    "249 см³",
-    "28 л.с."
-   ]
-  },
-  {
-   "id": "bike-regulmoto-crosstrec-nb350",
-   "kind": "bike",
-   "brand": "Regulmoto",
-   "name": "Crosstrec NB350",
-   "photo": "img/bikes/regulmoto-crosstrec-nb350.webp",
-   "chips": [
-    "Эндуро",
-    "NB350",
-    "315 см³",
-    "32 л.с."
-   ]
-  },
-  {
-   "id": "tip-scooter-gearoil",
-   "kind": "tip",
-   "title": "Скутер: замена масла в редукторе",
-   "meta": [
-    "20 мин",
-    "просто"
-   ],
-   "only": "для скутеров",
-   "area": "scooter-gearoil"
-  },
-  {
-   "id": "bike-progasi-palma-300-ng",
-   "kind": "bike",
-   "brand": "Progasi",
-   "name": "Palma 300 NG",
-   "photo": "img/bikes/progasi-palma-300-ng.webp",
-   "chips": [
-    "Эндуро",
-    "ZS175FMM",
-    "276 см³",
-    "25 л.с."
-   ]
-  },
-  {
-   "id": "bike-bse-z4-250",
-   "kind": "bike",
-   "brand": "BSE",
-   "name": "Z4 250",
-   "photo": "img/bikes/bse-z4-250.webp",
-   "chips": [
-    "Эндуро",
-    "165FMM",
-    "223 см³",
-    "16.3 л.с."
    ]
   }
  ]
