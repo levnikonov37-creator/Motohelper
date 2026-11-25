@@ -9285,6 +9285,12 @@ mergeFamily("Stels", "Delta", [
   R("XGZ", "H26 YBS300", E, [["YBS300", "Loncin YBS300, 294,9 см³, 28,5 л.с."], ["LON_YB300H", "Loncin YB300H", A]], ["XGZ H26", "XGZ H26 PRO", "H26 YBS300 PRO", "XGZ H26 YBS300 PRO"]);
   /* Shock Moto Sports 125 (питбайк) — drom.ru, avito; ozon.by (отзыв владельца: «мотор 154fmi»); заявка из ТикТока 25.11 */
   R("Shock", "Moto Sports 125", P, [["154FMI", "125 см³", A]], ["Shock 125", "Shock Moto-Sports 125", "Шок 125"]);
+  /* Promax Inferno 380: promax.su, maxmoto.su — «ZS-CB300RL (ZS175FMM-7 INFERNO), 4 клапана», версии с 5 и 6 передачами */
+  R("Promax", "Inferno 380", E, [["FIXCN_CB300RL_6", "ZS175FMM-7 (CB300RL), 4 клапана"]], ["Inferno 380", "Promax Inferno", "Промакс Инферно 380"]);
+  /* OXO Lite 250 (CS250LT1): объявления дилеров на drom.ru и vk — «двигатель ZH165FMM, 223 см³, 17 л.с.» */
+  R("OXO", "Lite 250", E, [["165FMM", "ZH165FMM, 223 см³, 17 л.с."]], ["OXO Lite 250 X", "CS250LT1", "Oxo Lite 250", "Оксо Лайт 250"]);
+  /* Motoland NX125: kxdmoto.by, x-m.su — «153 FMI», 8 л.с., 4 передачи, кикстартер (версия NX125 E — с электростартером) */
+  R("Motoland", "NX125", P, [["154FMI", "153FMI, горизонтальный 125 см³", A]], ["Motoland NX 125", "Motoland NX125 E", "Motoland NX", "Мотоленд NX125"]);
   /* Fxmoto X7 бывает и на ZS184MN (31–33 л.с., bvdshop, mototeka) — второй вариант к заводскому NC300 */
   (function () {
     var b = BIKES.find(function (x) { return x.brand === "Fxmoto" && x.name === "X7 NC300"; });
