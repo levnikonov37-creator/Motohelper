@@ -9212,6 +9212,8 @@ mergeFamily("Stels", "Delta", [
   R("Yamaha", "YB-1 Four", Mo, [["YAM_TTR50", "4T 49 SOHC (YB-1 Four, 2000+)", A]], ["YB1", "YB-1", "YB 1"]);
   /* Заявки 25.11.2026: JHL LX2 CB250 — ZS172FMM-3A (jhlmoto.ru, darexmoto, kursk-moto) */
   R("JHL", "LX2 CB250", E, [["172FMM-3A", "ZS172FMM-3A (CB250)"]], ["LX2", "LX2 250", "JHL-moto LX2"]);
+  /* JHL LX1: zel-moto.ru, x-m.su, pitbikemarket.ru — «JHL LX1 CB250 (172FMM-3A)», Zongshen, карбюратор Nibbi PE30, 23 л.с. */
+  R("JHL", "LX1 CB250", E, [["172FMM-3A", "ZS172FMM-3A (CB250)"]], ["LX1", "JHL LX1", "JHL-moto LX1"]);
   /* Запрос владельца 25.11.2026: JHL MX YB300H — Loncin LX176FMN (jhlmoto.ru), 27–28 л.с. */
   R("JHL", "MX YB300H", E, [["LON_YB300H", "Loncin YB300H (LX176FMN), 27 л.с."]], ["JHLofr MX YB300H", "MX26", "MX YB300H LX176FMN"]);
   /* XGZ = Xinguizun (подтвердил владелец). CQR250: 172FMM, 19–21 л.с. (объявления Авито/kolesa.kz); 172-3: название указывает на ZS172FMM-3A, продавцы пишут «300 см³, 24 л.с.» (maxmoto.su) — код не подтверждён */
