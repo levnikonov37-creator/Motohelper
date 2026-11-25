@@ -1791,6 +1791,7 @@ const BF_ALIAS = {
   "туба": "tooba",
   "ямма": "yamma",
   "промакс": "promax",
+  "хас": "xas",
   "ролиз": "roliz",
   "эконика": "roliz",
   "прайм": "prime",
