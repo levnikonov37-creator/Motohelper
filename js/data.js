@@ -9218,6 +9218,8 @@ mergeFamily("Stels", "Delta", [
   R("XAS", "300", E, [["PR300", "175FMN (PR300), балансирный вал"]], ["XAS 300 2025", "Xas", "Хас 300"]);
   /* EAR LF 300 (GXmotor): карточка Darex Moto на Яндекс Маркете — «Двигатель (175FMN) PR300, 25 л.с.»; бывает версия PR300 4V (177FMN, 27 л.с.) */
   R("EAR", "LF 300", E, [["PR300", "175FMN (PR300), 25 л.с."]], ["EAR LF300", "Ear lf300", "GXmotor EAR LF 300", "EAR-LF-PR300"]);
+  /* BSE M5: motmarket.ru — «Мотоцикл BOSUER M5 (CB250F)»; CB250F = ZS172FMM-3A, 4 клапана (в заявке тоже 172FMM-3A) */
+  R("BSE", "M5", E, [["172FMM-3A", "Zongshen CB250F (172FMM-3A)"]], ["BSE M5 250", "Bosuer M5", "BSE M5 CB250F", "БСЕ М5"]);
   /* Запрос владельца 25.11.2026: JHL MX YB300H — Loncin LX176FMN (jhlmoto.ru), 27–28 л.с. */
   R("JHL", "MX YB300H", E, [["LON_YB300H", "Loncin YB300H (LX176FMN), 27 л.с."]], ["JHLofr MX YB300H", "MX26", "MX YB300H LX176FMN"]);
   /* XGZ = Xinguizun (подтвердил владелец). CQR250: 172FMM, 19–21 л.с. (объявления Авито/kolesa.kz); 172-3: название указывает на ZS172FMM-3A, продавцы пишут «300 см³, 24 л.с.» (maxmoto.su) — код не подтверждён */
