@@ -5,10 +5,10 @@
    страницу дольше 4 с, показываем сохранённую копию этой страницы, а свежую кладём в кэш на следующий раз.
    ИИ-механику интернет нужен всегда. */
 // --- сборка (scripts/build-assets.js) пишет эти строки сама, руками не править ---
-const VERSION = "mh-b922d5d614";
+const VERSION = "mh-61e74bf9c6";
 const BUILT = [
   "css/app.min.css?v=ee89f8ee61",
-  "js/data.min.js?v=f6a0679781",
+  "js/data.min.js?v=80fa985d2b",
   "js/kb.min.js?v=4c91442d6c",
   "js/app.min.js?v=9f95469b12",
   "js/motion.min.js?v=ad93390c5d",
