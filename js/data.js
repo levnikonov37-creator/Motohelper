@@ -11305,7 +11305,12 @@ var EV_SYM_OK = ["squeal", "clunk", "wheelhum", "suspsqueak", "lights", "nolight
   "forkbottom", "tires", "spokes", "brakes", "chain", "bolts", "kit", "evcharge"];
 var EV_KB_OK = ["brakes", "chain", "suspension", "vibration", "fuses", "brakeair", "pads", "forkseal", "wheel", "brakedirty", "linkage", "steeringbear", "forkoilold", "flasher", "short",
   "tirepressure", "wheelalign", "spokesloose", "discwarp", "forkbush", "swingbush", "mcbad", "brakehoseold", "sprockethub"];
-function guideOk(g, e) { if (isEV(e)) return !!g && EV_GUIDES.indexOf(g.id) >= 0; var f = g && e && GUIDE_NEED[g.id]; return !f || !!f(e); }
+/* без аккумулятора (только кик, зажигание от генератора — AC-CDI: кроссовые 2T, питбайки): про АКБ, его зарядку, утечку и стартер не говорим */
+function noBattery(e) { return !!e && !isEV(e) && e.groups.indexOf("efi") < 0 && !/Электро|электро/.test(e.start || ""); }
+var NOBAT_KB = ["batt", "parasitic", "regdiode", "charge", "starter", "strelay", "sprag"];
+var NOBAT_SYM = ["nocrank", "batdrain", "drainnight", "starterspin"];
+var NOBAT_GUIDES = ["battery-care", "lithium-battery", "parasitic-drain", "starter-relay", "starter-brushes", "starter-clutch", "charging", "regulator-replace"];
+function guideOk(g, e) { if (g && noBattery(e) && NOBAT_GUIDES.indexOf(g.id) >= 0) return false; if (isEV(e)) return !!g && EV_GUIDES.indexOf(g.id) >= 0; var f = g && e && GUIDE_NEED[g.id]; return !f || !!f(e); }
 /* признаки привода: кардан и ремень (не вариатор) — по ним прячем то, что про цепь и звёзды */
 Object.keys(ENGINES).forEach(function (id) {
   var e = ENGINES[id];
@@ -11314,9 +11319,9 @@ Object.keys(ENGINES).forEach(function (id) {
   else if (/ремень/i.test(e.gearbox || "")) { if (e.groups.indexOf("belt") < 0) e.groups.push("belt"); }
 });
 /* симптом [id, название, только-для, кроме-для]: подходит ли мотору */
-function symOk(i, e) { if (isEV(e)) return EV_SYM_OK.indexOf(i[0]) >= 0; return (!i[2] || e.groups.indexOf(i[2]) >= 0) && !(i[3] && i[3].some(function (g) { return e.groups.indexOf(g) >= 0; })); }
+function symOk(i, e) { if (isEV(e)) return EV_SYM_OK.indexOf(i[0]) >= 0; if (noBattery(e) && NOBAT_SYM.indexOf(i[0]) >= 0) return false; return (!i[2] || e.groups.indexOf(i[2]) >= 0) && !(i[3] && i[3].some(function (g) { return e.groups.indexOf(g) >= 0; })); }
 /* проверка / причина из базы знаний: only — хотя бы один признак, skip — ни одного */
-function kbOk(x, e) { if (isEV(e)) return !!x && EV_KB_OK.indexOf(x.id) >= 0; return (!x.only || x.only.some(function (g) { return g === e.id || e.groups.indexOf(g) >= 0; })) && !(x.skip && x.skip.some(function (g) { return g === e.id || e.groups.indexOf(g) >= 0; })); }
+function kbOk(x, e) { if (isEV(e)) return !!x && EV_KB_OK.indexOf(x.id) >= 0; if (x && noBattery(e) && NOBAT_KB.indexOf(x.id) >= 0) return false; return (!x.only || x.only.some(function (g) { return g === e.id || e.groups.indexOf(g) >= 0; })) && !(x.skip && x.skip.some(function (g) { return g === e.id || e.groups.indexOf(g) >= 0; })); }
 
 /* узел «Вариатор и редуктор» — у скутера вместо «Сцепления» и «КПП и звезды» на схеме мотора */
 AREAS.cvt = { t: "Вариатор и редуктор", kinds: ["cvtbelt", "rollers", "cvtclutch", "cvtvar", "cvtspring", "cvtsliders", "gearoil", "kickkit", "clutchholder"], diag: ["kick"],
