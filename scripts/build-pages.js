@@ -472,7 +472,7 @@ function buyHtml(e, b, pfx) {
   return `<div class="grp buy" id="${pfx}kupit"><h3>Где купить</h3>${L.map((x) => `<div class="buyrow"><b>${esc(x[0])}: ${esc(x[1])}</b><span>${SHOPS.map((sh) => shopLink(sh, x[2])).join("")}</span></div>`).join("")}
 <p class="small">Ищем точный номер на площадках. Перед покупкой сверь номер со старой деталью.</p></div>`;
 }
-const garageGroups = (e, v, b, pfx, cross, first) => `<div class="groups">${specGroups(e, v, b).map((g) => grpHtml(g, e, pfx)).join("")}${torqueHtml(e, b, pfx)}${cross ? crossHtml(b, pfx) : ""}${first && b ? forkHtml(b, pfx) : ""}${buyHtml(e, cross ? b : null, pfx)}${mixHtml(e, pfx)}</div>${srcNote(e)}`;
+const garageGroups = (e, v, b, pfx, cross, first) => `<div class="groups">${specGroups(e, v, b).map((g) => grpHtml(g, e, pfx)).join("")}${torqueHtml(e, b, pfx)}${cross ? crossHtml(b, pfx) : ""}${first && b && b.type !== "Квадроцикл" ? forkHtml(b, pfx) : ""}${buyHtml(e, cross ? b : null, pfx)}${mixHtml(e, pfx)}</div>${srcNote(e)}`;
 /* шпаргалка — первое, что видно на телефоне: масло, свеча, клапаны крупно, у каждой цифры — откуда она (✓ мануал или «типовое»);
    плитка ведёт к своему блоку с подробностями */
 const RNG = /\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?/;
@@ -639,7 +639,7 @@ function valuesTable(keys, okFn) {
 
 /* ===== подборки (тип + объём) и сравнения популярных моделей одного класса — только по данным базы ===== */
 const CC_CLS = (cc) => (cc <= 55 ? 50 : cc <= 75 ? 70 : cc <= 115 ? 110 : cc <= 135 ? 125 : cc <= 165 ? 150 : cc <= 215 ? 200 : cc <= 265 ? 250 : cc <= 320 ? 300 : cc <= 480 ? 450 : cc <= 700 ? 600 : cc <= 950 ? 900 : 1200);
-const TYPE_MANY = { "Эндуро": "Эндуро", "Питбайк": "Питбайки", "Мопед": "Мопеды", "Скутер": "Скутеры", "Мотард": "Мотарды", "Кросс-эндуро": "Кросс-эндуро", "Тур-эндуро": "Тур-эндуро", "Лёгкий эндуро": "Лёгкие эндуро", "Спорт": "Спортбайки", "Нейкед": "Нейкеды", "Чоппер": "Чопперы", "Классика": "Классические мотоциклы", "Турер": "Туреры", "Триал": "Триал" };
+const TYPE_MANY = { "Квадроцикл": "Квадроциклы", "Эндуро": "Эндуро", "Питбайк": "Питбайки", "Мопед": "Мопеды", "Скутер": "Скутеры", "Мотард": "Мотарды", "Кросс-эндуро": "Кросс-эндуро", "Тур-эндуро": "Тур-эндуро", "Лёгкий эндуро": "Лёгкие эндуро", "Спорт": "Спортбайки", "Нейкед": "Нейкеды", "Чоппер": "Чопперы", "Классика": "Классические мотоциклы", "Турер": "Туреры", "Триал": "Триал" };
 const hpOf = (b, v) => Number(v.hp || ENGINES[v.engine].hp) || 0;
 const groups = {};
 BIKES.forEach((b) => { const e = ENGINES[b.versions[0].engine]; if (!e.cc) return; const k = b.type + "|" + CC_CLS(e.cc); (groups[k] = groups[k] || []).push(b); });
@@ -766,6 +766,24 @@ const isEVBike = (b) => ENGINES[b.versions[0].engine].stroke === "EV";
       canon: SITE + "m/elektro/", crumbs, body, ld: [crumbLd(crumbs)] }));
   }
 }
+{
+  const list = BIKES.filter((b) => b.type === "Квадроцикл").sort((a, b) => (ENGINES[b.versions[0].engine].cc || 0) - (ENGINES[a.versions[0].engine].cc || 0) || COLL.compare(a.brand + a.name, b.brand + b.name));
+  if (list.length) {
+    const crumbs = [["MotoHelper", "/"], ["Каталог", "/m/"], ["Квадроциклы", null]];
+    const cell = (x) => esc(x && x !== "—" && !/мануал/i.test(x) ? String(x).split(/\s*\(|;\s/)[0].trim() : "по мануалу");
+    const rows = list.map((b) => { const v = b.versions[0], e = ENGINES[v.engine];
+      return `<tr><td><a href="/m/${bikeSlug.get(b)}/">${esc(b.brand + " " + b.name)}</a></td><td>${Math.round(e.cc)} см³<br><small>${v.hp || e.hp} л.с.</small></td><td>${esc(/кардан/i.test(e.gearbox) ? "4×4, кардан" : "цепь, задний")}</td><td>${cell(e.oilVol)}</td></tr>`; }).join("");
+    const body = `<section class="hero"><div class="kick">Каталог · ATV</div><h1>Квадро&shy;циклы</h1>
+<p class="lead">${list.length} ${plural(list.length, "модель", "модели", "моделей")}: мотор, масло и его объём, свеча, ремень вариатора, редукторы и слабые места. Раздел пополняется.</p></section>
+<div class="tbl"><table><thead><tr><th>Модель</th><th>Мотор</th><th>Привод</th><th>Масло</th></tr></thead><tbody>${rows}</tbody></table></div>
+<h2>Что обслуживать у квадроцикла, кроме мотора</h2><ul><li>Масло в переднем и заднем редукторах — уровень и цвет, после бродов особенно: молочное масло значит вода.</li><li>Ремень вариатора — осмотр трещин и износа; после брода слить воду из крышки вариатора.</li><li>Пыльники ШРУС и рулевые тяги — после каждого выезда в грязь.</li><li>Давление в шинах низкое: 0,3–0,5 бар — точное на табличке на раме.</li></ul>
+<div class="chips"><a class="chip" href="/m/remont/atv-diff-oil/">Масло в редукторах</a><a class="chip" href="/m/remont/atv-cvt-belt/">Ремень вариатора</a><a class="chip" href="/m/remont/atv-cv-boot/">Пыльник ШРУС</a></div>
+<div class="grid models">${list.map((b) => modelCard(b, true)).join("")}</div>`;
+    files.set("m/kvadro/index.html", page({ title: "Квадроциклы: CFMOTO, Stels, Segway, Linhai, РМ — масло, свечи, ТО | MotoHelper",
+      desc: `${list.length} квадроциклов: CFMOTO CFORCE, Stels Guepard и Leopard, Segway Snarler, Linhai, Русская механика, Avantis, Motoland — мотор, масло, свеча, редукторы, ремень вариатора и слабые места.`,
+      canon: SITE + "m/kvadro/", crumbs, body, ld: [crumbLd(crumbs)] }));
+  }
+}
 BIKES.forEach((b) => {
   if (isEVBike(b)) return evModelPage(b);
   const slug = bikeSlug.get(b), canon = SITE + "m/" + slug + "/";
@@ -783,7 +801,7 @@ BIKES.forEach((b) => {
     const iss = weak(e).length ? `<h2 id="${pfx}slabye">Слабые места</h2><ul class="iss">${weak(e).map((x) => `<li class="${x.sev}"><span class="sev">${SEV[x.sev] || ""}</span><b>${esc(x.t)}</b>${esc(x.fix)}</li>`).join("")}</ul>` : "";
     const keyG = guidesOf(e).filter((g) => KEY_GUIDES.indexOf(g.id) >= 0);
     const more = `<div class="chips"><a class="chip" href="/m/motor/${engSlug[v.engine]}/">Всё о моторе ${esc(e.code)} →</a>${sparkChips(e)}<a class="chip" href="/m/provodka/${ctx.wiringType(e)}/">${WIRE_ANCHOR[ctx.wiringType(e)] || "Схема электрики"}</a>${keyG.map((g) => `<a class="chip" href="/m/remont/${g.id}/">${esc(g.title)}</a>`).join("")}</div>`;
-    return `<section class="ver">${head}<div class="tiles">${cheat(e, v, pfx, vi === 0 ? b : null)}</div>${jumpNav(e, pfx, weak(e).length, cross, buyItems(e, cross ? b : null).length > 0, vi === 0)}${toolsNav(e, appLink(b, vi))}${approx}${groups}${iss}${carbUpHtml(e, pfx, appLink(b, vi) + "&r=tune")}${vi === 0 && consOf(b).length ? `<div class="chips">${consChips(b)}</div>` : ""}${vi === 0 && modelTuneHas(b) ? `<div class="chips"><a class="chip" href="/m/${slug}/tuning/">Тюнинг ${esc(full)} по шагам: резвее, мощнее, быстрее →</a></div>` : ""}${more}
+    return `<section class="ver">${head}<div class="tiles">${cheat(e, v, pfx, vi === 0 ? b : null)}</div>${jumpNav(e, pfx, weak(e).length, cross, buyItems(e, cross ? b : null).length > 0, vi === 0 && b.type !== "Квадроцикл")}${toolsNav(e, appLink(b, vi))}${approx}${groups}${iss}${carbUpHtml(e, pfx, appLink(b, vi) + "&r=tune")}${vi === 0 && consOf(b).length ? `<div class="chips">${consChips(b)}</div>` : ""}${vi === 0 && modelTuneHas(b) ? `<div class="chips"><a class="chip" href="/m/${slug}/tuning/">Тюнинг ${esc(full)} по шагам: резвее, мощнее, быстрее →</a></div>` : ""}${more}
 <a class="cta" href="${appLink(b, vi)}">Ремонт, запчасти и ИИ-механик для ${esc(full)} →</a><div class="chips"><a class="chip" href="${appLink(b, vi)}&amp;add=1">☆ Сохранить ${esc(b.versions.length > 1 ? full + " (" + verName(v, vi, e) + ")" : full)} в гараж — журнал ТО и напоминания</a></div></section>`;
   }).join("\n");
   const others = neighbours(b);
@@ -850,7 +868,7 @@ ${(() => { const n = {}; list.forEach((b) => b.versions.forEach((v) => (n[v.engi
   const body = `<section class="hero"><div class="kick">Справочник</div><h1>Каталог мотоциклов</h1>
 <p class="lead">Мотоциклы, питбайки и мопеды: мотор, масло и сколько заливать, свечи, зазоры клапанов, жиклёры и слабые места.</p>
 <div class="chips"><span class="chip">${BIKES.length} ${plural(BIKES.length, "модель", "модели", "моделей")}</span><span class="chip">${brands.length} ${plural(brands.length, "марка", "марки", "марок")}</span><span class="chip">${ENG_N} ${plural(ENG_N, "мотор", "мотора", "моторов")}</span></div></section>
-<div class="grid" style="margin-bottom:14px"><a class="card big" href="/m/polomka/"><b>Неисправности</b></a><a class="card big" href="/m/remont/"><b>Инструкции</b></a><a class="card big" href="/m/motor/"><b>Моторы</b></a><a class="card big" href="/m/tuning/"><b>Тюнинг по моторам</b></a><a class="card big" href="/m/provodka/"><b>Схемы электрики</b></a><a class="card big" href="/m/maslo/"><b>Масло по моторам</b></a><a class="card big" href="/m/svechi/"><b>Свечи и аналоги</b></a><a class="card big" href="/m/rashodnik/"><b>Расходники по номерам</b></a><a class="card big" href="/m/klapany/"><b>Зазоры клапанов</b></a><a class="card big" href="/m/podborka/"><b>Подборки</b></a><a class="card big" href="/m/sravnenie/"><b>Сравнения</b></a><a class="card big" href="/m/elektro/"><b>Электромотоциклы</b></a></div>
+<div class="grid" style="margin-bottom:14px"><a class="card big" href="/m/polomka/"><b>Неисправности</b></a><a class="card big" href="/m/remont/"><b>Инструкции</b></a><a class="card big" href="/m/motor/"><b>Моторы</b></a><a class="card big" href="/m/tuning/"><b>Тюнинг по моторам</b></a><a class="card big" href="/m/provodka/"><b>Схемы электрики</b></a><a class="card big" href="/m/maslo/"><b>Масло по моторам</b></a><a class="card big" href="/m/svechi/"><b>Свечи и аналоги</b></a><a class="card big" href="/m/rashodnik/"><b>Расходники по номерам</b></a><a class="card big" href="/m/klapany/"><b>Зазоры клапанов</b></a><a class="card big" href="/m/podborka/"><b>Подборки</b></a><a class="card big" href="/m/sravnenie/"><b>Сравнения</b></a><a class="card big" href="/m/elektro/"><b>Электромотоциклы</b></a><a class="card big" href="/m/kvadro/"><b>Квадроциклы</b></a></div>
 <div class="search">${SEARCH_ICON}<input id="q" type="search" placeholder="Найти модель: «Kayo T2», «CRF250», «174»" autocomplete="off" aria-label="Поиск модели" /></div>
 <div id="res" class="grid models res"></div>
 ${showcase()}
@@ -1672,7 +1690,7 @@ ${bikes.length ? `<h2>Модели</h2><div class="chips">${bikes.map((b) => `<a
 const urls = [SITE, SITE + "m/", SITE + "m/motor/", SITE + "m/remont/", SITE + "m/polomka/"].concat(brands.map((br) => SITE + "m/" + brandSlug[br] + "/"),
   GUIDES.map((g) => SITE + "m/remont/" + g.id + "/"), DIAG.map((d) => SITE + "m/polomka/" + d.id + "/"),
   BIKES.map((b) => SITE + "m/" + bikeSlug.get(b) + "/"), engIds.map((id) => SITE + "m/motor/" + engSlug[id] + "/"),
-  [SITE + "m/podborka/", SITE + "m/sravnenie/", SITE + "m/tuning/"], files.has("m/elektro/index.html") ? [SITE + "m/elektro/"] : [], HUBS, TUNE_PAGES.map((t) => t.canon), MODEL_TUNE_PAGES.map((t) => t.canon), [SITE + "m/provodka/"], WIRE_PAGES.map((t) => t.canon), podKeys.map((k) => SITE + "m/podborka/" + podSlug[k] + "/"), compares.map((c) => SITE + "m/sravnenie/" + c.slug + "/"), probPages, engProbPages, SPARK_PAGES.map((x) => x.canon), CONS_PAGES.length ? [SITE + "m/rashodnik/"].concat(CONS_PAGES.map((x) => x.canon)) : []);
+  [SITE + "m/podborka/", SITE + "m/sravnenie/", SITE + "m/tuning/"], files.has("m/elektro/index.html") ? [SITE + "m/elektro/"] : [], files.has("m/kvadro/index.html") ? [SITE + "m/kvadro/"] : [], HUBS, TUNE_PAGES.map((t) => t.canon), MODEL_TUNE_PAGES.map((t) => t.canon), [SITE + "m/provodka/"], WIRE_PAGES.map((t) => t.canon), podKeys.map((k) => SITE + "m/podborka/" + podSlug[k] + "/"), compares.map((c) => SITE + "m/sravnenie/" + c.slug + "/"), probPages, engProbPages, SPARK_PAGES.map((x) => x.canon), CONS_PAGES.length ? [SITE + "m/rashodnik/"].concat(CONS_PAGES.map((x) => x.canon)) : []);
 {
   const vh = {};
   for (const [f, c] of files) if (/@@V:/.test(c)) files.set(f, c.replace(/@@V:([\w./-]+)@@/g, (m, a) => vh[a] || (vh[a] = require("crypto").createHash("sha1").update(files.get(a) || "").digest("hex").slice(0, 10))));
