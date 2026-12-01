@@ -68,6 +68,14 @@ const abc = (a, b) => (cyr(a) - cyr(b)) || COLL.compare(a, b);
 const plural = (n, a, b, c) => (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c);
 const ENG_N = new Set(BIKES.flatMap((b) => b.versions.map((v) => v.engine))).size;
 
+/* заметная плашка на каждой странице: «Нет твоей модели? Не согласен с мануалом?» → раздел заявок /m/zayavka/ */
+const ZBAR = `<a class="zbar" href="/m/zayavka/"><span class="zb-t"><b>Нет твоей модели?</b> Не согласен с мануалом?</span><span class="zb-go">Напиши нам →</span></a>`;
+const ZCSS = `.zbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 14px;padding:12px 14px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(#111317,#111317) padding-box,linear-gradient(120deg,#22d3ee,#a855f7,#ec4899) border-box;border:1.5px solid transparent;box-shadow:0 0 24px -10px #a855f7}
+.zbar .zb-t{font:500 15px/1.3 var(--cond)}.zbar b{color:#67e8f9}.zbar .zb-go{font:600 14px var(--cond);padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#22d3ee,#a855f7);color:#fff;white-space:nowrap}
+.zform{margin:14px 0 22px;padding:16px;border-radius:14px;background:#111317;border:1px solid rgba(255,255,255,.12)}.zform h2{margin-top:0}
+.zform label{display:block;margin:10px 0 4px;font:600 14px var(--cond);color:#cbd5e1}.zform input,.zform textarea{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#0b0c0f;color:#fff;font:400 16px var(--sans,inherit)}
+.zform textarea{min-height:96px;resize:vertical}.zform button{margin-top:14px;width:100%;padding:13px;border:0;border-radius:10px;font:600 16px var(--cond);color:#fff;background:linear-gradient(135deg,#22d3ee,#a855f7,#ec4899);cursor:pointer}
+.zform .zmsg{margin-top:10px;font:500 14px var(--cond);color:#86efac}.zform .zmsg.err{color:#fca5a5}.ztabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}`;
 const CSS = `.fbk{margin:18px 0 8px}.fbk summary{cursor:pointer;display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font:600 15px var(--cond)}.fbk form{display:grid;gap:8px;margin-top:10px}.fbk select,.fbk input,.fbk textarea{padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px var(--body);min-width:0}.fbk textarea{resize:vertical}.fbk-btns{display:flex;flex-wrap:wrap;gap:8px}.fbk button{padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card2);color:var(--ink);font:600 15px var(--cond);cursor:pointer}.fbk button[type=submit]{background:#fff;color:#000;border-color:#fff}.fbk button:disabled{opacity:.5}.fbk-msg{margin:8px 0 0;color:var(--muted)}
 :root{color-scheme:dark;--bg:#000000;--card:#0E0E0E;--card2:#151515;--line:rgba(255,255,255,0.132);--ink:#F2F2F2;--muted:#9A9A9A;--acc:#FFFFFF;--acc2:#E6E6E6;--pink:#8F8F8F;
 --display:"Russo One","Arial Black",Impact,sans-serif;--cond:"Fira Sans Condensed","Fira Sans Condensed Fallback","Arial Narrow",Arial,sans-serif;--body:"Fira Sans","Fira Sans Fallback","Segoe UI",Roboto,Arial,sans-serif}
@@ -330,6 +338,7 @@ function page({ title, desc, canon, canonTo, crumbs, body, ld, js, sticky, ask, 
 <header class="top"><a class="logo" href="/"><i>MH</i>MotoHelper</a><a class="open" href="${sticky || "/"}">Открыть приложение</a></header>
 <main>
 <nav class="crumbs">${crumbs.map((c) => (c[1] ? `<a href="${c[1]}">${esc(c[0])}</a>` : esc(c[0]))).join(" › ")}</nav>
+${canon === SITE + "m/zayavka/" ? "" : ZBAR}
 ${body}
 ${shareBar(canon, title)}
 ${ask ? askBlock(ask) : ""}
@@ -783,6 +792,30 @@ const isEVBike = (b) => ENGINES[b.versions[0].engine].stroke === "EV";
       desc: `${list.length} квадроциклов: CFMOTO CFORCE, Stels Guepard и Leopard, Segway Snarler, Linhai, Русская механика, Avantis, Motoland — мотор, масло, свеча, редукторы, ремень вариатора и слабые места.`,
       canon: SITE + "m/kvadro/", crumbs, body, ld: [crumbLd(crumbs)] }));
   }
+}
+{
+  const crumbs = [["MotoHelper", "/"], ["Каталог", "/m/"], ["Заявки и исправления", null]];
+  const body = `<section class="hero"><div class="kick">Мы читаем каждую</div><h1>Нет твоей модели? Не согласен с мануалом?</h1>
+<p class="lead">Все заявки — только здесь, на сайте: в комментариях они теряются. Каждое утро проверяем новые: модели добавляем, цифры сверяем с руководствами и исправляем.</p>
+<div class="ztabs"><a class="chip" href="#model">＋ Добавить модель</a><a class="chip" href="#fix">✎ Исправить данные</a></div></section>
+<form class="zform" id="model" data-kind="model"><h2>Добавить модель</h2>
+<label for="zm">Марка и модель</label><input id="zm" name="model" required maxlength="120" placeholder="Например, Kayo T2 300 или CFMOTO CFORCE 450">
+<label for="ze">Мотор, если знаешь</label><input id="ze" name="engine" maxlength="80" placeholder="Например, ZS174MN-5 (NB300) — код на картере">
+<button type="submit">Отправить заявку</button><p class="zmsg" role="status"></p></form>
+<form class="zform" id="fix" data-kind="fix"><h2>Исправить данные</h2>
+<label for="zb">Мотоцикл или мотор</label><input id="zb" name="bike" required maxlength="120" placeholder="Например, Motoland XR250 / 172FMM">
+<label for="zt">Что не так и как правильно</label><textarea id="zt" name="text" required maxlength="2000" placeholder="Например: объём масла 1,2 л, а не 1,0 л — руководство владельца, стр. 34"></textarea>
+<label for="zc">Контакт для уточнения (необязательно)</label><input id="zc" name="contact" maxlength="120" placeholder="Telegram или почта">
+<button type="submit">Отправить исправление</button><p class="zmsg" role="status"></p></form>
+<p class="small">Модель без мотора не добавляем — ничего не выдумываем. Цифры меняем только по руководству или данным производителя, поэтому укажи, откуда цифра.</p>
+<div class="chips"><a class="chip" href="https://t.me/motohelperru" target="_blank" rel="noopener">Наш канал в Telegram →</a><a class="chip" href="/m/elektro/">Электромотоциклы</a><a class="chip" href="/m/kvadro/">Квадроциклы</a></div>`;
+  const ZJS = `(function(){var ep="";fetch("/ai-config.json").then(function(r){return r.json()}).then(function(j){ep=j.endpoint}).catch(function(){});
+document.querySelectorAll("form.zform").forEach(function(f){f.addEventListener("submit",function(ev){ev.preventDefault();var m=f.querySelector(".zmsg"),b=f.querySelector("button");m.className="zmsg";if(!ep){m.className="zmsg err";m.textContent="Сервер не ответил — попробуй через минуту.";return}
+var e=f.elements,body=f.dataset.kind==="model"?{modelreq:{model:e.model.value.trim(),engine:e.engine.value.trim(),q:e.model.value.trim(),page:"/m/zayavka/"}}:{feedback:{bike:e.bike.value.trim(),engine:"",text:e.text.value.trim(),contact:e.contact.value.trim(),page:location.href}};
+b.disabled=true;fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;f.reset();m.textContent=f.dataset.kind==="model"?"Спасибо! Заявка принята — проверим и добавим, если найдём мотор.":"Спасибо! Сверим с руководством и исправим.";if(window.ym)try{ym(113844391,"reachGoal",f.dataset.kind==="model"?"model_req":"page_fix")}catch(x){}}).catch(function(){m.className="zmsg err";m.textContent="Не получилось отправить — попробуй ещё раз."}).then(function(){b.disabled=false})})})})();`;
+  files.set("m/zayavka/index.html", page({ title: "Нет твоей модели? Не согласен с мануалом? — заявки | MotoHelper",
+    desc: "Добавить мотоцикл, питбайк, квадроцикл или электромотоцикл в MotoHelper и исправить неверные цифры. Все заявки — здесь, проверяем каждое утро.",
+    canon: SITE + "m/zayavka/", crumbs, body, ld: [crumbLd(crumbs)], js: ZJS }));
 }
 BIKES.forEach((b) => {
   if (isEVBike(b)) return evModelPage(b);
@@ -1296,7 +1329,7 @@ span.chip{min-height:30px;padding:3px 10px;font:500 13px var(--cond);background:
 .search input{border-radius:14px}.top{padding-inline:max(16px,calc((100% - 940px)/2 + 16px))}
 /* подвал: ссылки списком без дыр */
 .tile b.long{overflow-wrap:anywhere}.fnav{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:8px}.fnav a{display:inline-flex;align-items:center;min-height:40px;padding:0}`;
-files.set("m/m.css", fs.readFileSync(path.join(ROOT, "fonts/fonts.css"), "utf8") + "\n" + CSS + "\n" + GARAGE_CSS + "\n");
+files.set("m/m.css", fs.readFileSync(path.join(ROOT, "fonts/fonts.css"), "utf8") + "\n" + CSS + "\n" + GARAGE_CSS + "\n" + ZCSS + "\n");
 files.set("m/ask.js", ASK_JS + "\n");
 files.set("m/share.js", SHARE_JS + "\n");
 files.set("m/rv.js", RV_JS + "\n");
@@ -1690,7 +1723,7 @@ ${bikes.length ? `<h2>Модели</h2><div class="chips">${bikes.map((b) => `<a
 const urls = [SITE, SITE + "m/", SITE + "m/motor/", SITE + "m/remont/", SITE + "m/polomka/"].concat(brands.map((br) => SITE + "m/" + brandSlug[br] + "/"),
   GUIDES.map((g) => SITE + "m/remont/" + g.id + "/"), DIAG.map((d) => SITE + "m/polomka/" + d.id + "/"),
   BIKES.map((b) => SITE + "m/" + bikeSlug.get(b) + "/"), engIds.map((id) => SITE + "m/motor/" + engSlug[id] + "/"),
-  [SITE + "m/podborka/", SITE + "m/sravnenie/", SITE + "m/tuning/"], files.has("m/elektro/index.html") ? [SITE + "m/elektro/"] : [], files.has("m/kvadro/index.html") ? [SITE + "m/kvadro/"] : [], HUBS, TUNE_PAGES.map((t) => t.canon), MODEL_TUNE_PAGES.map((t) => t.canon), [SITE + "m/provodka/"], WIRE_PAGES.map((t) => t.canon), podKeys.map((k) => SITE + "m/podborka/" + podSlug[k] + "/"), compares.map((c) => SITE + "m/sravnenie/" + c.slug + "/"), probPages, engProbPages, SPARK_PAGES.map((x) => x.canon), CONS_PAGES.length ? [SITE + "m/rashodnik/"].concat(CONS_PAGES.map((x) => x.canon)) : []);
+  [SITE + "m/podborka/", SITE + "m/sravnenie/", SITE + "m/tuning/"], files.has("m/elektro/index.html") ? [SITE + "m/elektro/"] : [], files.has("m/kvadro/index.html") ? [SITE + "m/kvadro/"] : [], [SITE + "m/zayavka/"], HUBS, TUNE_PAGES.map((t) => t.canon), MODEL_TUNE_PAGES.map((t) => t.canon), [SITE + "m/provodka/"], WIRE_PAGES.map((t) => t.canon), podKeys.map((k) => SITE + "m/podborka/" + podSlug[k] + "/"), compares.map((c) => SITE + "m/sravnenie/" + c.slug + "/"), probPages, engProbPages, SPARK_PAGES.map((x) => x.canon), CONS_PAGES.length ? [SITE + "m/rashodnik/"].concat(CONS_PAGES.map((x) => x.canon)) : []);
 {
   const vh = {};
   for (const [f, c] of files) if (/@@V:/.test(c)) files.set(f, c.replace(/@@V:([\w./-]+)@@/g, (m, a) => vh[a] || (vh[a] = require("crypto").createHash("sha1").update(files.get(a) || "").digest("hex").slice(0, 10))));
