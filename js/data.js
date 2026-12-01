@@ -9239,6 +9239,8 @@ mergeFamily("Stels", "Delta", [
      Colt 2 — universalmotors.ru, rider62.ru, cmoto.ru (139FMB, в документах 49,9 см³, на деле 110) */
   R("BRZ", "X5M", "Эндуро", [["172FMM-5", "ZS172FMM-5 (PR250), 21 л.с.", { approx: true }]], ["X5M 250", "X5 M", "BRZ X5M Black Edition"]);
   R("Colt", "2", "Мопед", [["139FMB", "139FMB, в документах 49,9 см³, на деле 110"]], ["Colt 2", "Colt 2 Alloy", "Кольт 2"]);
+  /* заявка 01.12: JHL L3 PR300 Pro — x-m.su, motosyug.ru, jhlmoto.ru (Zongshen ZS177FMN, PR300 Pro) */
+  R("JHL", "L3 PR300 Pro", "Эндуро", [["FIXCN_PR300PRO", "ZS177FMN (PR300 Pro)"]], ["L3", "JHL L3", "JHLmoto L3", "L3 PR300"]);
   /* заявки 01.12: другие написания уже имеющихся моделей */
   [["Racer", "Z4", ["Z4L", "Racer Z4L"]], ["Besuda", "008 NB300", ["008 300", "Besuda 008 300", "Бесуда 008"]],
    ["Motoland", "Enduro LT 250", ["250 Enduro LT", "XF250-B", "Enduro LT Neon", "250 Enduro LT Neon"]]].forEach(function (r) {
