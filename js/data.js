@@ -9233,6 +9233,14 @@ mergeFamily("Stels", "Delta", [
      Vento Riva II RX — 21vek.by (139FMA, в документах 48 см³; продают как 110–125) */
   R("OXO", "Venom 300", "Эндуро", [["PR300", "ZS175FMN, 271 см³, 25 л.с.", { approx: true }]], ["Venom 300", "Оксо Веном 300"]);
   R("Vento", "Riva II RX", "Мопед", [["139FMB", "139FMA, в документах 48 см³, на деле 110–125", { approx: true }]], ["Riva 2 RX", "Riva 2", "Riva-II RX", "VMC Riva II RX", "Вента Рива 2"]);
+  /* заявка 01.12: Sanchez Maniac PR300 — объявления дилеров на auto.ru (Sanchez Maniac, 271 см³, 23 л.с. — как у ZS175FMN) */
+  R("Sanchez", "Maniac PR300", "Эндуро", [["PR300", "271 см³, 23 л.с.", { approx: true }]], ["Sanchez Maniac", "Maniac 300", "Санчес Маньяк"]);
+  /* заявки 01.12: другие написания уже имеющихся моделей */
+  [["Racer", "Z4", ["Z4L", "Racer Z4L"]], ["Besuda", "008 NB300", ["008 300", "Besuda 008 300", "Бесуда 008"]],
+   ["Motoland", "Enduro LT 250", ["250 Enduro LT", "XF250-B", "Enduro LT Neon", "250 Enduro LT Neon"]]].forEach(function (r) {
+    var b = BIKES.filter(function (x) { return x.brand === r[0] && x.name === r[1]; })[0];
+    if (b) b.aka = (b.aka || []).concat(r[2]);
+  });
   R("Fxmoto", "Runner", "Мопед", [["139FMB", "139FMB, 125 см³ (в документах 49)"]], ["FX moto Runner", "Fxmoto Runner Off Road", "ФХ мото Раннер"]);
   /* Fxmoto YZ250: daysen.ru — «ZS 165FMM (CB250D)»; bymotors.by пишет 166FMM */
   R("Fxmoto", "YZ250", E, [["165FMM", "ZS165FMM (CB250D)", A]], ["FX Moto YZ-250", "Fxmoto YZ 250"]);
