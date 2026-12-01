@@ -9235,6 +9235,10 @@ mergeFamily("Stels", "Delta", [
   R("Vento", "Riva II RX", "Мопед", [["139FMB", "139FMA, в документах 48 см³, на деле 110–125", { approx: true }]], ["Riva 2 RX", "Riva 2", "Riva-II RX", "VMC Riva II RX", "Вента Рива 2"]);
   /* заявка 01.12: Sanchez Maniac PR300 — объявления дилеров на auto.ru (Sanchez Maniac, 271 см³, 23 л.с. — как у ZS175FMN) */
   R("Sanchez", "Maniac PR300", "Эндуро", [["PR300", "271 см³, 23 л.с.", { approx: true }]], ["Sanchez Maniac", "Maniac 300", "Санчес Маньяк"]);
+  /* заявки 01.12: BRZ X5M — g-20.ru, centrobike.ru, startmoto.pro, motolifeshop.ru (172FMM-PR / ZS172FMM-5 с балансиром, 21 л.с.; есть EFI);
+     Colt 2 — universalmotors.ru, rider62.ru, cmoto.ru (139FMB, в документах 49,9 см³, на деле 110) */
+  R("BRZ", "X5M", "Эндуро", [["172FMM-5", "ZS172FMM-5 (PR250), 21 л.с.", { approx: true }]], ["X5M 250", "X5 M", "BRZ X5M Black Edition"]);
+  R("Colt", "2", "Мопед", [["139FMB", "139FMB, в документах 49,9 см³, на деле 110"]], ["Colt 2", "Colt 2 Alloy", "Кольт 2"]);
   /* заявки 01.12: другие написания уже имеющихся моделей */
   [["Racer", "Z4", ["Z4L", "Racer Z4L"]], ["Besuda", "008 NB300", ["008 300", "Besuda 008 300", "Бесуда 008"]],
    ["Motoland", "Enduro LT 250", ["250 Enduro LT", "XF250-B", "Enduro LT Neon", "250 Enduro LT Neon"]]].forEach(function (r) {
