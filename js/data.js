@@ -883,7 +883,37 @@ var WORKS = [
 var PART_CVT_NO = ["clutchsprings", "clutchcable", "clutchlever", "clutchdiscs", "clutchgasket", "shift", "shiftlever", "brakepedal", "swingbush", "swingaxle", "neutral", "clutchswitch", "spokes", "rimtape", "tube", "pv"];
 var PART_CARB_KINDS = ["carb", "carbkit", "jets", "jets2", "needle", "floatvalve", "choke"];
 var PART_CHAIN_KINDS = ["chain", "chain2", "chainlock", "chainlube", "chainclean", "chainroller", "chainguide", "chainadj", "swingslider", "sprocketF", "sprocketR", "sprocketR2", "sprocketguard", "chaintool"];
+/* электромотоцикл: из запчастей ему нужны только ходовая, тормоза, цепь, свет и пластик — моторных деталей ДВС у него нет */
+var PART_EV_OK = ["airpump", "axleF", "axleR", "banjobolt", "banjowashers", "bars", "bearing", "bleeder", "bolts", "brakecable", "brakecleaner", "brakedisc", "brakediscR",
+  "brakefluid", "brakefluid2", "brakehose", "brakelever", "brakepedal", "brakeshoes", "caliperbracket", "caliperkit", "chain", "chain2", "chainadj", "chainclean", "chainguide",
+  "chainlock", "chainlube", "chainroller", "chaintool", "clamp", "clamps", "connectors", "dielectric", "discbolts", "discguard", "fender", "flasher", "forkbush", "forkdust",
+  "forkgaiters", "forkguards", "forkleg", "forkoil", "forkoil2", "forkoil3", "forkseals", "forksprings", "forktube", "frameguard", "framerubber", "fuse", "fusebox", "grab",
+  "grease", "grease2", "gripheat", "grips", "ground", "handguards", "handguards2", "handlebar", "headlight", "horn", "ignswitch", "killswitch", "ledresistor", "levers", "lift",
+  "linkage", "linkrocker", "linkrod", "loctite", "mask", "mastercyl", "mastercylR", "mckit", "mirrors", "mousse", "moussegel", "mudguard", "multimeter", "padpins", "padsF",
+  "padsF2", "padsR", "padsR2", "pegs", "pegs2", "pegspring", "plastic", "relay", "rim", "rimlock", "rimtape", "seat", "seatcover", "shock", "shockboot", "shockbush",
+  "shockseal", "shockspring", "shrouds", "sideplates", "sidestand", "sidestand2", "skid", "sockets", "speedo", "spokes", "sprocketF", "sprocketR", "sprocketR2", "sprocketguard",
+  "standspring", "steering", "swingaxle", "swingbush", "swingguard", "swingkit", "swingslider", "switches", "taillight", "tireF", "tireR", "tiregauge", "tirelevers", "torque",
+  "trip", "tube", "turns", "usb", "valvecore", "wd", "wheelbearing", "wheelseal", "wireset"];
+function isEV(eng) { return !!eng && eng.stroke === "EV"; }
+/* коротко для плитки: до первой скобки, «; » или «, » (десятичная запятая «2,4» остаётся) */
+function evShort(x) { return String(x || "").split(/\s*\(|;\s|,\s/)[0].trim(); }
+/* характеристики электромотоцикла строками [название, значение] — для страницы модели и приложения */
+function evSpecRows(e) {
+  return [["Мощность", e.power || (e.hp ? e.hp + " л.с. (пик)" : "")], ["Момент", e.torque], ["Батарея", e.battery], ["Зарядка", e.charge], ["Запас хода", e.range],
+    ["Макс. скорость", e.vmax ? "≈ " + e.vmax + " км/ч" : ""], ["Вес", e.weight], ["Охлаждение", e.cooling], ["Мотор", e.motor], ["Передача", e.gearbox]]
+    .filter(function (r) { return r[1] && String(r[1]).trim() && r[1] !== "—"; });
+}
+/* обслуживание электромотоцикла: что остаётся вместо масла, свечей и клапанов */
+var EV_TO = [
+  ["Цепь и звёзды", "смазка каждые 200–300 км и после мойки или грязи, натяжка по провису, звёзды — вместе с цепью"],
+  ["Тормоза", "колодки — по износу, жидкость — раз в 1–2 года (тип — на крышке бачка)"],
+  ["Подвеска", "сальники и масло в вилке, обслуживание амортизатора — как на бензиновом по моточасам"],
+  ["Подшипники", "колёса, рулевая, маятник и рычаги — проверка люфта перед сезоном, смазка"],
+  ["Разъёмы и проводка", "после мойки — просушить, раз в сезон — диэлектрическая смазка на силовые разъёмы"],
+  ["Батарея", "хранить на 50–70 %, раз в месяц подзаряжать, заряжать в тепле; не оставлять на морозе разряженной"]
+];
 function fits(item, eng) {
+  if (isEV(eng)) return !!item.kind && PART_EV_OK.indexOf(item.kind) >= 0 && (!item.fit || !item.fit.length || item.fit.some(function (f) { return f === eng.id || eng.groups.indexOf(f) >= 0; }));
   /* need — без этого узла деталь не нужна: стартер — только при электростартере, кик — только при кике */
   if (item.need && eng && eng.groups.indexOf(item.need) < 0) return false;
   if (item.kind && eng && eng.groups) {
@@ -1137,6 +1167,14 @@ function carbRange(e) {
 
 /* Пункты ТО с учётом пробега */
 function maintItems(e) {
+  /* электро: масла, фильтров, свечи и клапанов нет — обслуживается ходовая, тормоза и разъёмы (интервалы — типовые, сверь с мануалом) */
+  if (isEV(e)) return [
+    { id: "chain", t: "Смазка и натяжка цепи", every: 300 },
+    { id: "brakes", t: "Тормоза: колодки и жидкость — осмотр", every: 1000 },
+    { id: "connectors", t: "Разъёмы и проводка: просушить, смазать", every: 1000 },
+    { id: "bearings", t: "Подшипники колёс, рулевой и маятника — люфт", every: 3000 },
+    { id: "fork", t: "Масло в вилке", every: 5000 }
+  ];
   /* 4T кроссовой техники и питбайков обслуживают по моточасам (oilInt / valveInt уже в моточасах — см. buildSpec) */
   if (e.hours && e.stroke !== "2T") {
     var h = [
@@ -1363,12 +1401,14 @@ var TUNE_EXCL = [["cdi", "cdi-prog"], ["sp-tq", "sp-sp"], ["pe30", "pwk", "pwk28
 
 
 /* --- проверка перед выездом --- */
+/* электро: у него нет масла, бензина, антифриза мотора, тросов газа и выхлопа — эти пункты проверок и сезонных списков пропускаем */
+var EV_SKIP = ["cables", "cvtcables", "oil", "coolant", "fuel", "gear2t", "gearcvt", "carb", "fog", "battery", "mice", "plugs", "air", "throttle"];
 var PRERIDE = [
   ["tires", "Шины: давление и порезы"], ["spokes", "Спицы: ни одна не болтается", null, ["cvt"]], ["brakes", "Тормоза: оба держат, жидкость в норме"],
   ["chain", "Цепь: провис 30–40 мм, смазана", null, ["cvt", "shaft", "belt"]], ["cables", "Газ возвращается сам, сцепление с ходом", null, ["cvt"]],
   ["cvtcables", "Газ возвращается сам, оба тормоза с ходом", "cvt"], ["oil", "Уровень масла", null, ["2t"]],
   ["coolant", "Антифриз в бачке", "liquid"], ["lights", "Свет и сигнал"], ["bolts", "Оси колёс и руль затянуты"],
-  ["fuel", "Бензин (2T — смесь!)"], ["kit", "Инструмент, камера, насос, телефон заряжен"]
+  ["fuel", "Бензин (2T — смесь!)"], ["evcharge", "Батарея заряжена, разъём зарядки сухой и закрыт", "ev"], ["kit", "Инструмент, камера, насос, телефон заряжен"]
 ];
 
 
@@ -1959,6 +1999,8 @@ function solveVPower(watts, P) {
 /* items — доработки, которые считаем установленными (TUNING-объекты) */
 function speedFor(eng, bike, cu, items, opt) {
   opt = opt || {}; cu = cu || {}; items = items || [];
+  /* электро: максималку задаёт контроллер, а не обороты и звёзды — берём заводскую, если она известна */
+  if (isEV(eng)) return { v: eng.vmax || 0, vGear: eng.vmax || 0, vPow: eng.vmax || 0, limit: "power", front: 0, rear: 0, rim: 0, red: 0, hp: eng.hp, def: [0, 0], perK: 0, ev: true };
   var c = speedClass(bike, eng), P = Object.assign({}, SPEED_CLS[c] || SPEED_CLS.enduro);
   if ((eng.layout || "single") !== "single") { P.m += 70; P.cda += 0.05; }
   var def = defaultSprockets(bike, eng);
@@ -2783,6 +2825,11 @@ function wiringType(e) {
 
 /* Моменты затяжки: по месту и размеру резьбы, свеча — своя у каждого мотора */
 function torqueFor(e, bike) {
+  /* электро: без строк про свечу, масло, клапаны, выпуск и мотор ДВС */
+  if (isEV(e)) return torqueForIce(e, bike).filter(function (r) { return !/свеч|масл|клапан|коллектор|цилиндр|головк|картер|карбюр|глушител|выпуск|сцеплен|двигател/i.test(r[0]); });
+  return torqueForIce(e, bike);
+}
+function torqueForIce(e, bike) {
   var big = e.cc >= 450, small = e.cc <= 150 || (bike && bike.type === "Питбайк");
   /* скутер: нет цепи и звёзд, мотор — он же маятник; у 2T-скутера масло не в картере — сливной болт только у редуктора */
   var cvt = e.groups.indexOf("cvt") >= 0, chain = hasChain(e), smallCvt = cvt && e.cc <= 160;
@@ -7392,11 +7439,14 @@ var SEASON = {
     ["coolant", "Проверить антифриз: не замёрзнет ли в холодном гараже", "liquid", "coolant"],
     ["tires", "Поставить на подставки или подкачать шины до верхнего предела", null, null],
     ["mice", "Заткнуть выхлоп и воздухозаборник от мышей (повесь записку на руль!)", null, null],
+    ["evbat", "Тяговую батарею зарядить до 50–70 % и хранить в тепле, раз в месяц проверять заряд", "ev", null],
+    ["evcon", "Силовые разъёмы просушить и обработать диэлектрической смазкой", "ev", null],
     ["cover", "Накрыть дышащим чехлом, не плёнкой — под ней конденсат", null, null]
   ] },
   spring: { t: "Весна: подготовка к сезону", sub: "Что проверить после зимы перед первым выездом.", guide: "spring-prep", items: [
     ["plugs", "Вынуть заглушки из выхлопа и воздухозаборника", null, null],
     ["battery", "Зарядить и поставить аккумулятор, зачистить клеммы", null, "battery-care"],
+    ["evbat", "Зарядить батарею в тепле до 100 %, проверить, нет ли ошибок на дисплее", "ev", null],
     ["tires", "Давление в шинах, нет ли трещин на резине", null, null],
     ["chain", "Цепь: смазка, натяжение, износ звёзд", "!cvt", "chain"],
     ["brakes", "Тормоза: уровень и цвет жидкости, толщина колодок", null, "pads"],
@@ -11245,7 +11295,17 @@ var GUIDE_NEED = {
 ["vcgasket-replace", "headgasket", "valve-lap", "valve-seals", "camchain", "timing-marks"].forEach(function (id) { GUIDE_NEED[id] = function (e) { return e.stroke !== "2T"; }; });
 ["chain", "chain-replace", "sprocket-change", "chain-slider", "chain-rivet", "csseal"].forEach(function (id) { GUIDE_NEED[id] = hasChain; });
 ["spokes", "wheel-lacing", "tube", "swingarm-bushings", "linkage", "mousse-install", "skid-install"].forEach(function (id) { GUIDE_NEED[id] = function (e) { return !e.cvt; }; });
-function guideOk(g, e) { var f = g && e && GUIDE_NEED[g.id]; return !f || !!f(e); }
+/* электро: инструкции, симптомы и причины — только про ходовую, тормоза, цепь и свет (мотора ДВС, масла и карбюратора нет) */
+var EV_GUIDES = ["chain", "chain-replace", "chain-slider", "chain-rivet", "sprocket-change", "brakes-bleed", "pads", "brake-clean", "brake-bedding", "brakedisc-replace", "brakehose-replace",
+  "mastercyl-rebuild", "caliper-rebuild", "brake-light-switch", "forkseals", "fork-oil", "fork-bushings", "fork-align", "fork-cartridge", "sag", "suspension-clickers", "shock-spring", "linkage",
+  "swingarm-bushings", "steering", "steering-bearings", "wheelbearings", "wheel-balance", "wheel-lacing", "spokes", "tube", "tire-mount", "tubeless-plug", "mousse-install", "cush-drive",
+  "headlight-bulb", "turn-signals", "led-install", "usb-install", "gripheat-install", "handguards-install", "skid-install", "cockpit-setup", "trial-setup", "wiring-repair", "fuse-hunt",
+  "speedo-fix", "post-crash", "long-trip", "wash-bike", "fieldkit"];
+var EV_SYM_OK = ["squeal", "clunk", "wheelhum", "suspsqueak", "lights", "nolights", "fusesblow", "vibe", "brakesoft", "forkleak", "pull", "brakerear", "wobble", "brakepulse", "brakedrag",
+  "forkbottom", "tires", "spokes", "brakes", "chain", "bolts", "kit", "evcharge"];
+var EV_KB_OK = ["brakes", "chain", "suspension", "vibration", "fuses", "brakeair", "pads", "forkseal", "wheel", "brakedirty", "linkage", "steeringbear", "forkoilold", "flasher", "short",
+  "tirepressure", "wheelalign", "spokesloose", "discwarp", "forkbush", "swingbush", "mcbad", "brakehoseold", "sprockethub"];
+function guideOk(g, e) { if (isEV(e)) return !!g && EV_GUIDES.indexOf(g.id) >= 0; var f = g && e && GUIDE_NEED[g.id]; return !f || !!f(e); }
 /* признаки привода: кардан и ремень (не вариатор) — по ним прячем то, что про цепь и звёзды */
 Object.keys(ENGINES).forEach(function (id) {
   var e = ENGINES[id];
@@ -11254,9 +11314,9 @@ Object.keys(ENGINES).forEach(function (id) {
   else if (/ремень/i.test(e.gearbox || "")) { if (e.groups.indexOf("belt") < 0) e.groups.push("belt"); }
 });
 /* симптом [id, название, только-для, кроме-для]: подходит ли мотору */
-function symOk(i, e) { return (!i[2] || e.groups.indexOf(i[2]) >= 0) && !(i[3] && i[3].some(function (g) { return e.groups.indexOf(g) >= 0; })); }
+function symOk(i, e) { if (isEV(e)) return EV_SYM_OK.indexOf(i[0]) >= 0; return (!i[2] || e.groups.indexOf(i[2]) >= 0) && !(i[3] && i[3].some(function (g) { return e.groups.indexOf(g) >= 0; })); }
 /* проверка / причина из базы знаний: only — хотя бы один признак, skip — ни одного */
-function kbOk(x, e) { return (!x.only || x.only.some(function (g) { return g === e.id || e.groups.indexOf(g) >= 0; })) && !(x.skip && x.skip.some(function (g) { return g === e.id || e.groups.indexOf(g) >= 0; })); }
+function kbOk(x, e) { if (isEV(e)) return !!x && EV_KB_OK.indexOf(x.id) >= 0; return (!x.only || x.only.some(function (g) { return g === e.id || e.groups.indexOf(g) >= 0; })) && !(x.skip && x.skip.some(function (g) { return g === e.id || e.groups.indexOf(g) >= 0; })); }
 
 /* узел «Вариатор и редуктор» — у скутера вместо «Сцепления» и «КПП и звезды» на схеме мотора */
 AREAS.cvt = { t: "Вариатор и редуктор", kinds: ["cvtbelt", "rollers", "cvtclutch", "cvtvar", "cvtspring", "cvtsliders", "gearoil", "kickkit", "clutchholder"], diag: ["kick"],
@@ -11379,3 +11439,96 @@ Object.keys(ENGINES).forEach(function (id) {
   e.jetMain = "по мануалу"; e.jetPilot = "по мануалу"; if (e.needle && /\d/.test(e.needle)) e.needle = "по мануалу";
 });
 if (ENGINES.KLX300E && /инжектор/i.test(ENGINES.KLX300E.carb || "")) { ENGINES.KLX300E.jetMain = "—"; ENGINES.KLX300E.jetPilot = "—"; ENGINES.KLX300E.needle = "—"; }
+
+/* ===================== Электромотоциклы (эндуро, кросс, питбайки, триал — без спортбайков) ===================== */
+/* У электромотоцикла вместо ДВС — «силовая установка»: мотор + батарея + контроллер. Заводим её в ENGINES с stroke: "EV":
+   масла, свечи, клапанов, карбюратора у неё нет (поля «—» — страницы и приложение их прячут), зато есть батарея, зарядка, запас хода.
+   cc = 0, hp — пиковая мощность мотора. Цифры — заводские и дилерские данные; где источники расходятся, пишем диапазон или «до».
+   Источники: сайты производителей (starkfuture.com, surron.com, sur-ron.co.uk, talaria.us.com, ktm.com, segway.com, 79bike.com,
+   arctic-leopard-usa.com, zeromotorcycles.com) и крупные дилеры (els-moto.com, nationalpowersports.net, elmox.de, cyclenews.com, 1000ps.com). */
+var EV_ISSUES = [
+  { t: "Вода в разъёмах и контроллере после мойки", sev: "med", fix: "Не мыть керхером мотор, контроллер и батарею; разъёмы — диэлектрической смазкой, после мойки просушить." },
+  { t: "Батарея теряет ёмкость при хранении «в ноль» или на 100 % и на морозе", sev: "med", fix: "Хранить заряженной на 50–70 %, раз в месяц подзаряжать, заряжать только в тепле (выше +5 °C)." },
+  { t: "Цепь и звёзды изнашиваются быстрее, чем на бензиновом", sev: "low", fix: "Тяга с нуля оборотов: смазка цепи каждые 200–300 км, проверка натяжки, звёзды менять вместе с цепью." },
+  { t: "Ошибки контроллера или BMS: мотоцикл не едет, мигает индикатор", sev: "med", fix: "Выключить и подождать минуту, проверить силовые разъёмы и предохранитель, заряд батареи; если ошибка остаётся — сервис, а не прошивки из интернета." }
+];
+function EV(id, o) {
+  ENGINES[id] = Object.assign({ id: id, stroke: "EV", cc: 0, groups: ["ev"], cam: "—", compression: "—", fuel: "Электричество", ignition: "—", timing: "—",
+    start: "Кнопка (ключ)", gearbox: "Без КПП: одна передача", carb: "—", jetMain: "—", jetPilot: "—", needle: "—", idle: "—",
+    valveIn: "—", valveEx: "—", spark: "—", gap: "—", sparkTorque: "—", oil: "—", oilVol: "—", oilInt: 0, valveInt: 0,
+    issues: EV_ISSUES.slice() }, o);
+}
+EV("EV_STARK_MX", { code: "Stark Varg MX", name: "Stark Varg MX · электро", maker: "Stark Future", hp: 80, cooling: "Жидкостное (мотор)",
+  torque: "до ~940 Н·м на колесе (данные расходятся)", motor: "Мощность настраивается в приложении от 10 до 80 л.с.", power: "до 60 кВт (80 л.с.), версии на 60 и 80 л.с.",
+  battery: "6,5 кВт·ч, магниевый корпус", charge: "Зарядное 3,3 кВт: около 2 ч от 220 В", range: "1,5–6 ч езды по бездорожью", weight: "118 кг" });
+EV("EV_STARK_EX", { code: "Stark Varg EX", name: "Stark Varg EX · электро", maker: "Stark Future", hp: 80, cooling: "Жидкостное (мотор)",
+  torque: "до ~940–1036 Н·м на колесе (данные расходятся)", motor: "Мощность настраивается в приложении от 10 до 80 л.с.", power: "до 60 кВт (80 л.с.), версии на 60 и 80 л.с.",
+  battery: "7,2 кВт·ч, магниевый корпус (на ≈20 % больше хода, чем у Varg MX)", charge: "Зарядное 3,3 кВт: около 2 ч от 220 В", range: "1,5–6 ч езды по бездорожью", weight: "120 кг" });
+EV("EV_SURRON_LBX", { code: "Sur-Ron Light Bee X", name: "Sur-Ron Light Bee X · электро", maker: "Sur-Ron", hp: 8.2, cooling: "Воздушное",
+  torque: "250 Н·м на колесе", power: "пик 6 кВт (с 2025 г. — 8 кВт, с 2026 г. — 10 кВт)",
+  battery: "60 В 40 А·ч (≈2,4 кВт·ч), съёмная; у версии 2026 г. — 72 В 35 А·ч", charge: "Штатное зарядное — около 3–4 ч", range: "до 75 км при 40 км/ч", weight: "56–59 кг" });
+EV("EV_SURRON_UB", { code: "Sur-Ron Ultra Bee", name: "Sur-Ron Ultra Bee · электро", maker: "Sur-Ron", hp: 16.8, cooling: "Воздушное",
+  torque: "440 Н·м на колесе", power: "пик 12,5 кВт", battery: "74 В 55 А·ч (≈4 кВт·ч), съёмная",
+  charge: "0–100 % около 4 ч", range: "до ~140 км в зависимости от езды", vmax: 90, weight: "85 кг" });
+EV("EV_SURRON_SB", { code: "Sur-Ron Storm Bee", name: "Sur-Ron Storm Bee · электро", maker: "Sur-Ron", hp: 30, cooling: "Жидкостное (мотор)",
+  torque: "520 Н·м на колесе", power: "пик 22,5 кВт", battery: "104 В 55 А·ч (≈5,7 кВт·ч); у первых партий — 96 В",
+  charge: "Штатное зарядное — несколько часов, уточняй в паспорте", weight: "118 кг (кроссовая), 127 кг (дорожная)" });
+EV("EV_TALARIA_MX4", { code: "Talaria Sting R MX4", name: "Talaria Sting R MX4 · электро", maker: "Talaria", hp: 10.7, cooling: "Воздушное",
+  torque: "45–50 Н·м на моторе", power: "пик 8 кВт (у EVO / Expert — на 10 % больше), номинал 4 кВт",
+  battery: "60 В 45 А·ч (2,7 кВт·ч), съёмная", weight: "≈66 кг с батареей" });
+EV("EV_TALARIA_XXX", { code: "Talaria XXX (X3)", name: "Talaria XXX (X3) · электро", maker: "Talaria", hp: 8.7, cooling: "Воздушное",
+  torque: "33–34 Н·м на моторе, ≈233 Н·м на колесе", power: "пик 6–6,5 кВт, номинал 3 кВт",
+  battery: "60 В 40 А·ч (≈2,4 кВт·ч), ячейки LG 21700", weight: "≈57 кг" });
+EV("EV_TALARIA_DRAGON", { code: "Talaria Dragon", name: "Talaria Dragon · электро", maker: "Talaria", hp: 38, cooling: "Жидкостное (мотор)",
+  torque: "630 Н·м на колесе", power: "пик 28 кВт, номинал 10 кВт",
+  battery: "5,2 кВт·ч по данным Talaria (у разных версий батареи разные — сверь)", weight: "≈76 кг, батарея ≈25 кг" });
+EV("EV_AL_EXE880", { code: "Arctic Leopard E-XE 880", name: "Arctic Leopard E-XE 880 (Cheetah) · электро", maker: "Arctic Leopard", hp: 53, cooling: "Жидкостное (мотор)",
+  torque: "880 Н·м на колесе", power: "пик 39 кВт (в части карточек — 37 кВт), номинал 11 кВт",
+  battery: "90 В 75 А·ч (6,75 кВт·ч)", charge: "Зарядное 2 кВт: около 3 ч", range: "до ~190 км по заявке, на бездорожье заметно меньше", vmax: 125, weight: "108–115 кг" });
+EV("EV_AL_XEPROS", { code: "Arctic Leopard XE Pro S", name: "Arctic Leopard XE Pro S · электро", maker: "Arctic Leopard", hp: 27, cooling: "Воздушное",
+  torque: "—", power: "пик 20 кВт", battery: "72 В 55 А·ч (≈4 кВт·ч)", vmax: 100, weight: "—" });
+EV("EV_AL_XEPROR", { code: "Arctic Leopard XE Pro R", name: "Arctic Leopard XE Pro R · электро", maker: "Arctic Leopard", hp: 35, cooling: "Воздушное",
+  torque: "—", power: "пик 26,5 кВт", battery: "74 В 60 А·ч (4,44 кВт·ч)", weight: "—" });
+EV("EV_KTM_FREERIDE_E", { code: "KTM Freeride E-XC", name: "KTM Freeride E-XC · электро", maker: "KTM", hp: 24.5, cooling: "Жидкостное (мотор)",
+  torque: "42 Н·м на моторе", power: "пик 18 кВт при 5000 об/мин, номинал 9 кВт",
+  battery: "Литий-ионная KTM PowerPack, снимается", weight: "111 кг" });
+EV("EV_SEGWAY_X260", { code: "Segway X260", name: "Segway Dirt eBike X260 · электро", maker: "Segway", hp: 6.7, cooling: "Воздушное",
+  torque: "250 Н·м на колесе", power: "пик 5 кВт, номинал 3 кВт", battery: "60 В 32 А·ч (≈1,9 кВт·ч), съёмная",
+  range: "до 120 км при 25 км/ч", vmax: 75, weight: "≈55 кг с батареей (44 кг без неё)" });
+EV("EV_ERIDE_PROSS", { code: "E-Ride Pro-SS 3.0", name: "E-Ride Pro-SS 3.0 · электро", maker: "E Ride Pro", hp: 21, cooling: "Воздушное",
+  torque: "≈330 Н·м на колесе (данные расходятся)", power: "пик 15,8 кВт, номинал 6 кВт",
+  battery: "72 В 50 А·ч (3,6 кВт·ч), съёмная", charge: "20–90 % около 3,5 ч", vmax: 100, weight: "≈76 кг с батареей" });
+EV("EV_79BIKE_FALCON", { code: "79Bike Falcon M (Pro)", name: "79Bike Falcon M / Falcon Pro · электро", maker: "79Bike", hp: 13.4, cooling: "Воздушное",
+  torque: "410 Н·м на колесе", power: "пик 10 кВт, номинал 4–5 кВт", battery: "72 В 35 А·ч (≈2,5 кВт·ч), ячейки LG",
+  range: "до ~120 км", vmax: 90, weight: "59–69 кг (данные расходятся)" });
+EV("EV_ZERO_FX", { code: "Zero FX ZF7.2", name: "Zero FX ZF7.2 · электро", maker: "Zero Motorcycles", hp: 46, cooling: "Воздушное",
+  torque: "106 Н·м", motor: "Z-Force", power: "34 кВт (46 л.с.)", battery: "7,2 кВт·ч (номинал 6,3 кВт·ч)",
+  range: "до 164 км в городе по заявке, на деле около 80 км", weight: "131 кг" });
+EV("EV_EM_EPURE", { code: "Electric Motion Epure Race", name: "Electric Motion Epure Race · электро", maker: "Electric Motion", hp: 15, cooling: "Воздушное",
+  torque: "600 Н·м на колесе", motor: "Есть рекуперация", power: "пик 11 кВт, номинал 6 кВт",
+  battery: "≈1,9 кВт·ч", charge: "Около 3 ч 20 мин (зарядное 25 А — около 1 ч 45 мин)", vmax: 70, weight: "70–75 кг" });
+(function () {
+  var M = function (brand, name, type, eng, aka, extra) {
+    if (BIKE_KEYS[brand + "|" + name]) return;
+    B(brand, name, type, [[eng, ENGINES[eng].power || null, extra || {}]]);
+    if (aka && aka.length) BIKES[BIKES.length - 1].aka = aka;
+  };
+  M("Stark", "Varg MX", "Кросс-эндуро", "EV_STARK_MX", ["Stark Future Varg MX", "Varg", "Старк Варг"]);
+  M("Stark", "Varg EX", "Эндуро", "EV_STARK_EX", ["Stark Future Varg EX", "Varg Enduro", "Старк Варг EX"]);
+  M("Sur-Ron", "Light Bee X", "Лёгкий эндуро", "EV_SURRON_LBX", ["Surron Light Bee", "Light Bee", "LBX", "Сурон Лайт Би", "Сур-Рон"]);
+  M("Sur-Ron", "Ultra Bee", "Эндуро", "EV_SURRON_UB", ["Surron Ultra Bee", "Сурон Ультра Би"]);
+  M("Sur-Ron", "Storm Bee", "Эндуро", "EV_SURRON_SB", ["Surron Storm Bee", "Сурон Сторм Би"]);
+  M("Talaria", "Sting R MX4", "Лёгкий эндуро", "EV_TALARIA_MX4", ["Sting R", "Sting MX4", "Талария Стинг"]);
+  M("Talaria", "XXX (X3)", "Лёгкий эндуро", "EV_TALARIA_XXX", ["XXX", "X3", "Talaria X3", "Талария ХХХ"]);
+  M("Talaria", "Dragon", "Кросс-эндуро", "EV_TALARIA_DRAGON", ["Talaria Dragon MX", "Талария Драгон"]);
+  M("Arctic Leopard", "E-XE 880 (Cheetah)", "Эндуро", "EV_AL_EXE880", ["Cheetah EXE 880", "EXE 880", "E-XE 880", "Арктик Леопард", "Леопард"]);
+  M("Arctic Leopard", "XE Pro S", "Эндуро", "EV_AL_XEPROS", ["XE Pro S Enduro", "Леопард XE Pro"]);
+  M("Arctic Leopard", "XE Pro R", "Эндуро", "EV_AL_XEPROR", ["XE Pro R 21/18"]);
+  M("KTM", "Freeride E-XC", "Эндуро", "EV_KTM_FREERIDE_E", ["Freeride E", "Фрирайд электро"]);
+  M("Segway", "X260", "Лёгкий эндуро", "EV_SEGWAY_X260", ["Dirt eBike X260", "Сегвей X260"]);
+  M("E Ride Pro", "SS 3.0", "Лёгкий эндуро", "EV_ERIDE_PROSS", ["Pro-SS 3.0", "E-Ride Pro SS", "Eride Pro SS", "Pro SS 3.0"]);
+  M("79Bike", "Falcon M", "Лёгкий эндуро", "EV_79BIKE_FALCON", ["Falcon Pro", "79 Bike Falcon"]);
+  M("Zero", "FX ZF7.2", "Эндуро", "EV_ZERO_FX", ["Zero FX", "Zero Motorcycles FX"]);
+  M("Electric Motion", "Epure Race", "Триал", "EV_EM_EPURE", ["Epure", "EM Epure Race"]);
+})();
+sortBikes();

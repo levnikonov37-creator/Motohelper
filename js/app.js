@@ -208,7 +208,7 @@ function buildSpec(bike, ver, cu) {
   /* кроссовую технику и питбайки обслуживают по моточасам, а не по километрам */
   const cls = bike ? bikeClass(bike, base) : "";
   s.cls = cls;
-  if (!s.hours && (cls === "cross" || cls === "pit" || cls === "kids")) {
+  if (!s.hours && !isEV(s) && (cls === "cross" || cls === "pit" || cls === "kids")) {
     s.hours = true;
     s.hoursAuto = true;
     if (s.stroke !== "2T") {
@@ -430,7 +430,7 @@ function EditBike({
     onChange: e => setCu({
       nick: e.target.value
     })
-  })), /*#__PURE__*/React.createElement("div", {
+  })), !isEV(eng) && /*#__PURE__*/React.createElement("div", {
     className: "f wide"
   }, /*#__PURE__*/React.createElement("span", {
     className: "f-label"
@@ -466,7 +466,7 @@ function EditBike({
     onChange: e => setCu({
       raceNum: e.target.value.replace(/[^0-9A-Za-z]/g, "").slice(0, 3)
     })
-  })), /*#__PURE__*/React.createElement("label", {
+  })), !isEV(eng) && /*#__PURE__*/React.createElement("label", {
     className: "f wide" + (cu.engine ? " f-changed" : "")
   }, /*#__PURE__*/React.createElement("span", {
     className: "f-label"
@@ -503,7 +503,7 @@ function EditBike({
   }, groups[g].filter(e => e.id !== ver.engine).map(e => /*#__PURE__*/React.createElement("option", {
     key: e.id,
     value: e.id
-  }, e.code, " \u2014 ", e.name, ", ", e.cc, " \u0441\u043C\xB3"))))), null), /*#__PURE__*/React.createElement("label", {
+  }, e.code, " \u2014 ", e.name, ", ", e.cc, " \u0441\u043C\xB3"))))), null), !isEV(eng) && /*#__PURE__*/React.createElement("label", {
     className: "f wide"
   }, /*#__PURE__*/React.createElement("span", {
     className: "f-label"
@@ -570,11 +570,11 @@ function EditBike({
     stock: (SPEED_CLS[speedClass(bike, eng)] || SPEED_CLS.enduro).rim,
     type: "number",
     hint: "\u041D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, 18 \u0434\u043B\u044F \u044D\u043D\u0434\u0443\u0440\u043E, 14 \u0434\u043B\u044F \u043F\u0438\u0442\u0431\u0430\u0439\u043A\u0430."
-  }), /*#__PURE__*/React.createElement("div", {
+  }), !isEV(eng) && /*#__PURE__*/React.createElement("div", {
     className: "f vmax-mini"
   }, /*#__PURE__*/React.createElement("span", {
     className: "f-label"
-  }, "\u041C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u043A\u0430 \u0441 \u044D\u0442\u0438\u043C\u0438 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u043C\u0438"), /*#__PURE__*/React.createElement("b", null, speedFor(eng, bike, cu, TUNING.filter(t => eng.installed.indexOf(t.id) >= 0)).v, " \u043A\u043C/\u0447"), null))), !efi && /*#__PURE__*/React.createElement("fieldset", null, /*#__PURE__*/React.createElement("legend", null, "\u041A\u0430\u0440\u0431\u044E\u0440\u0430\u0442\u043E\u0440 \u0438 \u0441\u043C\u0435\u0441\u044C"), /*#__PURE__*/React.createElement("div", {
+  }, "\u041C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u043A\u0430 \u0441 \u044D\u0442\u0438\u043C\u0438 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u043C\u0438"), /*#__PURE__*/React.createElement("b", null, speedFor(eng, bike, cu, TUNING.filter(t => eng.installed.indexOf(t.id) >= 0)).v, " \u043A\u043C/\u0447"), null))), !efi && !isEV(eng) && /*#__PURE__*/React.createElement("fieldset", null, /*#__PURE__*/React.createElement("legend", null, "\u041A\u0430\u0440\u0431\u044E\u0440\u0430\u0442\u043E\u0440 \u0438 \u0441\u043C\u0435\u0441\u044C"), /*#__PURE__*/React.createElement("div", {
     className: "fgrid"
   }, /*#__PURE__*/React.createElement("label", {
     className: "f wide" + (carbSel ? " f-changed" : "")
@@ -649,7 +649,7 @@ function EditBike({
     cu: cu,
     setCu: setCu,
     stock: S.idle
-  }))), /*#__PURE__*/React.createElement("fieldset", null, /*#__PURE__*/React.createElement("legend", null, "\u0417\u0430\u0436\u0438\u0433\u0430\u043D\u0438\u0435, \u043A\u043B\u0430\u043F\u0430\u043D\u044B, \u043C\u0430\u0441\u043B\u043E"), /*#__PURE__*/React.createElement("div", {
+  }))), !isEV(eng) && /*#__PURE__*/React.createElement("fieldset", null, /*#__PURE__*/React.createElement("legend", null, "\u0417\u0430\u0436\u0438\u0433\u0430\u043D\u0438\u0435, \u043A\u043B\u0430\u043F\u0430\u043D\u044B, \u043C\u0430\u0441\u043B\u043E"), /*#__PURE__*/React.createElement("div", {
     className: "fgrid"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "\u0421\u0432\u0435\u0447\u0430",
@@ -699,7 +699,7 @@ function EditBike({
   }, ["10W-40 JASO MA", "10W-50 JASO MA2", "15W-50 JASO MA2", "20W-50 JASO MA", "5W-40 JASO MA2"].map(s => /*#__PURE__*/React.createElement("option", {
     key: s,
     value: s
-  })))), /*#__PURE__*/React.createElement("fieldset", null, /*#__PURE__*/React.createElement("legend", null, "\u0427\u0442\u043E \u0443\u0436\u0435 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043E"), null, /*#__PURE__*/React.createElement("div", {
+  })))), !isEV(eng) && /*#__PURE__*/React.createElement("fieldset", null, /*#__PURE__*/React.createElement("legend", null, "\u0427\u0442\u043E \u0443\u0436\u0435 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043E"), null, /*#__PURE__*/React.createElement("div", {
     className: "checks"
   }, /* сначала установленное и самое частое — остальное по кнопке «Ещё», чтобы не было стены из 60 кнопок */
   (showAllTune ? tuneOk : tuneOk.filter((t, i) => i < 10 || eng.installed.indexOf(t.id) >= 0)).map(t => {
@@ -2233,9 +2233,9 @@ function BikeFinder({
     return t.length ? engIdx.filter(x => t.every(k => bfHas(x.s, k))) : engIdx;
   };
   const toks = bfTokens(q);
-  const types = ["Все"].concat(BF_TYPES.filter(t => BIKES.some(b => b.type === t)));
+  const types = ["Все"].concat(BF_TYPES.filter(t => BIKES.some(b => b.type === t)), BIKES.some(b => isEV(ENGINES[b.versions[0].engine])) ? ["Электро"] : []);
   const ccR = BF_CC[cc];
-  const pool = idx.filter(x => (type === "Все" || x.b.type === type) && x.b.brand !== "Любая модель" && (!cc || x.b.versions.some(v => {
+  const pool = idx.filter(x => (type === "Все" || (type === "Электро" ? isEV(ENGINES[x.b.versions[0].engine]) : x.b.type === type)) && x.b.brand !== "Любая модель" && (!cc || x.b.versions.some(v => {
     const c = (ENGINES[v.engine] || {}).cc || 0;
     return c >= ccR[1] && c <= ccR[2];
   })));
@@ -12126,7 +12126,7 @@ function CompareView({
     return p ? p.price : "—";
   };
   const rows = [["Мощность", eng.hp, e2.hp, "л.с.", 1], ["Макс. скорость", speedFor(eng, bike, cu || {}, TUNING.filter(t => (eng.installed || []).indexOf(t.id) >= 0)).v, speedFor(e2, b2, {}, []).v, "км/ч", 1], ["Объём", eng.cc, e2.cc, "см³", 1], ["Момент", eng.torque, e2.torque], ["Схема", eng.cam, e2.cam], ["Охлаждение", eng.cooling, e2.cooling], ["Питание", eng.groups.indexOf("efi") >= 0 ? "инжектор" : eng.carb, e2.groups.indexOf("efi") >= 0 ? "инжектор" : e2.carb], ["Топливо", eng.fuel, e2.fuel], ["Замена масла", eng.hours ? "по моточасам" : eng.oilInt, e2.hours ? "по моточасам" : e2.oilInt, "км", 1], ["Регулировка клапанов", eng.stroke === "2T" ? "—" : eng.valveInt, e2.stroke === "2T" ? "—" : e2.valveInt, "км", 1], ["Расходники на ТО", toCost(eng), toCost(e2), "₽", -1], ["Слабые места (серьёзные)", eng.issues.length + " (" + eng.issues.filter(i => i.sev === "high").length + ")", e2.issues.length + " (" + e2.issues.filter(i => i.sev === "high").length + ")"], ["Поршень", kp("piston", eng), kp("piston", e2), "₽", -1], ["Комплект сцепления", kp("clutchdiscs", eng), kp("clutchdiscs", e2), "₽", -1], ["Свеча", kp("spark spark2", eng), kp("spark spark2", e2), "₽", -1], ["Запчастей в базе", PARTS.filter(p => fits(p, eng)).length, PARTS.filter(p => fits(p, e2)).length, "", 1], ["Доработок доступно", TUNING.filter(t => tuningFor(t, eng, bike).ok).length, TUNING.filter(t => tuningFor(t, e2, b2).ok).length, "", 1]];
-  const fmtv = (v, u, e, b) => typeof v === "number" ? u === "₽" ? rub(v) : u === "км" ? kmHours(v, e, b) : u === "л.с." ? String(Math.round(v * 10) / 10) + " " + u : num(v) + (u ? " " + u : "") : v;
+  const fmtv = (v, u, e, b) => v === 0 && (u === "км/ч" || u === "см³") ? "—" : typeof v === "number" ? u === "₽" ? rub(v) : u === "км" ? kmHours(v, e, b) : u === "л.с." ? String(Math.round(v * 10) / 10) + " " + u : num(v) + (u ? " " + u : "") : v;
   return /*#__PURE__*/React.createElement("section", {
     className: "panel compare"
   }, /*#__PURE__*/React.createElement("div", {
@@ -14445,7 +14445,7 @@ function Home(props) {
     className: "hero-k"
   }, /*#__PURE__*/React.createElement("span", {
     className: "hero-dot"
-  }), eng.code, " \xB7 ", eng.hp, " \u043B.\u0441. \xB7 ", eng.cc, " \u0441\u043C\xB3"), /*#__PURE__*/React.createElement("h1", {
+  }), isEV(eng) ? "Электро · " + evShort(eng.power || eng.hp + " л.с.") : eng.code + " · " + eng.hp + " л.с. · " + eng.cc + " см³"), /*#__PURE__*/React.createElement("h1", {
     className: "home-title"
   }, "\u0427\u0442\u043E \u0441\u0434\u0435\u043B\u0430\u0435\u043C \u0441 ", /*#__PURE__*/React.createElement("span", {
     className: "grad"
@@ -14477,7 +14477,7 @@ function Home(props) {
     go: go
   }), /*#__PURE__*/React.createElement("div", {
     className: "actions4 home-acts"
-  }, [["list", "ТО и масло", () => go("repair", "to"), "", "Что и когда менять"], ["book", "Инструкции", () => go("repair", "guides"), "", "Пошагово, со схемами"], ["cart", "Запчасти", () => go("parts"), "", "Только под твой мотор"], ["tune", "Тюнинг", () => go("tuning"), "", project.length > 0 ? "В проекте " + project.length : "Что даст прибавку"], ["engine", "Мотор", () => goStage(go), "", "Заведи, дай газу, загляни внутрь"], ["check", "Проверка б/у", () => go("repair", "buy"), "", "Перед покупкой"]].map(a => /*#__PURE__*/React.createElement("button", {
+  }, [["list", isEV(eng) ? "ТО" : "ТО и масло", () => go("repair", "to"), "", "Что и когда менять"], ["book", "Инструкции", () => go("repair", "guides"), "", "Пошагово, со схемами"], ["cart", "Запчасти", () => go("parts"), "", "Только под твой мотор"], ["tune", "Тюнинг", () => go("tuning"), "", project.length > 0 ? "В проекте " + project.length : "Что даст прибавку"], ["engine", "Мотор", () => goStage(go), "", "Заведи, дай газу, загляни внутрь"], ["check", "Проверка б/у", () => go("repair", "buy"), "", "Перед покупкой"]].filter(a => !isEV(eng) || a[0] !== "tune" && a[0] !== "engine").map(a => /*#__PURE__*/React.createElement("button", {
     key: a[1],
     className: "act" + a[3],
     onClick: a[2]
@@ -14524,7 +14524,7 @@ function Passport({
   const sh = x => String(x == null ? "" : x).replace(/\s*\([^)]*\)/g, "").replace(/\s+—\s+(руководство|по руководству|по мануалу|по каталогу|у части|так же).*$/i, "").trim();
   const rng = x => (String(x || "").match(/\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?/) || [""])[0].replace(/\s+/g, "");
   const vNum = ok(eng.valveIn) && rng(eng.valveIn) && rng(eng.valveEx);
-  const rows = [["Масло", sh(eng.oil), ok(eng.oilVol) ? sh(eng.oilVol) : "", ok(eng.oilVol) ? eng.dis && eng.dis.oilVol ? "dis" : src("oilVol") : null], ["Свеча", sh(eng.spark), ok(eng.gap) ? "зазор " + sh(eng.gap) : "", ok(eng.spark) ? eng.dis && eng.dis.spark ? "dis" : src("spark") : null], eng.stroke === "2T" ? ["Смесь", eng.mix || (isPremix(eng) ? "бензин + масло 2T" : "не нужна — масло 2T в бачок"), isPremix(eng) ? "" : "масло подаёт насос", null] : ["Клапаны", vNum ? rng(eng.valveIn) + " / " + rng(eng.valveEx) : ok(eng.valveIn) ? eng.valveIn + " / " + eng.valveEx : "по мануалу", vNum ? eng.dis && eng.dis.note ? eng.dis.note + " — мм, на холодном" : "впуск / выпуск, мм, на холодном" : "впуск / выпуск, мм", vNum ? eng.dis && (eng.dis.valveIn || eng.dis.valveEx) ? "dis" : src("valveIn", "valveEx") : null], ["Топливо", eng.fuel, eng.oilInt ? "масло каждые " + eng.oilInt + (eng.hours ? " моточ." : " км") : "", null]];
+  const rows = isEV(eng) ? [["Мощность", evShort(eng.power || eng.hp + " л.с."), "≈ " + eng.hp + " л.с.", null], ["Батарея", evShort(eng.battery), "", null], eng.range ? ["Запас хода", evShort(eng.range), "", null] : ["Момент", evShort(eng.torque), "", null], ["Вес", evShort(eng.weight), eng.vmax ? "до ≈ " + eng.vmax + " км/ч" : "", null]] : [["Масло", sh(eng.oil), ok(eng.oilVol) ? sh(eng.oilVol) : "", ok(eng.oilVol) ? eng.dis && eng.dis.oilVol ? "dis" : src("oilVol") : null], ["Свеча", sh(eng.spark), ok(eng.gap) ? "зазор " + sh(eng.gap) : "", ok(eng.spark) ? eng.dis && eng.dis.spark ? "dis" : src("spark") : null], eng.stroke === "2T" ? ["Смесь", eng.mix || (isPremix(eng) ? "бензин + масло 2T" : "не нужна — масло 2T в бачок"), isPremix(eng) ? "" : "масло подаёт насос", null] : ["Клапаны", vNum ? rng(eng.valveIn) + " / " + rng(eng.valveEx) : ok(eng.valveIn) ? eng.valveIn + " / " + eng.valveEx : "по мануалу", vNum ? eng.dis && eng.dis.note ? eng.dis.note + " — мм, на холодном" : "впуск / выпуск, мм, на холодном" : "впуск / выпуск, мм", vNum ? eng.dis && (eng.dis.valveIn || eng.dis.valveEx) ? "dis" : src("valveIn", "valveEx") : null], ["Топливо", eng.fuel, eng.oilInt ? "масло каждые " + eng.oilInt + (eng.hours ? " моточ." : " км") : "", null]];
   return /*#__PURE__*/React.createElement("div", {
     className: "panel passport" + (ph && phOk >= 0 ? " has-ph" : ""),
     "aria-label": "Паспорт мотора"
@@ -14766,7 +14766,7 @@ function BikePage(props) {
     }, cu.nick || bike.name)),
     sub: "Характеристики, настройка, тюнинг и сравнение — всё про твой мотоцикл.",
     /* на подвкладках «Настроить» и «Тюнинг» телефону — без плиток цифр: иначе содержимое начинается ниже первого экрана */
-    stats: tab !== "overview" && window.innerWidth < 700 ? null : [[eng.hp + " л.с.", "мощность"], [eng.cc + " см³", "объём"], ["≈ " + speedFor(eng, bike, cu, TUNING.filter(t => eng.installed.indexOf(t.id) >= 0)).v + " км/ч", "макс. скорость"], [eng.code, "двигатель"]]
+    stats: tab !== "overview" && window.innerWidth < 700 ? null : isEV(eng) ? [[evShort(eng.power || eng.hp + " л.с."), "мощность"], [evShort(eng.battery), "батарея"], eng.vmax ? ["≈ " + eng.vmax + " км/ч", "макс. скорость"] : [evShort(eng.torque), "момент"], [evShort(eng.weight), "вес"]] : [[eng.hp + " л.с.", "мощность"], [eng.cc + " см³", "объём"], ["≈ " + speedFor(eng, bike, cu, TUNING.filter(t => eng.installed.indexOf(t.id) >= 0)).v + " км/ч", "макс. скорость"], [eng.code, "двигатель"]]
   }, /*#__PURE__*/React.createElement("button", {
     className: "btn ghost",
     onClick: () => setPicker(true)
@@ -14800,7 +14800,7 @@ function BikePage(props) {
     /* страница модели в каталоге: её удобно отправить другу или найти в поиске — масло, свечи, клапаны, поломки */
     className: "site-link",
     href: "/m/" + catSlug(bike.brand + " " + bike.name) + "/"
-  }, "Страница ", bike.brand + " " + bike.name, " на сайте: масло, свечи, клапаны, поломки →"), eng.jp && /*#__PURE__*/React.createElement("div", {
+  }, "Страница ", bike.brand + " " + bike.name, isEV(eng) ? " на сайте: батарея, мощность, обслуживание →" : " на сайте: масло, свечи, клапаны, поломки →"), eng.jp && /*#__PURE__*/React.createElement("div", {
     className: "callout info"
   }, "Цифры — типовые из сервис-мануалов. Для своего года выпуска сверь с мануалом."), cmp && /*#__PURE__*/React.createElement(CompareView, {
     cu: cu,
@@ -14826,7 +14826,7 @@ function BikePage(props) {
   }), /*#__PURE__*/React.createElement("div", {
     className: "tabs",
     role: "tablist"
-  }, BIKE_TABS.map(t => /*#__PURE__*/React.createElement("button", {
+  }, BIKE_TABS.filter(t => !isEV(eng) || t[0] !== "tuning").map(t => /*#__PURE__*/React.createElement("button", {
     key: t[0],
     role: "tab",
     "aria-label": t[1],
@@ -14839,9 +14839,9 @@ function BikePage(props) {
     className: "t-short"
   }, t[2]), t[0] === "edit" && eng.mods > 0 && /*#__PURE__*/React.createElement("span", {
     className: "dot"
-  }, eng.mods)))), tab === "overview" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(EngineExplorer, _extends({}, props, {
+  }, eng.mods)))), tab === "overview" && (isEV(eng) ? /*#__PURE__*/React.createElement(EVOverview, props) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(EngineExplorer, _extends({}, props, {
     compact: true
-  })), /*#__PURE__*/React.createElement(Overview, props)), tab === "edit" && /*#__PURE__*/React.createElement(EditBike, props), tab === "tuning" && /*#__PURE__*/React.createElement(Tuning, _extends({}, props, {
+  })), /*#__PURE__*/React.createElement(Overview, props))), tab === "edit" && /*#__PURE__*/React.createElement(EditBike, props), tab === "tuning" && /*#__PURE__*/React.createElement(Tuning, _extends({}, props, {
     onEdit: () => setTab("edit")
   })));
 }
@@ -15357,7 +15357,7 @@ function RepairHub(props) {
 /* плитки раздела «Ремонт» по группам: [заголовок, [[иконка, название, вид, подпись, класс]]] */
 function RHUB_GROUPS(eng) {
   const se = seasonNow();
-  return [["Что-то не так", [["diag", "Что сломалось?", "find", "Найти причину по симптомам", " act-main"], ["ai", "Спросить ИИ", "ai", "Опиши проблему словами или фото"], ["list", eng && eng.groups.indexOf("efi") >= 0 ? "Неисправности и коды" : "Неисправности", "ref", eng && eng.groups.indexOf("efi") >= 0 ? "Причины по симптомам и коды ЭБУ" : "Причины по симптомам"]]], ["Обслуживание", [["list", "ТО по пробегу", "to", "Что и когда менять"], ["theme", se === "spring" ? "Весна: к сезону" : "Зима: консервация", "season", se === "spring" ? "Чек-лист после зимы" : "Чек-лист перед хранением"]]], ["Как сделать", [["book", "Все инструкции", "guides", (n => n + " " + plural(n, "инструкция", "инструкции", "инструкций") + " со схемами")(guidesFor(eng).length)], ["engine", "Узлы мотоцикла", "units", "Всё по узлу на одной странице"], ["bolt", "Схема электрики", "wiring", "Провода и что куда идёт"], ["tire", "Затяжка и шины", "specs", eng && isPremix(eng) ? "Моменты, давление, смесь 2T" : "Моменты затяжки, давление"], ["check", "Проверка б/у", "buy", "Перед покупкой"]]]];
+  return [["Что-то не так", [["diag", "Что сломалось?", "find", "Найти причину по симптомам", " act-main"], ["ai", "Спросить ИИ", "ai", "Опиши проблему словами или фото"], ["list", eng && eng.groups.indexOf("efi") >= 0 ? "Неисправности и коды" : "Неисправности", "ref", eng && eng.groups.indexOf("efi") >= 0 ? "Причины по симптомам и коды ЭБУ" : "Причины по симптомам"]]], ["Обслуживание", [["list", "ТО по пробегу", "to", "Что и когда менять"], ["theme", se === "spring" ? "Весна: к сезону" : "Зима: консервация", "season", se === "spring" ? "Чек-лист после зимы" : "Чек-лист перед хранением"]]], ["Как сделать", [["book", "Все инструкции", "guides", (n => n + " " + plural(n, "инструкция", "инструкции", "инструкций") + " со схемами")(guidesFor(eng).length)], ["engine", "Узлы мотоцикла", "units", "Всё по узлу на одной странице"], ["bolt", "Схема электрики", "wiring", "Провода и что куда идёт"], ["tire", "Затяжка и шины", "specs", eng && isPremix(eng) ? "Моменты, давление, смесь 2T" : "Моменты затяжки, давление"], ["check", "Проверка б/у", "buy", "Перед покупкой"]]]].map(g => isEV(eng) ? [g[0], g[1].filter(t => ["units", "wiring", "buy"].indexOf(t[2]) < 0)] : g);
 }
 /* какой сезон сейчас: октябрь–февраль — зима, март–май — весна, лето — null */
 function seasonNow(d) {
@@ -15369,11 +15369,12 @@ function seasonItems(eng, which) {
     const c = it[2];
     /* цепь — только у цепного привода (не ремень, не кардан, не вариатор) */
     if (it[0] === "chain") return hasChain(eng);
+    if (isEV(eng) && EV_SKIP.indexOf(it[0]) >= 0) return false;
     if (!c) return true;
     if (c[0] === "!") return eng.groups.indexOf(c.slice(1)) < 0 && !(c === "!cvt" && eng.cvt);
     if (c === "cvt") return !!eng.cvt || eng.groups.indexOf("cvt") >= 0;
     if (c === "2t") return eng.stroke === "2T" && !eng.cvt;
-    if (c === "4t") return eng.stroke !== "2T";
+    if (c === "4t") return eng.stroke !== "2T" && !isEV(eng);
     return eng.groups.indexOf(c) >= 0;
   });
 }
@@ -15688,10 +15689,11 @@ function SmartDiag({
     className: "smart"
   }, /*#__PURE__*/React.createElement("p", {
     className: "muted"
-  }, "\u041E\u0442\u043C\u0435\u0442\u044C \u0432\u0441\u0451, \u0447\u0442\u043E \u0437\u0430\u043C\u0435\u0447\u0430\u0435\u0448\u044C. \u0427\u0435\u043C \u0431\u043E\u043B\u044C\u0448\u0435 \u0441\u0438\u043C\u043F\u0442\u043E\u043C\u043E\u0432, \u0442\u0435\u043C \u0442\u043E\u0447\u043D\u0435\u0435. \u0423\u0447\u0438\u0442\u044B\u0432\u0430\u044E \u0442\u0432\u043E\u0439 ", eng.code, ", ", eng.groups.indexOf("efi") >= 0 ? "инжектор" : eng.carb, ", \u0434\u043E\u0440\u0430\u0431\u043E\u0442\u043A\u0438 \u0438 \u043F\u0440\u043E\u0431\u0435\u0433."), /*#__PURE__*/React.createElement("div", {
+  }, "\u041E\u0442\u043C\u0435\u0442\u044C \u0432\u0441\u0451, \u0447\u0442\u043E \u0437\u0430\u043C\u0435\u0447\u0430\u0435\u0448\u044C. \u0427\u0435\u043C \u0431\u043E\u043B\u044C\u0448\u0435 \u0441\u0438\u043C\u043F\u0442\u043E\u043C\u043E\u0432, \u0442\u0435\u043C \u0442\u043E\u0447\u043D\u0435\u0435. \u0423\u0447\u0438\u0442\u044B\u0432\u0430\u044E \u0442\u0432\u043E\u0439 ", eng.code, ", ", isEV(eng) ? "электро" : eng.groups.indexOf("efi") >= 0 ? "инжектор" : eng.carb, ", \u0434\u043E\u0440\u0430\u0431\u043E\u0442\u043A\u0438 \u0438 \u043F\u0440\u043E\u0431\u0435\u0433."), /*#__PURE__*/React.createElement("div", {
     className: "sym-groups"
   }, SYMPTOMS.map(g => {
     const items = g.items.filter(i => symOk(i, eng));
+    if (!items.length) return null;
     return /*#__PURE__*/React.createElement("div", {
       key: g.cat,
       className: "sym-group"
@@ -17710,6 +17712,11 @@ function aiKnowledge(text, eng) {
   return "\n\n=== ИЗ БАЗЫ MOTOHELPER ПО ВОПРОСУ ===\n" + (txt.length > 4000 ? txt.slice(0, 4000) + "…" : txt);
 }
 function aiCardBase(eng, bike, ver, cu, mt) {
+  /* электромотоцикл: мотор + батарея, без масла, свечей, клапанов и карбюратора — так и говорим ИИ, чтобы не советовал ДВС-ремонт */
+  if (isEV(eng)) {
+    const fk = typeof forkRows === "function" ? forkRows(bike) : [];
+    return ["Мотоцикл: " + bike.brand + " " + bike.name + (cu.nick ? " («" + cu.nick + "»)" : "") + ", тип: " + bike.type + ".", "ЭТО ЭЛЕКТРОМОТОЦИКЛ: двигателя внутреннего сгорания, масла в моторе, свечей, клапанов, карбюратора, воздушного фильтра, сцепления и КПП НЕТ — не советуй их проверять или менять."].concat(evSpecRows(eng).map(r => r[0] + ": " + r[1] + "."), ["Обслуживание: " + EV_TO.map(r => r[0] + " — " + r[1]).join("; ") + ".", fk.length ? "Масло в вилке (из мануала): " + fk.map(r => r[0] + " — " + r[1]).join("; ") + "." : "Объёма масла в вилке в базе нет.", "Известные слабые места: " + eng.issues.map(i => i.t + " (" + i.fix + ")").join("; "), "Силовую проводку, батарею и контроллер под напряжением сам не вскрывай — это работа для сервиса."]).join("\n");
+  }
   const S = eng.stock,
     efi = eng.groups.indexOf("efi") >= 0;
   const L = [];
@@ -17773,6 +17780,7 @@ function aiCardBase(eng, bike, ver, cu, mt) {
 }
 function aiCard(eng, bike, ver, cu, mt) {
   let s = aiCardBase(eng, bike, ver, cu, mt);
+  if (isEV(eng)) return s;
   try {
     const sp = speedFor(eng, bike, cu, TUNING.filter(t => eng.installed.indexOf(t.id) >= 0));
     s += "\nМакс. скорость (оценка приложения): " + sp.v + " км/ч, звёзды " + sp.front + "/" + sp.rear + ", ограничение: " + (sp.limit === "power" ? "мощность" : "отсечка");
@@ -18507,6 +18515,44 @@ function Overview({
     className: "chip",
     onClick: () => onPickBike(b)
   }, b.brand, " ", b.name))))), /*#__PURE__*/React.createElement(FeedbackBox, {
+    eng: eng,
+    bike: bike,
+    ver: ver,
+    ai: ai,
+    flash: flash
+  }));
+}
+/* «Обзор» электромотоцикла: фото, мотор и батарея, обслуживание, вилка — без 3D-мотора, жиклёров и клапанов */
+function EVOverview({
+  eng,
+  bike,
+  ver,
+  ai,
+  flash
+}) {
+  const h = React.createElement;
+  const fork = typeof forkRows === "function" ? forkRows(bike) : [];
+  return h(React.Fragment, null, h(BikeView, {
+    bike: bike,
+    ver: ver,
+    running: false
+  }), h("h2", null, "Мотор и батарея"), h("dl", {
+    className: "specs"
+  }, evSpecRows(eng).map((r, i) => h("div", {
+    key: i
+  }, h("dt", null, r[0]), h("dd", null, r[1])))), h("h2", null, "Обслуживание"), h("div", {
+    className: "adj"
+  }, h("div", {
+    className: "adj-block"
+  }, h("h3", null, "Что обслуживать вместо масла и свечей"), h("table", null, h("tbody", null, EV_TO.map((r, j) => h("tr", {
+    key: j
+  }, h("th", null, r[0]), h("td", null, r[1])))))), h("div", {
+    className: "adj-block"
+  }, h("h3", null, "Вилка"), h("table", null, h("tbody", null, (fork.length ? fork : [["Масло в вилке", "заводского объёма в базе нет — меняй по уровню, одинаково в обоих перьях"]]).map((r, j) => h("tr", {
+    key: j
+  }, h("th", null, r[0]), h("td", null, r[1]))))))), h("p", {
+    className: "muted"
+  }, "Цифры — из данных производителя и дилеров; где источники расходятся, указан диапазон. Сверь со своим мануалом."), h(FeedbackBox, {
     eng: eng,
     bike: bike,
     ver: ver,

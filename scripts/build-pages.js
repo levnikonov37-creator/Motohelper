@@ -541,7 +541,7 @@ const carbUpHtml = (e, pfx, link) => {
   return `<h2 id="${pfx}karb">Карбюратор побольше: что поставить вместо ${esc(e.carb)}</h2>${c.row.tip ? `<p class="note">${esc(c.row.tip)}</p>` : ""}<div class="cu">${c.lad.map((t, i) => card(c.lad.length > 1 ? "Вариант " + (i + 1) : "Резвее, мотор не вскрывать", t, t.body, c.pr(t))).join("")}${c.bore ? card("Мощнее — с бигбором: " + esc(c.bore.title), c.bc, c.row.boreNote, borePrice) : ""}</div>
 ${c.row.nuance && c.row.nuance.length ? `<ul class="cu-nu">${c.row.nuance.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}<p class="note">Жиклёры после замены подбирают по свече: светло-коричневая — норма, белая — бедно и перегрев.${link ? ` <a href="${link}">Собрать тюнинг-проект под свой мотоцикл →</a>` : ""}</p>${tuneEligible(e.id) ? `<p><a class="chip" href="/m/motor/${engSlug[e.id]}/tuning/">Весь тюнинг ${esc(e.code)}: бигбор, выхлоп, зажигание →</a></p>` : ""}`;
 };
-const engShort = (b) => { const e = ENGINES[b.versions[0].engine]; return [e.code, e.cc ? e.cc + " см³" : "", (b.versions[0].hp || e.hp) ? (b.versions[0].hp || e.hp) + " л.с." : ""].filter(Boolean).join(" · "); };
+const engShort = (b) => { const e = ENGINES[b.versions[0].engine]; if (e.stroke === "EV") return "электро · " + String(e.power || e.hp + " л.с.").split(/\s*\(|;\s|,\s/)[0].trim(); return [e.code, e.cc ? e.cc + " см³" : "", (b.versions[0].hp || e.hp) ? (b.versions[0].hp || e.hp) + " л.с." : ""].filter(Boolean).join(" · "); };
 /* витрина каталога: модели с фото — по одной-две от марки, чтобы были разные */
 const showcase = () => {
   /* сначала самые продаваемые (флагманы и модели со страницами тюнинга), затем — с фото, по две-три от марки */
@@ -574,7 +574,7 @@ const fixGuides = (d, e) => { const sc = {};
 const fixHtml = (d, e) => { const L = fixGuides(d, e); return L.length ? `<h2>Как починить</h2><div class="chips">${L.map((g) => `<a class="chip" href="/m/remont/${g.id}/">${esc(g.title)}</a>`).join("")}</div>` : ""; };
 const KEY_GUIDES = ["oil", "valves", "valves-dohc", "valves-screw", "spark", "carb-tune", "carb-clean", "chain"];
 const bikesOf = {}; // мотор → модели
-BIKES.forEach((b) => b.versions.forEach((v) => { const l = (bikesOf[v.engine] = bikesOf[v.engine] || []); if (l.indexOf(b) < 0) l.push(b); }));
+BIKES.forEach((b) => b.versions.forEach((v) => { if (ENGINES[v.engine].stroke === "EV") return; const l = (bikesOf[v.engine] = bikesOf[v.engine] || []); if (l.indexOf(b) < 0) l.push(b); }));
 const engIds = Object.keys(bikesOf).sort((a, b) => COLL.compare(ENGINES[a].code, ENGINES[b].code));
 const engSlug = {}, usedE = {};
 engIds.forEach((id) => { let x = slugify(ENGINES[id].code), i = 2; const b0 = x; while (usedE[x]) x = b0 + "-" + i++; usedE[x] = 1; engSlug[id] = x; });
@@ -701,7 +701,73 @@ const WIRE_ANCHOR = { ac: "Схема электрики без АКБ (AC-CDI)"
 /* подпись поломки без названия модели: «На {M} садится аккумулятор» → «Садится аккумулятор» */
 const PROB_SHORT = { charge: "Садится аккумулятор", knock: "Стучит мотор" };
 const probShort = (id) => PROB_SHORT[id] || PROB[id].replace("{M} ", "").replace(" {M}", "").replace(/^./, (c) => c.toUpperCase());
+/* ===== Электромотоциклы: своя страница модели (масла, свечи, клапанов и карбюратора у них нет) и раздел /m/elektro/ ===== */
+const evShort = (x) => String(x || "").split(/\s*\(|;\s|,\s/)[0].trim();
+const EV_TORQUE_SKIP = /свеч|масл|клапан|коллектор|цилиндр|головк|картер|карбюр|глушител|выпуск|сцеплен|двигател|мотор к раме/i;
+const evSpecRows = ctx.evSpecRows, EV_TO = ctx.EV_TO;
+function evModelPage(b) {
+  const slug = bikeSlug.get(b), canon = SITE + "m/" + slug + "/", full = b.brand + " " + b.name, e = ENGINES[b.versions[0].engine];
+  const ru = BRAND_RU[b.brand], fullRu = ru ? ru + " " + b.name : "";
+  const crumbs = [["MotoHelper", "/"], ["Каталог", "/m/"], ["Электро", "/m/elektro/"], [b.brand, "/m/" + brandSlug[b.brand] + "/"], [b.name, null]];
+  const spec = evSpecRows(e);
+  const tq = (ctx.torqueFor(e, b) || []).filter((r) => !EV_TORQUE_SKIP.test(r[0])).slice(0, 8);
+  const tiles = [["Мощность", e.power ? evShort(e.power) : e.hp + " л.с.", e.hp ? "≈ " + e.hp + " л.с." : ""], ["Батарея", evShort(e.battery || "—"), ""],
+    e.range ? ["Запас хода", evShort(e.range), ""] : e.vmax ? ["Макс. скорость", "≈ " + e.vmax + " км/ч", ""] : null].filter(Boolean);
+  const faq = [
+    ["Какая батарея на " + full + "?", e.battery],
+    ["Какая мощность у " + full + "?", e.power + (e.torque && e.torque !== "—" ? ", момент " + e.torque : "")],
+    e.range && ["Сколько проедет " + full + " на одном заряде?", e.range + ". Запас хода сильно зависит от режима мощности, веса райдера, грязи и температуры: на морозе батарея отдаёт заметно меньше"],
+    e.charge && ["Сколько заряжается " + full + "?", e.charge],
+    ["Какое обслуживание нужно " + full + "?", "Масла в моторе, свечей и клапанов нет. Обслуживаются цепь и звёзды, тормоза, подвеска, подшипники и разъёмы; батарею хранят заряженной на 50–70 % и заряжают в тепле"],
+    weak(e).length && ["Какие слабые места у " + full + "?", weak(e).slice(0, 3).map((x) => x.t + " — " + x.fix.charAt(0).toLowerCase() + x.fix.slice(1).replace(/\.$/, "")).join("; ")]
+  ].filter(Boolean).map((q) => [q[0], /[.!?]$/.test(q[1]) ? q[1] : q[1] + "."]);
+  const evs = BIKES.filter((x) => x !== b && ENGINES[x.versions[0].engine].stroke === "EV" && x.brand !== "Любая модель");
+  const same = evs.filter((x) => x.brand === b.brand), other = evs.filter((x) => x.brand !== b.brand);
+  const body = `<section class="hero"><div class="kick">${esc(b.brand)}${ru ? " (" + esc(ru) + ")" : ""} · ${esc(b.type)} · электро</div><h1>${esc(full)}</h1>
+<p class="lead">Электромотоцикл: ${esc(evShort(e.power || e.hp + " л.с."))}, батарея ${esc(evShort(e.battery))}. Характеристики, обслуживание и слабые места.</p>
+${b.aka && b.aka.length ? `<p class="note">Также продаётся как: ${esc(b.aka.join(", "))}.</p>` : ""}${photoOf(b) ? `<figure class="mphoto"><img src="${photoOf(b)}" alt="${esc(full)}" width="800" height="500" fetchpriority="high"></figure>` : ""}</section>
+<section class="ver"><div class="tiles">${tiles.map((t) => `<a class="tile k" href="#harakteristiki"><span>${esc(t[0])}</span><b>${esc(t[1])}</b>${t[2] ? `<small>${esc(t[2])}</small>` : ""}</a>`).join("")}</div>
+<nav class="tools" aria-label="Инструменты в приложении"><span>В приложении:</span><a href="${appLink(b, 0)}&r=find">Что сломалось?</a><a href="${appLink(b, 0)}&r=specs">Моменты и шины</a><a href="${appLink(b, 0)}&r=to">ТО</a><a href="${appLink(b, 0)}&ai=1">Спросить ИИ</a></nav>
+<h2 class="vh">Характеристики</h2><div class="groups"><div class="grp" id="harakteristiki"><h3>Мотор и батарея</h3><dl>${spec.map((r) => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl></div>
+<div class="grp" id="to"><h3>Обслуживание</h3><dl>${EV_TO.map((r) => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl></div>
+${tq.length ? `<div class="grp" id="momenty"><h3>Моменты затяжки</h3><dl>${tq.map((r) => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl><p class="small">Типовые значения по месту и резьбе — сверь с мануалом своей модели.</p></div>` : ""}
+${forkHtml(b, "")}</div>
+<p class="note src">Цифры — из данных производителя и крупных дилеров; где источники расходятся, указан диапазон. Перед покупкой и ремонтом сверь со своим мануалом, а если знаешь точные — отправь ниже, проверим и исправим.</p>
+${weak(e).length ? `<h2 id="slabye">Слабые места</h2><ul class="iss">${weak(e).map((x) => `<li class="${x.sev}"><span class="sev">${SEV[x.sev] || ""}</span><b>${esc(x.t)}</b>${esc(x.fix)}</li>`).join("")}</ul>` : ""}
+<div class="chips"><a class="chip" href="/m/remont/chain/">Натяжка и смазка цепи</a><a class="chip" href="/m/remont/fork-oil/">Масло в вилке</a></div>
+<a class="cta" href="${appLink(b, 0)}">Ремонт, запчасти и ИИ-механик для ${esc(full)} →</a><div class="chips"><a class="chip" href="${appLink(b, 0)}&amp;add=1">☆ Сохранить ${esc(full)} в гараж — журнал ТО и напоминания</a></div></section>
+<h2>Частые вопросы</h2><div class="faq">${faq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}</div>
+${fbBlock(full, e.code, ["Мощность", "Батарея", "Запас хода", "Зарядка", "Вес", "Мотор"])}
+${rvBlock(slug, full, b.name)}
+${same.length ? `<h2>Другие модели ${esc(b.brand)}</h2><div class="grid models">${same.map((x) => modelCard(x)).join("")}</div>` : ""}
+${other.length ? `<h2>Другие электромотоциклы</h2><div class="grid models">${other.slice(0, 12).map((x) => modelCard(x, true)).join("")}</div><p><a class="chip" href="/m/elektro/">Все электромотоциклы в одной таблице →</a></p>` : ""}`;
+  const desc = `${full}${fullRu ? " (" + fullRu + ")" : ""}: электромотоцикл, ${evShort(e.power)}, батарея ${evShort(e.battery)}${e.range ? ", запас хода " + evShort(e.range) : ""}. Обслуживание, моменты затяжки и слабые места.`;
+  files.set("m/" + slug + "/index.html", page({ rv: true, fb: true, image: ogOf(b), ask: full + " (электромотоцикл)",
+    title: pickTitle(full, [...(fullRu ? [" (" + ru + ") — батарея, мощность, запас хода"] : []), " — батарея, мощность, запас хода, обслуживание | MotoHelper", " — батарея, мощность, запас хода", ": батарея и мощность"]),
+    desc, canon, crumbs, body,
+    ld: [crumbLd(crumbs), { "@context": "https://schema.org", "@type": "WebPage", name: full, alternateName: fullRu || undefined, url: canon, inLanguage: "ru", description: desc },
+      { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((q) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) }] }));
+}
+const isEVBike = (b) => ENGINES[b.versions[0].engine].stroke === "EV";
+{
+  const list = BIKES.filter((b) => isEVBike(b) && b.brand !== "Любая модель").sort((a, b) => (ENGINES[b.versions[0].engine].hp || 0) - (ENGINES[a.versions[0].engine].hp || 0));
+  if (list.length) {
+    const crumbs = [["MotoHelper", "/"], ["Каталог", "/m/"], ["Электромотоциклы", null]];
+    const cell = (x) => esc(x && x !== "—" ? evShort(x) : "—");
+    const rows = list.map((b) => { const e = ENGINES[b.versions[0].engine];
+      return `<tr><td><a href="/m/${bikeSlug.get(b)}/">${esc(b.brand + " " + b.name)}</a><br><small>${esc(b.type)}</small></td><td>${cell(e.power)}</td><td>${cell(e.battery)}</td><td>${cell(e.weight)}</td></tr>`; }).join("");
+    const body = `<section class="hero"><div class="kick">Каталог · электро</div><h1>Электро&shy;мотоциклы</h1>
+<p class="lead">${list.length} ${plural(list.length, "модель", "модели", "моделей")} электрических эндуро, кроссовых и лёгких мотоциклов: мощность, батарея, вес, запас хода и обслуживание.</p></section>
+<div class="tbl"><table><thead><tr><th>Модель</th><th>Мощность</th><th>Батарея</th><th>Вес</th></tr></thead><tbody>${rows}</tbody></table></div>
+<h2>Чем обслуживание электро отличается от бензинового</h2><ul><li>Нет масла в моторе, свечей, клапанов, карбюратора и воздушного фильтра.</li><li>Остаётся ходовая: цепь и звёзды (изнашиваются быстрее — тяга с нуля оборотов), тормоза, подвеска, подшипники.</li><li>Батарея любит хранение на 50–70 % и зарядку в тепле; на морозе запас хода заметно меньше.</li><li>Мойка — без керхера по мотору, контроллеру и разъёмам.</li></ul>
+<div class="grid models">${list.map((b) => modelCard(b, true)).join("")}</div>`;
+    files.set("m/elektro/index.html", page({ title: "Электромотоциклы: Stark Varg, Sur-Ron, Talaria, Arctic Leopard — характеристики и обслуживание | MotoHelper",
+      desc: `${list.length} электромотоциклов: Stark Varg, Sur-Ron, Talaria, Arctic Leopard, KTM Freeride E и другие — мощность, батарея, вес, запас хода, обслуживание и слабые места.`,
+      canon: SITE + "m/elektro/", crumbs, body, ld: [crumbLd(crumbs)] }));
+  }
+}
 BIKES.forEach((b) => {
+  if (isEVBike(b)) return evModelPage(b);
   const slug = bikeSlug.get(b), canon = SITE + "m/" + slug + "/";
   const full = b.brand + " " + b.name;
   const e0 = ENGINES[b.versions[0].engine];
@@ -763,7 +829,7 @@ brands.forEach((br) => {
   const list = BIKES.filter((b) => b.brand === br).sort((a, b) => COLL.compare(a.name, b.name));
   const types = [...new Set(list.map((b) => b.type))];
   const crumbs = [["MotoHelper", "/"], ["Каталог", "/m/"], [br, null]];
-  const body = `<section class="hero"><div class="kick">Каталог · марка${BRAND_RU[br] ? " · " + esc(BRAND_RU[br]) : ""}</div><h1>${esc(br)}</h1><p class="lead">${list.length} ${plural(list.length, "модель", "модели", "моделей")}: мотор, масло, свечи, зазоры клапанов и слабые места.</p>
+  const body = `<section class="hero"><div class="kick">Каталог · марка${BRAND_RU[br] ? " · " + esc(BRAND_RU[br]) : ""}</div><h1>${esc(br)}</h1><p class="lead">${list.length} ${plural(list.length, "модель", "модели", "моделей")}: ${list.every(isEVBike) ? "электромотоциклы — мощность, батарея, обслуживание и слабые места" : "мотор, масло, свечи, зазоры клапанов и слабые места"}.</p>
 ${types.length > 1 ? `<div class="chips"><button class="chip on" data-f="*">Все</button>${types.map((t) => `<button class="chip" data-f="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""}</section>
 <div class="grid models">${list.map((b) => modelCard(b)).join("")}</div>
 ${(() => { const ks = podKeys.filter((k) => groups[k].some((b) => b.brand === br)); return ks.length ? `<h2>Подборки с моделями ${esc(br)}</h2><div class="chips">${ks.map((k) => `<a class="chip" href="/m/podborka/${podSlug[k]}/">${esc(podName(k))}: какой выбрать</a>`).join("")}</div>` : ""; })()}
@@ -771,7 +837,7 @@ ${(() => { const cs = compares.filter((c) => c.a.brand === br || c.b.brand === b
 ${(() => { const ts = list.filter((b) => modelTuneHas(b)); return ts.length ? `<h2>Тюнинг ${esc(br)}</h2><div class="chips">${ts.map((b) => `<a class="chip" href="/m/${bikeSlug.get(b)}/tuning/">Тюнинг ${esc(br + " " + b.name)}</a>`).join("")}</div>` : ""; })()}
 ${(() => { const n = {}; list.forEach((b) => b.versions.forEach((v) => (n[v.engine] = (n[v.engine] || 0) + 1))); const es = Object.keys(n).filter((id) => engSlug[id]).sort((a, b) => n[b] - n[a]).slice(0, 8);
   return es.length ? `<h2>Моторы ${esc(br)}</h2><div class="chips">${es.map((id) => `<a class="chip" href="/m/motor/${engSlug[id]}/">${esc(ENGINES[id].code)} — масло, свеча, клапаны</a>`).join("")}</div>` : ""; })()}`;
-  files.set("m/" + brandSlug[br] + "/index.html", page({ title: `${br}${BRAND_RU[br] ? " (" + BRAND_RU[br] + ")" : ""}: все модели — масло, свечи, моторы | MotoHelper`, desc: `Справочник по мотоциклам ${br}${BRAND_RU[br] ? " (" + BRAND_RU[br] + ")" : ""}: ${list.slice(0, 6).map((b) => b.name).join(", ")} и другие — мотор, масло, свечи, зазоры клапанов, слабые места.`,
+  files.set("m/" + brandSlug[br] + "/index.html", page({ title: `${br}${BRAND_RU[br] ? " (" + BRAND_RU[br] + ")" : ""}: все модели — ${list.every(isEVBike) ? "батарея, мощность, обслуживание" : "масло, свечи, моторы"} | MotoHelper`, desc: `Справочник по мотоциклам ${br}${BRAND_RU[br] ? " (" + BRAND_RU[br] + ")" : ""}: ${list.slice(0, 6).map((b) => b.name).join(", ")} и другие — мотор, масло, свечи, зазоры клапанов, слабые места.`,
     canon: SITE + "m/" + brandSlug[br] + "/", crumbs, body, ld: [crumbLd(crumbs)], js: types.length > 1 ? FILTER_JS : "" }));
 });
 
@@ -784,7 +850,7 @@ ${(() => { const n = {}; list.forEach((b) => b.versions.forEach((v) => (n[v.engi
   const body = `<section class="hero"><div class="kick">Справочник</div><h1>Каталог мотоциклов</h1>
 <p class="lead">Мотоциклы, питбайки и мопеды: мотор, масло и сколько заливать, свечи, зазоры клапанов, жиклёры и слабые места.</p>
 <div class="chips"><span class="chip">${BIKES.length} ${plural(BIKES.length, "модель", "модели", "моделей")}</span><span class="chip">${brands.length} ${plural(brands.length, "марка", "марки", "марок")}</span><span class="chip">${ENG_N} ${plural(ENG_N, "мотор", "мотора", "моторов")}</span></div></section>
-<div class="grid" style="margin-bottom:14px"><a class="card big" href="/m/polomka/"><b>Неисправности</b></a><a class="card big" href="/m/remont/"><b>Инструкции</b></a><a class="card big" href="/m/motor/"><b>Моторы</b></a><a class="card big" href="/m/tuning/"><b>Тюнинг по моторам</b></a><a class="card big" href="/m/provodka/"><b>Схемы электрики</b></a><a class="card big" href="/m/maslo/"><b>Масло по моторам</b></a><a class="card big" href="/m/svechi/"><b>Свечи и аналоги</b></a><a class="card big" href="/m/rashodnik/"><b>Расходники по номерам</b></a><a class="card big" href="/m/klapany/"><b>Зазоры клапанов</b></a><a class="card big" href="/m/podborka/"><b>Подборки</b></a><a class="card big" href="/m/sravnenie/"><b>Сравнения</b></a></div>
+<div class="grid" style="margin-bottom:14px"><a class="card big" href="/m/polomka/"><b>Неисправности</b></a><a class="card big" href="/m/remont/"><b>Инструкции</b></a><a class="card big" href="/m/motor/"><b>Моторы</b></a><a class="card big" href="/m/tuning/"><b>Тюнинг по моторам</b></a><a class="card big" href="/m/provodka/"><b>Схемы электрики</b></a><a class="card big" href="/m/maslo/"><b>Масло по моторам</b></a><a class="card big" href="/m/svechi/"><b>Свечи и аналоги</b></a><a class="card big" href="/m/rashodnik/"><b>Расходники по номерам</b></a><a class="card big" href="/m/klapany/"><b>Зазоры клапанов</b></a><a class="card big" href="/m/podborka/"><b>Подборки</b></a><a class="card big" href="/m/sravnenie/"><b>Сравнения</b></a><a class="card big" href="/m/elektro/"><b>Электромотоциклы</b></a></div>
 <div class="search">${SEARCH_ICON}<input id="q" type="search" placeholder="Найти модель: «Kayo T2», «CRF250», «174»" autocomplete="off" aria-label="Поиск модели" /></div>
 <div id="res" class="grid models res"></div>
 ${showcase()}
@@ -1144,7 +1210,7 @@ ${Object.keys(byType).map((t) => `<h2>${esc(TYPE_MANY[t] || t)}</h2><div class="
    инструкции и поломки — tg/idx/g.json с основами слов. */
 {
   const ok = (v) => v && v !== "—";
-  const facts = (e) => [e.code + (e.cc ? " " + Math.round(e.cc) + " см³" : "") + (e.hp ? " " + e.hp + " л.с." : ""), ok(e.oil) ? "масло " + e.oil + (ok(e.oilVol) ? " " + e.oilVol : "") : "", ok(e.spark) ? "свеча " + e.spark + (ok(e.gap) ? " зазор " + e.gap : "") : "", ok(e.valveIn) ? "клапаны впуск " + e.valveIn + " выпуск " + (e.valveEx || "—") : "", e.start ? "запуск " + e.start + (e.groups.indexOf("kick") < 0 ? " (кикстартера нет)" : "") + (e.groups.indexOf("estart") < 0 ? " (электростартера нет)" : "") : ""].filter(Boolean).join("; ");
+  const facts = (e) => e.stroke === "EV" ? ["электромотоцикл", e.power, e.battery && "батарея " + e.battery, e.range && "запас хода " + e.range, e.weight && "вес " + e.weight].filter((x) => x && !/—$/.test(x)).join("; ") : [e.code + (e.cc ? " " + Math.round(e.cc) + " см³" : "") + (e.hp ? " " + e.hp + " л.с." : ""), ok(e.oil) ? "масло " + e.oil + (ok(e.oilVol) ? " " + e.oilVol : "") : "", ok(e.spark) ? "свеча " + e.spark + (ok(e.gap) ? " зазор " + e.gap : "") : "", ok(e.valveIn) ? "клапаны впуск " + e.valveIn + " выпуск " + (e.valveEx || "—") : "", e.start ? "запуск " + e.start + (e.groups.indexOf("kick") < 0 ? " (кикстартера нет)" : "") + (e.groups.indexOf("estart") < 0 ? " (электростартера нет)" : "") : ""].filter(Boolean).join("; ");
   // те же правила, что в worker/motohelper-ai.js (latTokens, tokW)
   const LAT = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h", ц: "c", ч: "ch", ш: "sh", щ: "sch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya" };
   const latTokens = (x) => { const w = String(x).toLowerCase().split("").map((c) => (c in LAT ? LAT[c] : c)).join("").match(/[a-z0-9]+/g) || []; return w.concat(w.slice(1).map((y, i) => w[i] + y)); };
@@ -1606,7 +1672,7 @@ ${bikes.length ? `<h2>Модели</h2><div class="chips">${bikes.map((b) => `<a
 const urls = [SITE, SITE + "m/", SITE + "m/motor/", SITE + "m/remont/", SITE + "m/polomka/"].concat(brands.map((br) => SITE + "m/" + brandSlug[br] + "/"),
   GUIDES.map((g) => SITE + "m/remont/" + g.id + "/"), DIAG.map((d) => SITE + "m/polomka/" + d.id + "/"),
   BIKES.map((b) => SITE + "m/" + bikeSlug.get(b) + "/"), engIds.map((id) => SITE + "m/motor/" + engSlug[id] + "/"),
-  [SITE + "m/podborka/", SITE + "m/sravnenie/", SITE + "m/tuning/"], HUBS, TUNE_PAGES.map((t) => t.canon), MODEL_TUNE_PAGES.map((t) => t.canon), [SITE + "m/provodka/"], WIRE_PAGES.map((t) => t.canon), podKeys.map((k) => SITE + "m/podborka/" + podSlug[k] + "/"), compares.map((c) => SITE + "m/sravnenie/" + c.slug + "/"), probPages, engProbPages, SPARK_PAGES.map((x) => x.canon), CONS_PAGES.length ? [SITE + "m/rashodnik/"].concat(CONS_PAGES.map((x) => x.canon)) : []);
+  [SITE + "m/podborka/", SITE + "m/sravnenie/", SITE + "m/tuning/"], files.has("m/elektro/index.html") ? [SITE + "m/elektro/"] : [], HUBS, TUNE_PAGES.map((t) => t.canon), MODEL_TUNE_PAGES.map((t) => t.canon), [SITE + "m/provodka/"], WIRE_PAGES.map((t) => t.canon), podKeys.map((k) => SITE + "m/podborka/" + podSlug[k] + "/"), compares.map((c) => SITE + "m/sravnenie/" + c.slug + "/"), probPages, engProbPages, SPARK_PAGES.map((x) => x.canon), CONS_PAGES.length ? [SITE + "m/rashodnik/"].concat(CONS_PAGES.map((x) => x.canon)) : []);
 {
   const vh = {};
   for (const [f, c] of files) if (/@@V:/.test(c)) files.set(f, c.replace(/@@V:([\w./-]+)@@/g, (m, a) => vh[a] || (vh[a] = require("crypto").createHash("sha1").update(files.get(a) || "").digest("hex").slice(0, 10))));

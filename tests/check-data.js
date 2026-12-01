@@ -51,10 +51,10 @@ const TYPES = typesSrc ? JSON.parse(typesSrc[1]) : null;
 if (!TYPES) fail("Не найден BF_TYPES в js/app.js");
 
 // Двигатели
-const GROUPS = new Set(["horiz", "cg", "cb", "zs4v", "dohc", "air", "liquid", "carb", "efi", "2t", "4t", "small", "big", "balancer", "jp", "eu", "in", "cn", "ru", "cvt", "kick", "estart", "shaft", "belt", "pv"]); // kick / estart — по полю start (кик / электростартер); shaft / belt — по приводу (кардан / ремень); pv — 2Т с клапаном выпуска
+const GROUPS = new Set(["horiz", "cg", "cb", "zs4v", "dohc", "air", "liquid", "carb", "efi", "2t", "4t", "small", "big", "balancer", "jp", "eu", "in", "cn", "ru", "cvt", "kick", "estart", "shaft", "belt", "pv", "ev"]); // kick / estart — по полю start (кик / электростартер); shaft / belt — по приводу (кардан / ремень); pv — 2Т с клапаном выпуска
 for (const [id, e] of Object.entries(ENGINES)) {
   for (const f of ["code", "name", "stroke", "cooling", "spark"]) if (!e[f]) fail(`Двигатель ${id}: пустое поле ${f}`);
-  if (!(e.cc > 0)) fail(`Двигатель ${id}: объём cc = ${e.cc}`);
+  if (!(e.cc > 0) && e.stroke !== "EV") fail(`Двигатель ${id}: объём cc = ${e.cc}`);
   if (!(e.hp > 0)) fail(`Двигатель ${id}: мощность hp = ${e.hp}`);
   if (!Array.isArray(e.groups) || !e.groups.length) fail(`Двигатель ${id}: нет groups`);
   else e.groups.forEach((g) => GROUPS.has(g) || fail(`Двигатель ${id}: неизвестная группа "${g}"`));
@@ -85,7 +85,7 @@ BIKES.forEach((b, i) => {
     try {
       const s = ctx.speedFor(e, b, {}, [], {});
       const top = s && (s.v != null ? s.v : s.top != null ? s.top : s);
-      if (typeof top === "number" && !(top > 0 && top < 400)) fail(`${key}: странная максималка ${top}`);
+      if (typeof top === "number" && !(top > 0 && top < 400) && !(e.stroke === "EV" && top === 0)) fail(`${key}: странная максималка ${top}`);
       ctx.defaultSprockets(b, e);
     } catch (x) {
       fail(`${key}: ошибка расчёта скорости — ${x.message}`);
@@ -151,6 +151,7 @@ BIKES.forEach((b) => {
   if (!nums.length) return;
   b.versions.forEach((v) => {
     const e = ENGINES[v.engine];
+    if (e.stroke === "EV") return; // у электро цифры в названии — не объём
     const best = nums.reduce((m, n) => (Math.abs(n - e.cc) < Math.abs(m - e.cc) ? n : m), nums[0]);
     if (best < 200 && e.cc > 600) return;
     if (Math.abs(best - e.cc) / best > 0.15) ccBad.push(`${b.brand} ${b.name}${v.years ? " [" + v.years + "]" : ""}: в названии ${best}, мотор ${v.engine} — ${e.cc} см³`);
@@ -245,7 +246,7 @@ for (const [id, e] of Object.entries(ENGINES)) if (new Set(e.groups).size !== e.
   }
   for (const p of PARTS) if (p.kind === "spark" && /по мануалу|по каталогу/i.test(p.name)) fail("Деталь-свеча без кода: " + p.id);
   /* мощность и момент должны сходиться: пик мощности на 2 200–15 500 об/мин (иначе момент списан с другого мотора) */
-  for (const id of Object.keys(ENGINES)) { const e = ENGINES[id], hp = parseFloat(e.hp), m = /([\d.,]+)\s*Н·м/.exec(String(e.torque || ""));
+  for (const id of Object.keys(ENGINES)) { const e = ENGINES[id], hp = e.stroke === "EV" ? 0 : parseFloat(e.hp), m = /([\d.,]+)\s*Н·м/.exec(String(e.torque || ""));
     if (hp && m) { const rpm = hp * 7121 / parseFloat(m[1].replace(",", ".")); if (rpm > 15500 || rpm < 2200) fail("Мощность и момент не сходятся у " + id + ": " + e.hp + " л.с. при " + e.torque + " (пик ≈ " + Math.round(rpm) + " об/мин)"); } }
   const nodes = new Set((ctx.TUNE_NODES || []).map((n) => n[0]));
   for (const t of TUNING) if (!nodes.has(ctx.tuneNode(t))) fail("Тюнинг: у «" + t.id + "» нет узла (TUNE_NODES)");
