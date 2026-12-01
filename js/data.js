@@ -9229,6 +9229,10 @@ mergeFamily("Stels", "Delta", [
   /* JHL S003 Lite 250: azimut59.ru — «ZONGSHEN ZS165FMM без балансирного вала, 223 см³, 17 л.с.» */
   R("JHL", "S003 Lite 250", E, [["165FMM", "ZS165FMM, 223 см³, 17 л.с."]], ["S003 Lite", "JHL S003", "JHL S003 LITE 250"]);
   /* Fxmoto Runner: bvdshop.ru — «модель двигателя 139FMB», 125 (49) см³ */
+  /* заявки 01.12: OXO Venom 300 — дилеры pro-100moto.ru, amoto.by (Zongshen ZS175FMN, 271 см³, 25 л.с.);
+     Vento Riva II RX — 21vek.by (139FMA, в документах 48 см³; продают как 110–125) */
+  R("OXO", "Venom 300", "Эндуро", [["PR300", "ZS175FMN, 271 см³, 25 л.с.", { approx: true }]], ["Venom 300", "Оксо Веном 300"]);
+  R("Vento", "Riva II RX", "Мопед", [["139FMB", "139FMA, в документах 48 см³, на деле 110–125", { approx: true }]], ["Riva 2 RX", "Riva 2", "Riva-II RX", "VMC Riva II RX", "Вента Рива 2"]);
   R("Fxmoto", "Runner", "Мопед", [["139FMB", "139FMB, 125 см³ (в документах 49)"]], ["FX moto Runner", "Fxmoto Runner Off Road", "ФХ мото Раннер"]);
   /* Fxmoto YZ250: daysen.ru — «ZS 165FMM (CB250D)»; bymotors.by пишет 166FMM */
   R("Fxmoto", "YZ250", E, [["165FMM", "ZS165FMM (CB250D)", A]], ["FX Moto YZ-250", "Fxmoto YZ 250"]);
