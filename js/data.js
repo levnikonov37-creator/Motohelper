@@ -9011,7 +9011,7 @@ mergeFamily("Stels", "Delta", [
   one("MMZ", "06 Pro 300", E, [["FIXCN_PR300PRO", "ZS177FMM, 300 см³"]], ["06 PRO 300CC", "ММЗ 06 Про"]);
   one("Almotor", "AL300-06", E, ["FIXCN_PR300_5"], ["AL300", "Almax 300", "Альмотор AL300"]);
   one("Geon", "Vertex 300", N, [["LON_YB300H", "300 4V SOHC с балансиром, 278 см³"]], ["Вертекс 300"]);
-  one("Sycmcc", "Yamma 250", E, [["172FMM", null, { approx: false }]], ["Sycmmc Yamma 250", "06 250", "Ямма 250", "Sycmcc 250", "Sycmcc 06 250", "Syzmcc 250"]);
+  one("Sycmcc", "Yamma 250", E, [["172FMM", null, { approx: false }]], ["Sycmmc Yamma 250", "06 250", "Ямма 250", "Sycmcc 250", "Sycmcc 06 250", "Syzmcc 250", "Sycmss 06", "Sucmcc 06"]);
   one("Sycmcc", "300", E, ["PR300"], ["Sycmmc 300"]);
   one("Shineray", "XY200 Intruder", C, [["CG200", "CG200 с балансиром, 197 см³"]], ["XY 200 Intruder"]);
   one("Ataki", "Prime 125", P, [["1P52FMI", null, { approx: false }]], ["Prime 124", "Prime 125 14/12", "Prime 125 17/14", "Прайм 125"]);
@@ -9220,6 +9220,28 @@ mergeFamily("Stels", "Delta", [
   R("EAR", "LF 300", E, [["PR300", "175FMN (PR300), 25 л.с."]], ["EAR LF300", "Ear lf300", "GXmotor EAR LF 300", "EAR-LF-PR300"]);
   /* BSE M5: motmarket.ru — «Мотоцикл BOSUER M5 (CB250F)»; CB250F = ZS172FMM-3A, 4 клапана (в заявке тоже 172FMM-3A) */
   R("BSE", "M5", E, [["172FMM-3A", "Zongshen CB250F (172FMM-3A)"]], ["BSE M5 250", "Bosuer M5", "BSE M5 CB250F", "БСЕ М5"]);
+  /* Kews K17 CB300F: rollingmoto.ru — «двигатель ZS CB300, 271 см³»; CB300F = ZS175FMM (версии K17 на PR300/NB300 в карточках дилеров не нашёл) */
+  R("Kews", "K17 CB300F", E, [["175FMM", "Zongshen CB300F (ZS175FMM)"]], ["K17", "Kews K17", "Кевс К17"]);
+  /* Gladiator C4 PR300: ekipmen.ru, drom.ru — «ZS175FMN, PR300, балансировочный вал, 25 л.с.» */
+  R("Gladiator", "C4 PR300", E, [["PR300", "ZS175FMN (PR300), 25 л.с."]], ["C4", "Gladiator C4", "Гладиатор С4"]);
+  /* Apollo F3 300: motoland-shop.ru, 63moto.ru — «Moto Apollo F3 300 (175FMM)», 25 л.с. */
+  R("Apollo", "F3 300 (175FMM)", E, [["175FMM", "175FMM, 25 л.с."]], ["Apollo F3", "Moto Apollo F3 300", "Аполло F3"]);
+  /* JHL S003 Lite 250: azimut59.ru — «ZONGSHEN ZS165FMM без балансирного вала, 223 см³, 17 л.с.» */
+  R("JHL", "S003 Lite 250", E, [["165FMM", "ZS165FMM, 223 см³, 17 л.с."]], ["S003 Lite", "JHL S003", "JHL S003 LITE 250"]);
+  /* Fxmoto Runner: bvdshop.ru — «модель двигателя 139FMB», 125 (49) см³ */
+  R("Fxmoto", "Runner", "Мопед", [["139FMB", "139FMB, 125 см³ (в документах 49)"]], ["FX moto Runner", "Fxmoto Runner Off Road", "ФХ мото Раннер"]);
+  /* Fxmoto YZ250: daysen.ru — «ZS 165FMM (CB250D)»; bymotors.by пишет 166FMM */
+  R("Fxmoto", "YZ250", E, [["165FMM", "ZS165FMM (CB250D)", A]], ["FX Moto YZ-250", "Fxmoto YZ 250"]);
+  /* Wels MX-250R: kvadrobaza.ru — «двигатель ZS165 FMM, 17,6 л.с.» */
+  R("Wels", "MX 250R", E, [["165FMM", "ZS165FMM, 17,6 л.с."]], ["Wels MX-250R", "Wels 250", "MX250R"]);
+  /* STN T5 YB300H: plaza-motors.ru, pitbikemarket.ru — «Loncin YB300H, 4 клапана, DOHC, 285,8 см³» */
+  R("STN", "T5 YB300H", E, [["LON_YB300H", "Loncin YB300H, 285,8 см³, 27 л.с."]], ["STN T5", "T5 YB300H"]);
+  (function () { var b = BIKES.filter(function (x) { return x.brand === "Минск" && x.name === "X200"; })[0]; if (b) b.aka = (b.aka || []).concat(["Minsk X200", "Минск Х200"]); })();
+  /* BSE EXA: bsemoto.pro — «двигатель YX, 110/125 см³, полуавтомат»; в заявке YX-125EA */
+  R("BSE", "EXA", P, [["YX140", "Yinxiang YX125, 110/125 см³, полуавтомат", A]], ["BSE EXA SA", "Bse exa 125"]);
+  /* Motoland GF150 E: motoland-shop.ru — «маркировка двигателя 157YMJ» (Yinxiang 1P57YMJ, 150 см³, 11 л.с.) */
+  R("Motoland", "GF150 E", P, [["YX140", "Yinxiang 1P57YMJ, 150 см³, 11 л.с.", A]], ["Motoland GF 150 E", "Motoland 150 GF150 E", "Мотоленд GF150"]);
+  (function () { var b = BIKES.filter(function (x) { return x.brand === "Avantis" && x.name === "FX 250"; })[0]; if (b) b.aka = (b.aka || []).concat(["FX 250 Lux", "Avantis FX Lux", "FX Lux 250"]); })();
   /* Запрос владельца 25.11.2026: JHL MX YB300H — Loncin LX176FMN (jhlmoto.ru), 27–28 л.с. */
   R("JHL", "MX YB300H", E, [["LON_YB300H", "Loncin YB300H (LX176FMN), 27 л.с."]], ["JHLofr MX YB300H", "MX26", "MX YB300H LX176FMN"]);
   /* XGZ = Xinguizun (подтвердил владелец). CQR250: 172FMM, 19–21 л.с. (объявления Авито/kolesa.kz); 172-3: название указывает на ZS172FMM-3A, продавцы пишут «300 см³, 24 л.с.» (maxmoto.su) — код не подтверждён */
