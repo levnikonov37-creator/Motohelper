@@ -5,12 +5,12 @@
    страницу дольше 4 с, показываем сохранённую копию этой страницы, а свежую кладём в кэш на следующий раз.
    ИИ-механику интернет нужен всегда. */
 // --- сборка (scripts/build-assets.js) пишет эти строки сама, руками не править ---
-const VERSION = "mh-8ab683de96";
+const VERSION = "mh-b4c6e837b1";
 const BUILT = [
   "css/app.min.css?v=ee89f8ee61",
-  "js/data.min.js?v=64571a04f3",
+  "js/data.min.js?v=f344a0ace3",
   "js/kb.min.js?v=4c91442d6c",
-  "js/app.min.js?v=8e52b619b2",
+  "js/app.min.js?v=93c4f3806b",
   "js/motion.min.js?v=ad93390c5d",
   "vendor/react.production.min.js?v=4b4969fa4e",
   "vendor/react-dom.production.min.js?v=21758ed084",

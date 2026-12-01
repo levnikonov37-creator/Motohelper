@@ -320,7 +320,11 @@ const faultsFor = eng => !eng ? FAULTS : FAULTS.map(f => {
     t2 = eng.stroke === "2T";
   if (f.area === "cooling" && /антифриз/i.test(f.s) && !g("liquid")) return null;
   if ((f.area === "clutch" || f.area === "gearbox") && eng.cvt) return null;
-  const c = f.c.filter(x => !(/^EFI:/.test(x) && !g("efi")) && !(/^2T:/.test(x) && !t2) && !(efiOnly && /жикл|игла|поплав|подсос|карбюр|ускорительн|винт качества|игольчат/i.test(x)) && !(t2 && /клапан|колпачк|ГРМ|распредв|коромысл/i.test(x)) && !(!g("liquid") && /помп|термостат|антифриз/i.test(x)) && !(/Цепь и звёзды/.test(x) && !hasChain(eng)));
+  /* без аккумулятора (только кик, AC-CDI) — ни поломок «садится АКБ», ни причин «разряжен АКБ» */
+  const noBat = typeof noBattery === "function" && noBattery(eng);
+  if (noBat && /АКБ|аккумулятор|стартер/i.test(f.s)) return null;
+  if (isEV(eng) && f.area !== "" && f.area != null) return null;
+  const c = f.c.filter(x => !(noBat && /АКБ|аккумулятор|стартер/i.test(x)) && !(/^EFI:/.test(x) && !g("efi")) && !(/^2T:/.test(x) && !t2) && !(efiOnly && /жикл|игла|поплав|подсос|карбюр|ускорительн|винт качества|игольчат/i.test(x)) && !(t2 && /клапан|колпачк|ГРМ|распредв|коромысл/i.test(x)) && !(!g("liquid") && /помп|термостат|антифриз/i.test(x)) && !(/Цепь и звёзды/.test(x) && !hasChain(eng)));
   return c.length ? Object.assign({}, f, {
     c
   }) : null;
