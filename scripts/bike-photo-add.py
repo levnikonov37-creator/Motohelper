@@ -38,11 +38,63 @@ def fetch(url, tries=3):
     return Image.open(io.BytesIO(data)).convert("RGB")
 
 
+def keep_white_parts(img, rgba):
+    """Нейросеть на белом фоне часто срезает белый пластик (крылья, номерной щиток, боковины): для неё он — фон.
+    Если фон снимка ровный и светлый, фоном считаем только то, что связано с краем кадра и почти совпадает с ним по цвету;
+    всё остальное, что примыкает к найденному нейросетью мотоциклу, возвращаем. Ниже колёс ничего не добавляем (тени)."""
+    from scipy import ndimage as ndi
+    rgb = np.asarray(img.convert("RGB"), np.int16)
+    a = np.array(rgba)[..., 3]
+    h, w = a.shape
+    border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+    bg = np.median(border, axis=0)
+    if bg.min() < 215 or np.abs(border - bg).max(axis=1).mean() > 12:
+        return rgba  # фон не ровный светлый — оставляем как есть
+    diff = np.abs(rgb - bg).max(axis=2)
+    near = diff <= 10
+    lab, n = ndi.label(near)
+    edge = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
+    back = np.isin(lab, edge[edge > 0])
+    # замкнутые «дыры» цвета фона (между спицами, в раме) — тоже фон: у крыла есть хоть лёгкая светотень, у дыры нет
+    if n:
+        idx = np.arange(1, n + 1)
+        exact = ndi.mean((diff <= 4).astype(np.float32), lab, idx)
+        nnfg = ndi.mean((a > 40).astype(np.float32), lab, idx)
+        holes = idx[(exact > 0.6) & (nnfg < 0.5)]
+        back |= np.isin(lab, holes)
+    fg = ~back
+    body = a > 40
+    if body.sum() < 500: return rgba
+    lab2, _ = ndi.label(fg)
+    keep = np.unique(lab2[body & fg]); keep = keep[keep > 0]
+    fg = np.isin(lab2, keep)
+    ys = np.where(body.any(axis=1))[0]
+    low = int(ys.max() - 0.22 * (ys.max() - ys.min()))
+    add = fg & ~body
+    add[low:] = False  # нижняя часть — колёса и тень на полу: крыльев там нет, ничего не добавляем
+    # бледно-серое (водяные знаки дилеров, тени) не берём; затем оставляем только то, что держится за мотоцикл,
+    # и возвращаем на 2 px тонкий контур крыла
+    sat = rgb.max(axis=2) - rgb.min(axis=2)
+    faint = (diff > 10) & (diff < 80) & (sat < 40)
+    core = add & ~faint
+    lab3, _ = ndi.label(core | body)
+    keep = np.unique(lab3[body]); keep = keep[keep > 0]
+    core = np.isin(lab3, keep) & core
+    add = add & ndi.binary_dilation(core, iterations=2)
+    fg = add | body
+    if add.sum() > 0.6 * body.sum(): return rgba  # что-то пошло не так — не рискуем
+    soft = ndi.gaussian_filter(fg.astype(np.float32), 0.7) * 255
+    na = np.maximum(a, np.where(add | body, soft, 0)).astype(np.uint8)
+    out = np.array(img.convert("RGB"))
+    return Image.fromarray(np.dstack([out, na]), "RGBA")
+
+
 def cutout(img, session):
     w, h = img.size
     k = min(1.0, 1600 / max(w, h))
     if k < 1: img = img.resize((int(w * k), int(h * k)), Image.LANCZOS)
     rgba = remove(img, session=session, post_process_mask=True)
+    rgba = keep_white_parts(img, rgba)
     a = np.array(rgba)[..., 3]
     ys, xs = np.where(a > 40)
     if len(xs) < 500: return None, "пусто"
@@ -52,7 +104,8 @@ def cutout(img, session):
     if bw / bh < 1.15: return None, "не сбоку (узкий силуэт %.2f)" % (bw / bh)
     if not 0.12 <= frac <= 0.85: return None, "силуэт %.0f%% кадра" % (frac * 100)
     if bw < 0.35 * a.shape[1]: return None, "мотоцикл мелкий в кадре"
-    if x0 <= 1 or x1 >= a.shape[1] - 2: return None, "мотоцикл обрезан краем кадра"
+    if (x0 <= 1 or x1 >= a.shape[1] - 2) and not os.environ.get("ALLOW_EDGE"):  # ALLOW_EDGE=1 — для перевырезки: у части снимков кончик крыла упирается в край
+        return None, "мотоцикл обрезан краем кадра"
     m = int(0.03 * max(bw, bh))
     box = (max(0, x0 - m), max(0, y0 - m), min(a.shape[1], x1 + m + 1), min(a.shape[0], y1 + m + 1))
     return rgba.crop(box), "ok"
