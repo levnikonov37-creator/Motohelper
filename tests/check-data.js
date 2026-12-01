@@ -51,7 +51,7 @@ const TYPES = typesSrc ? JSON.parse(typesSrc[1]) : null;
 if (!TYPES) fail("Не найден BF_TYPES в js/app.js");
 
 // Двигатели
-const GROUPS = new Set(["horiz", "cg", "cb", "zs4v", "dohc", "air", "liquid", "carb", "efi", "2t", "4t", "small", "big", "balancer", "jp", "eu", "in", "cn", "ru", "cvt", "kick", "estart", "shaft", "belt", "pv", "ev"]); // kick / estart — по полю start (кик / электростартер); shaft / belt — по приводу (кардан / ремень); pv — 2Т с клапаном выпуска
+const GROUPS = new Set(["horiz", "cg", "cb", "zs4v", "dohc", "air", "liquid", "carb", "efi", "2t", "4t", "small", "big", "balancer", "jp", "eu", "in", "cn", "ru", "cvt", "kick", "estart", "shaft", "belt", "pv", "ev", "atv"]); // kick / estart — по полю start (кик / электростартер); shaft / belt — по приводу (кардан / ремень); pv — 2Т с клапаном выпуска
 for (const [id, e] of Object.entries(ENGINES)) {
   for (const f of ["code", "name", "stroke", "cooling", "spark"]) if (!e[f]) fail(`Двигатель ${id}: пустое поле ${f}`);
   if (!(e.cc > 0) && e.stroke !== "EV") fail(`Двигатель ${id}: объём cc = ${e.cc}`);
@@ -85,7 +85,7 @@ BIKES.forEach((b, i) => {
     try {
       const s = ctx.speedFor(e, b, {}, [], {});
       const top = s && (s.v != null ? s.v : s.top != null ? s.top : s);
-      if (typeof top === "number" && !(top > 0 && top < 400) && !(e.stroke === "EV" && top === 0)) fail(`${key}: странная максималка ${top}`);
+      if (typeof top === "number" && !(top > 0 && top < 400) && !((e.stroke === "EV" || (e.groups || []).indexOf("atv") >= 0) && top === 0)) fail(`${key}: странная максималка ${top}`);
       ctx.defaultSprockets(b, e);
     } catch (x) {
       fail(`${key}: ошибка расчёта скорости — ${x.message}`);

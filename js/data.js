@@ -1044,7 +1044,7 @@ var TUNING = [
 ];
 
 /* привод цепью? Нет — у вариатора (скутеры), кардана (BMW GS, Moto Guzzi, Drag Star) и ремня (Harley-Davidson) */
-function hasChain(e) { return !!e && !e.cvt && !/ремень|кардан|вариатор/i.test(e.gearbox || ""); }
+function hasChain(e) { if (e && e.groups && e.groups.indexOf("atv") >= 0) return /цеп/i.test(e.gearbox || ""); return !!e && !e.cvt && !/ремень|кардан|вариатор/i.test(e.gearbox || ""); }
 var TUNE_CHAIN = ["sp-tq", "sp-sp", "rear-sp", "x-ring", "chain-tensioner", "chainguide"];
 /* bike — необязательно: с ним учитывается класс мотоцикла (t.cls, TUNE_CLS): защита картера не для дорожного спорта */
 function tuningFor(t, eng, bike) {
@@ -1167,6 +1167,14 @@ function carbRange(e) {
 
 /* Пункты ТО с учётом пробега */
 function maintItems(e) {
+  /* квадроцикл: вилки нет; у полного привода — редукторы и пыльники ШРУС, у вариатора — ремень (интервалы осмотра типовые, сверь с мануалом) */
+  if (e.groups && e.groups.indexOf("atv") >= 0) {
+    var q = maintItemsBase(e).filter(function (x) { return x.id !== "fork" && (x.id !== "chain" || hasChain(e)); });
+    if (/кардан/i.test(e.gearbox || "")) q.push({ id: "diffs", t: "Масло в редукторах — уровень и цвет", every: 1000 });
+    if (e.groups.indexOf("cvt") >= 0) q.push({ id: "cvtbelt", t: "Ремень вариатора — осмотр", every: 1000 });
+    if (/4×4|оба моста/i.test(e.gearbox || "")) q.push({ id: "cvboots", t: "Пыльники ШРУС и рулевые тяги — осмотр", every: 500 });
+    return q;
+  }
   /* электро: масла, фильтров, свечи и клапанов нет — обслуживается ходовая, тормоза и разъёмы (интервалы — типовые, сверь с мануалом) */
   if (isEV(e)) return [
     { id: "chain", t: "Смазка и натяжка цепи", every: 300 },
@@ -1176,6 +1184,9 @@ function maintItems(e) {
     { id: "fork", t: "Масло в вилке", every: 5000 }
   ];
   /* 4T кроссовой техники и питбайков обслуживают по моточасам (oilInt / valveInt уже в моточасах — см. buildSpec) */
+  return maintItemsBase(e);
+}
+function maintItemsBase(e) {
   if (e.hours && e.stroke !== "2T") {
     var h = [
       { id: "oil", t: "Масло и фильтр", every: e.oilInt || 10 },
@@ -2000,6 +2011,8 @@ function solveVPower(watts, P) {
 function speedFor(eng, bike, cu, items, opt) {
   opt = opt || {}; cu = cu || {}; items = items || [];
   /* электро: максималку задаёт контроллер, а не обороты и звёзды — берём заводскую, если она известна */
+  /* квадроцикл: вариатор и большие колёса — расчёт по звёздам не годится, берём заводскую максималку модели, если она есть */
+  if (eng.groups && eng.groups.indexOf("atv") >= 0) { var vq = (bike && bike.versions && (bike.versions.find(function (x) { return x.engine === eng.id; }) || bike.versions[0]).vmax) || 0; return { v: vq, vGear: vq, vPow: vq, limit: "power", front: 0, rear: 0, rim: 0, red: 0, hp: eng.hp, def: [0, 0], perK: 0, atv: true }; }
   if (isEV(eng)) return { v: eng.vmax || 0, vGear: eng.vmax || 0, vPow: eng.vmax || 0, limit: "power", front: 0, rear: 0, rim: 0, red: 0, hp: eng.hp, def: [0, 0], perK: 0, ev: true };
   var c = speedClass(bike, eng), P = Object.assign({}, SPEED_CLS[c] || SPEED_CLS.enduro);
   if ((eng.layout || "single") !== "single") { P.m += 70; P.cda += 0.05; }
@@ -2826,6 +2839,8 @@ function wiringType(e) {
 /* Моменты затяжки: по месту и размеру резьбы, свеча — своя у каждого мотора */
 function torqueFor(e, bike) {
   /* электро: без строк про свечу, масло, клапаны, выпуск и мотор ДВС */
+  /* квадроцикл: без строк про вилку, траверсы и оси мотоцикла — у квадроцикла ступицы и рычаги, моменты по мануалу */
+  if (e.groups && e.groups.indexOf("atv") >= 0) return torqueForIce(e, bike).filter(function (r) { return !/вилк|перь|Ось переднего|Ось заднего|рулевой колонки|маятник|Спицы/i.test(r[0]); });
   if (isEV(e)) return torqueForIce(e, bike).filter(function (r) { return !/свеч|масл|клапан|коллектор|цилиндр|головк|картер|карбюр|глушител|выпуск|сцеплен|двигател/i.test(r[0]); });
   return torqueForIce(e, bike);
 }
@@ -2883,7 +2898,11 @@ function tiresFor(bike, e) {
   var sz = { "21/18": ["80/100-21", "110/100-18"], "19/16": ["70/100-19", "90/100-16"], "17/14": ["70/100-17", "90/100-14"], "14/12": ["60/100-14", "80/100-12"], "12/10": ["2.50-12", "3.00-10"], "19/17": ["70/100-19", "90/100-17"] };
   var front, rear, pr;
   if (m && sz[m[1] + "/" + m[2]]) { front = sz[m[1] + "/" + m[2]][0]; rear = sz[m[1] + "/" + m[2]][1]; }
-  if (t === "Питбайк") {
+  if (t === "Квадроцикл") {
+    /* размер у квадроцикла пишут «25x8-12»: у каждой модели свой — смотри на боковине; давление очень низкое */
+    front = "смотри на боковине (например, 25x8-12)"; rear = "смотри на боковине (например, 25x10-12)";
+    pr = [["Грязь, снег", "0.3–0.4 бар"], ["Грунт", "0.35–0.5 бар"], ["Асфальт и с грузом", "0.5–0.7 бар"], ["Детский / лёгкий", "0.25–0.35 бар"]];
+  } else if (t === "Питбайк") {
     if (!front) { var s = cc <= 90 ? "12/10" : cc <= 125 ? "17/14" : "19/16"; front = sz[s][0]; rear = sz[s][1]; }
     pr = [["Грунт, трасса", "1.0–1.3 бар"], ["Асфальт", "1.5–1.8 бар"]];
   } else if (t === "Эндуро" || t === "Кросс-эндуро") {
@@ -11278,6 +11297,9 @@ function guideEngTypes() {
   return (GUIDE_ENG_TYPES = t);
 }
 var GUIDE_NEED = {
+  "atv-diff-oil": function (e) { return e.groups.indexOf("atv") >= 0 && /кардан/i.test(e.gearbox || ""); },
+  "atv-cvt-belt": function (e) { return e.groups.indexOf("atv") >= 0 && e.groups.indexOf("cvt") >= 0; },
+  "atv-cv-boot": function (e) { return e.groups.indexOf("atv") >= 0 && /4×4|оба моста/i.test(e.gearbox || ""); },
   "shaft-oil": function (e) { return /кардан/i.test(e.gearbox || ""); },
   "belt-drive": function (e) { return !e.cvt && /ремень/i.test(e.gearbox || ""); },
   "cruiser-care": function (e) { return !!guideEngTypes().cruise[e.id]; },
@@ -11535,5 +11557,87 @@ EV("EV_EM_EPURE", { code: "Electric Motion Epure Race", name: "Electric Motion E
   M("79Bike", "Falcon M", "Лёгкий эндуро", "EV_79BIKE_FALCON", ["Falcon Pro", "79 Bike Falcon"]);
   M("Zero", "FX ZF7.2", "Эндуро", "EV_ZERO_FX", ["Zero FX", "Zero Motorcycles FX"]);
   M("Electric Motion", "Epure Race", "Триал", "EV_EM_EPURE", ["Epure", "EM Epure Race"]);
+})();
+sortBikes();
+
+/* ===================== Квадроциклы: первая партия ===================== */
+/* Тип модели «Квадроцикл», у мотора — признак atv (cvt — вариатор, shaft — кардан на мосты, 4wd — полный привод).
+   Цифры — из руководств и спецификаций производителей и карточек крупных дилеров; чего в источниках нет — «по мануалу».
+   Источники: cfmotousa.com / cfmoto.de / cfmoto.ca (руководства CFORCE 600 и 1000, datasheet CFORCE 520 L), 1000ps.com,
+   polaris.com, publications.polaris.com (Sportsman 570), segwaymoto.ru / globaldrive.ru (Snarler AT6),
+   kroon-oil.com / ravenol (Linhai LH 500), avto-russia.ru / ask-auto.ru (РМ 500-2), activattor.ru / universalmotors.ru (Stels ATV 500 Leopard),
+   forum.atvclub.ru / motor4ik.ru (Stels Guepard 650/800/850), pitbikemarket.ru / forsagerussia.ru (Avantis Hunter 200), racermotors.by (Motoland ATV 200 Shark),
+   eko-bike.ru (Motoland ATV 125 S), irbismotors.ru / kvadrobaza.ru (Irbis ATV 200). */
+var ATV_ISSUES = [
+  { t: "Рвутся пыльники ШРУС — грязь убивает шарнир", sev: "med", fix: "Осматривать пыльники после каждого выезда в грязь, менять сразу при трещине — шарнир стоит в разы дороже пыльника." },
+  { t: "Вода в вариаторе после брода — ремень проскальзывает", sev: "med", fix: "После глубокой воды выкрутить сливную пробку крышки вариатора, просушить на нейтрали; брод — не выше уровня сапунов." },
+  { t: "Люфт рулевых тяг и шаровых", sev: "low", fix: "Проверять перед сезоном и после ударов, менять наконечники парой." }
+];
+function ATV(id, o) {
+  ENGINES[id] = Object.assign({ id: id, stroke: "4T", fuel: "АИ-92 / АИ-95", timing: "Цепь ГРМ", ignition: "CDI", start: "Электро", compression: "по мануалу",
+    jetMain: "по мануалу", jetPilot: "по мануалу", needle: "по мануалу", idle: "по мануалу", valveIn: "по мануалу", valveEx: "по мануалу",
+    spark: "по мануалу", gap: "по мануалу", sparkTorque: "12–18 Н·м", oil: "10W-40 (JASO MA)", oilVol: "по мануалу", oilInt: 1000, valveInt: 3000,
+    issues: ATV_ISSUES.slice() }, o);
+  var e = ENGINES[id];
+  if (e.groups.indexOf("efi") >= 0) { e.jetMain = "—"; e.jetPilot = "—"; e.needle = "—"; }
+}
+/* малые вариаторные: цепь на задний мост */
+ATV("ATV_163QMK", { code: "1P63QMK", name: "1P63QMK (163QMK) · вариаторный 180–200 для квадроциклов", maker: "Китай (семейство GY6)",
+  groups: ["horiz", "air", "carb", "4t", "small", "cn", "cvt", "atv", "estart"], cam: "SOHC, 2 клапана", cooling: "Воздушно-масляное",
+  cc: 180, hp: 14, torque: "≈ 11.5 Н·м", carb: "Карбюратор (по мануалу)", gearbox: "Вариатор с реверсом, цепь на задний мост", start: "Электро + ручной",
+  issues: ATV_ISSUES.slice(1) });
+ATV("ATV_154FMI", { code: "1P54FMI (ATV)", name: "1P54FMI · 125 для детских квадроциклов", maker: "Китай",
+  groups: ["horiz", "air", "carb", "4t", "small", "cn", "atv", "estart"], cam: "SOHC, 2 клапана", cooling: "Воздушное",
+  cc: 124, hp: 9, torque: "≈ 8.5 Н·м", carb: "Карбюратор (по мануалу)", gearbox: "Полуавтомат или вариатор с реверсом (F-N-R), цепь", start: "Электро + кик",
+  valveIn: "0.05 мм", valveEx: "0.05 мм", spark: "A7TC (C7HSA)", gap: "0.6–0.8 мм", oilVol: "0.9 л", issues: ATV_ISSUES.slice(2) });
+/* большие 4×4: вариатор и кардан на оба моста */
+ATV("ATV_188MR", { code: "188MR (493–495)", name: "188MR · одноцилиндровый 493–495 см³ (CFMOTO CF188, Linhai LH188MR и аналоги)", maker: "CFMOTO / Linhai",
+  groups: ["liquid", "carb", "4t", "big", "cn", "cvt", "shaft", "atv", "estart"], cam: "SOHC, 4 клапана", cooling: "Жидкостное",
+  cc: 493, hp: 37, torque: "≈ 51 Н·м", carb: "Карбюратор (у части — Mikuni)", gearbox: "Вариатор (L-H-N-R-P), кардан на оба моста, 4×4",
+  oilVol: "≈ 2.2 л", coolant: "по мануалу" });
+ATV("ATV_CF495EFI", { code: "CF495 EFI", name: "CFMOTO 495 EFI · CFORCE 520", maker: "CFMOTO",
+  groups: ["liquid", "efi", "4t", "big", "cn", "cvt", "shaft", "atv", "estart"], cam: "SOHC, 4 клапана", cooling: "Жидкостное",
+  cc: 495, hp: 38, torque: "40 Н·м", carb: "Впрыск Bosch EFI", gearbox: "Вариатор (L-H-N-R-P), кардан на оба моста, 4×4", ignition: "ЭБУ", coolant: "по мануалу" });
+ATV("ATV_CF580", { code: "CF580 EFI", name: "CFMOTO 580 EFI · CFORCE 600", maker: "CFMOTO",
+  groups: ["liquid", "efi", "4t", "big", "cn", "cvt", "shaft", "atv", "estart"], cam: "SOHC, 4 клапана", cooling: "Жидкостное",
+  cc: 580, hp: 44, torque: "≈ 50 Н·м", carb: "Впрыск EFI", gearbox: "Вариатор (L-H-N-R-P), кардан на оба моста, 4×4", ignition: "ЭБУ",
+  oil: "5W-40 / 10W-40 / 15W-40 (JASO MA)", oilVol: "2.4 л с фильтром (2.8 л — после разборки)", coolant: "по мануалу", ex: { oilVol: 1, oil: 1 } });
+ATV("ATV_CF1000", { code: "CF V-twin 1000", name: "CFMOTO V-twin 962 · CFORCE 1000", maker: "CFMOTO", layout: "vtwin",
+  groups: ["liquid", "efi", "4t", "big", "cn", "cvt", "shaft", "atv", "estart"], cam: "SOHC, 8 клапанов", cooling: "Жидкостное",
+  cc: 962, hp: 71, torque: "по мануалу", carb: "Впрыск EFI", gearbox: "Вариатор (L-H-N-R-P), кардан на оба моста, 4×4", ignition: "ЭБУ",
+  spark: "NGK CR8EK", gap: "0.65–0.75 мм", oilVol: "2.6 л с фильтром", coolant: "по мануалу", ex: { spark: 1, gap: 1, oilVol: 1 } });
+ATV("ATV_GUEPARD800", { code: "Stels V-twin 800", name: "Stels Guepard 800 · V-twin 800", maker: "Stels", layout: "vtwin",
+  groups: ["liquid", "efi", "4t", "big", "cn", "cvt", "shaft", "atv", "estart"], cam: "SOHC, 8 клапанов", cooling: "Жидкостное",
+  cc: 800, hp: 61, torque: "73 Н·м", carb: "Впрыск EFI", gearbox: "Вариатор, кардан на оба моста, 4×4", ignition: "ЭБУ",
+  spark: "NGK DCPR8E", valveIn: "0.06–0.14 мм", valveEx: "0.11–0.19 мм", oilVol: "≈ 2.2 л с фильтром", coolant: "по мануалу",
+  dis: { oilVol: 1, note: "по форуму владельцев" } });
+ATV("ATV_SEGWAY570", { code: "Segway 570", name: "Segway 570 DOHC · Snarler AT6", maker: "Segway Powersports",
+  groups: ["liquid", "efi", "4t", "big", "cn", "cvt", "shaft", "atv", "estart"], cam: "DOHC, 4 клапана", cooling: "Жидкостное",
+  cc: 567, hp: 44, torque: "48 Н·м", carb: "Впрыск EFI", gearbox: "Вариатор, кардан на оба моста, 4×4", ignition: "ЭБУ", coolant: "по мануалу" });
+ATV("ATV_POL570", { code: "ProStar 570", name: "Polaris ProStar 570 · Sportsman 570", maker: "Polaris",
+  groups: ["liquid", "efi", "4t", "big", "cvt", "shaft", "atv", "estart"], cam: "SOHC / DOHC — в разных годах, сверь", cooling: "Жидкостное",
+  cc: 567, hp: 44, torque: "по мануалу", carb: "Впрыск EFI", gearbox: "Вариатор PVT, кардан на оба моста, 4×4", ignition: "ЭБУ",
+  spark: "NGK MR7F", gap: "0.7–0.8 мм", oilVol: "1.9 л", valveIn: "0.15 ± 0.05 мм", valveEx: "0.20 ± 0.05 мм", coolant: "по мануалу",
+  ex: { spark: 1, gap: 1, oilVol: 1 }, dis: { valveIn: 1, valveEx: 1, note: "по старому сервис-мануалу" } });
+(function () {
+  var Q = function (brand, name, eng, aka, extra) {
+    if (BIKE_KEYS[brand + "|" + name]) return;
+    B(brand, name, "Квадроцикл", [[eng, null, extra || {}]]);
+    if (aka && aka.length) BIKES[BIKES.length - 1].aka = aka;
+  };
+  var A = { approx: true };
+  Q("Motoland", "ATV 125 S", "ATV_154FMI", ["ATV 125", "Мотолэнд квадроцикл 125"], { approx: true, vmax: 60 });
+  Q("Motoland", "ATV 200 Shark", "ATV_163QMK", ["ATV 200", "Shark 200"], A);
+  Q("Avantis", "Hunter 200 Big Lux", "ATV_163QMK", ["Hunter 200", "Hunter 200 Big", "Авантис Хантер 200"], { vmax: 70 });
+  Q("Irbis", "ATV 200", "ATV_163QMK", ["ATV200", "ATV 200 Premium", "Ирбис квадроцикл 200"], { approx: true, hp: 12 });
+  Q("Stels", "ATV 500 YS Leopard", "ATV_188MR", ["ATV 500 Leopard", "Leopard 500", "Стелс Леопард 500"], A);
+  Q("Русская механика", "РМ 500-2", "ATV_188MR", ["RM 500-2", "РМ 500", "Russian Mechanics 500"], { approx: true, hp: 38 });
+  Q("Linhai", "LH 500 ATV", "ATV_188MR", ["Linhai 500", "LH500", "Линхай 500"]);
+  Q("CFMOTO", "CFORCE 520", "ATV_CF495EFI", ["CFORCE 520 L", "CForce 520S", "CF500"]);
+  Q("CFMOTO", "CFORCE 600", "ATV_CF580", ["CFORCE 600 Touring", "CForce 600 EPS", "CF600"]);
+  Q("CFMOTO", "CFORCE 1000", "ATV_CF1000", ["CFORCE 1000 EPS", "CForce 1000 MV", "CF1000"]);
+  Q("Stels", "Guepard 800", "ATV_GUEPARD800", ["Guepard 800 Touring", "Guepard 800 Trophy", "Гепард 800", "Стелс Гепард"]);
+  Q("Segway", "Snarler AT6", "ATV_SEGWAY570", ["AT6", "Snarler AT6 L", "Snarler AT6 LE", "Сегвей AT6"]);
+  Q("Polaris", "Sportsman 570", "ATV_POL570", ["Sportsman 570 EPS", "Поларис Спортсмен 570"]);
 })();
 sortBikes();

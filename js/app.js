@@ -549,7 +549,7 @@ function EditBike({
     cu: cu,
     setCu: setCu,
     stock: S.fuel
-  }))), /*#__PURE__*/React.createElement("fieldset", null, /*#__PURE__*/React.createElement("legend", null, "\u0417\u0432\u0451\u0437\u0434\u044B \u0438 \u043A\u043E\u043B\u0435\u0441\u043E"), /*#__PURE__*/React.createElement("div", {
+  }))), !isEV(eng) && !(bike && bike.type === "Квадроцикл") && /*#__PURE__*/React.createElement("fieldset", null, /*#__PURE__*/React.createElement("legend", null, "\u0417\u0432\u0451\u0437\u0434\u044B \u0438 \u043A\u043E\u043B\u0435\u0441\u043E"), /*#__PURE__*/React.createElement("div", {
     className: "fgrid"
   }, /*#__PURE__*/React.createElement(Field, {
     label: "\u041F\u0435\u0440\u0435\u0434\u043D\u044F\u044F \u0437\u0432\u0435\u0437\u0434\u0430",
@@ -1987,7 +1987,7 @@ const BF_ALIAS = {
 /* народные названия моделей: добавляются к словам поиска у подходящих моделей */
 const BF_WORDS = [[/GSX-R/i, "gixxer джиксер"], [/Hayabusa|GSX1300R/i, "хаябуса"], [/Drag ?Star/i, "dragstar драгстар"], [/V-Strom/i, "вистром"], [/Ninja/i, "ниндзя"], [/Bandit/i, "бандит"], [/Intruder/i, "интрудер"], [/Africa Twin/i, "африка"], [/Transalp/i, "трансальп"], [/Fat ?Boy/i, "фэтбой фетбой"], [/Sportster/i, "спортстер"], [/Shadow/i, "шадоу шедоу"], [/Steed/i, "стид"], [/Virago/i, "вираго"], [/Serow/i, "серов сероу"], [/Ténéré|Tenere/i, "тенере"], [/Duke/i, "дюк"], [/Monster/i, "монстр"]];
 const BF_POPULAR = ["Motoland", "Kayo", "Regulmoto", "BSE", "Avantis", "Progasi", "Racer", "Irbis", "Stels", "Sharmax", "STN", "CFMOTO", "Honda", "Yamaha", "Kawasaki", "Suzuki", "KTM", "Husqvarna"];
-const BF_TYPES = ["Эндуро", "Питбайк", "Кросс-эндуро", "Мотард", "Тур-эндуро", "Лёгкий эндуро", "Мопед", "Скутер", "Спорт", "Нейкед", "Турер", "Чоппер", "Триал", "Классика"];
+const BF_TYPES = ["Эндуро", "Питбайк", "Кросс-эндуро", "Мотард", "Тур-эндуро", "Лёгкий эндуро", "Мопед", "Скутер", "Спорт", "Нейкед", "Турер", "Чоппер", "Триал", "Классика", "Квадроцикл"];
 function bfNorm(s) {
   return String(s || "").toLowerCase().replace(/ё/g, "е").replace(/[éèêë]/g, "e").replace(/[áàâä]/g, "a").replace(/[óòôö]/g, "o").replace(/[úùûü]/g, "u").replace(/[íìîï]/g, "i").replace(/[\s\-_.\/«»"]+/g, "");
 }
@@ -14481,7 +14481,7 @@ function Home(props) {
     go: go
   }), /*#__PURE__*/React.createElement("div", {
     className: "actions4 home-acts"
-  }, [["list", isEV(eng) ? "ТО" : "ТО и масло", () => go("repair", "to"), "", "Что и когда менять"], ["book", "Инструкции", () => go("repair", "guides"), "", "Пошагово, со схемами"], ["cart", "Запчасти", () => go("parts"), "", "Только под твой мотор"], ["tune", "Тюнинг", () => go("tuning"), "", project.length > 0 ? "В проекте " + project.length : "Что даст прибавку"], ["engine", "Мотор", () => goStage(go), "", "Заведи, дай газу, загляни внутрь"], ["check", "Проверка б/у", () => go("repair", "buy"), "", "Перед покупкой"]].filter(a => !isEV(eng) || a[0] !== "tune" && a[0] !== "engine").map(a => /*#__PURE__*/React.createElement("button", {
+  }, [["list", isEV(eng) ? "ТО" : "ТО и масло", () => go("repair", "to"), "", "Что и когда менять"], ["book", "Инструкции", () => go("repair", "guides"), "", "Пошагово, со схемами"], ["cart", "Запчасти", () => go("parts"), "", "Только под твой мотор"], ["tune", "Тюнинг", () => go("tuning"), "", project.length > 0 ? "В проекте " + project.length : "Что даст прибавку"], ["engine", "Мотор", () => goStage(go), "", "Заведи, дай газу, загляни внутрь"], ["check", "Проверка б/у", () => go("repair", "buy"), "", "Перед покупкой"]].filter(a => !isEV(eng) || a[0] !== "tune" && a[0] !== "engine").filter(a => !bike || bike.type !== "Квадроцикл" || a[0] !== "tune").map(a => /*#__PURE__*/React.createElement("button", {
     key: a[1],
     className: "act" + a[3],
     onClick: a[2]
@@ -14830,7 +14830,7 @@ function BikePage(props) {
   }), /*#__PURE__*/React.createElement("div", {
     className: "tabs",
     role: "tablist"
-  }, BIKE_TABS.filter(t => !isEV(eng) || t[0] !== "tuning").map(t => /*#__PURE__*/React.createElement("button", {
+  }, BIKE_TABS.filter(t => !isEV(eng) && bike.type !== "Квадроцикл" || t[0] !== "tuning").map(t => /*#__PURE__*/React.createElement("button", {
     key: t[0],
     role: "tab",
     "aria-label": t[1],
@@ -16575,9 +16575,9 @@ function SpecsView({
     className: "adj-block"
   }, /*#__PURE__*/React.createElement("h3", null, "Шины ", bike.brand === "Любая модель" ? "" : bike.brand + " " + bike.name), tbl([["Перед", tr.front], ["Зад", tr.rear]]), /*#__PURE__*/React.createElement("p", {
     className: "muted small"
-  }, tr.exact ? "Размер по диаметрам колёс из названия модели." : "Типичный размер для такого мотоцикла — точный написан на боковине твоей шины."), /*#__PURE__*/React.createElement("h3", null, "Давление (перед / зад)"), tbl(tr.pressure), /*#__PURE__*/React.createElement("p", {
+  }, tr.exact ? "Размер по диаметрам колёс из названия модели." : bike.type === "Квадроцикл" ? "Размер шины квадроцикла пишут как «25x8-12»: высота × ширина — диаметр диска, в дюймах. Точный — на боковине." : "Типичный размер для такого мотоцикла — точный написан на боковине твоей шины."), /*#__PURE__*/React.createElement("h3", null, "Давление (перед / зад)"), tbl(tr.pressure), /*#__PURE__*/React.createElement("p", {
     className: "muted small"
-  }, "Меряй на холодную шину." + (/^(enduro|cross|pit|kids|motard)$/.test(bikeClass(bike, eng)) ? " Ниже 0.8 бар без мусса или рим-лока колесо может провернуться на ободе." : bikeClass(bike, eng) === "trial" ? " На триале 0.3–0.5 бар — норма: обод бескамерный." : ""))), /*#__PURE__*/React.createElement("div", {
+  }, "Меряй на холодную шину." + (bike.type === "Квадроцикл" ? " Точное давление — на табличке на раме или в мануале; манометр нужен для низкого давления (до 1 бар)." : "") + (bike.type !== "Квадроцикл" && /^(enduro|cross|pit|kids|motard)$/.test(bikeClass(bike, eng)) ? " Ниже 0.8 бар без мусса или рим-лока колесо может провернуться на ободе." : bikeClass(bike, eng) === "trial" ? " На триале 0.3–0.5 бар — норма: обод бескамерный." : ""))), /*#__PURE__*/React.createElement("div", {
     className: "adj-block"
   }, /*#__PURE__*/React.createElement("h3", null, "Моменты затяжки ", eng.code), tbl(tq), /*#__PURE__*/React.createElement("p", {
     className: "muted small"
