@@ -9310,6 +9310,10 @@ mergeFamily("Stels", "Delta", [
   R("Colt", "2", "Мопед", [["139FMB", "139FMB, в документах 49,9 см³, на деле 110"]], ["Colt 2", "Colt 2 Alloy", "Кольт 2"]);
   /* заявка 01.12: JHL L3 PR300 Pro — x-m.su, motosyug.ru, jhlmoto.ru (Zongshen ZS177FMN, PR300 Pro) */
   R("JHL", "L3 PR300 Pro", "Эндуро", [["FIXCN_PR300PRO", "ZS177FMN (PR300 Pro)"]], ["L3", "JHL L3", "JHLmoto L3", "L3 PR300"]);
+  /* из комментариев ТикТока 02.12: FXmoto Freeride 2T — pitbikemarket.ru, jazzmoto.ru, tokomoto.ru (Loncin Lanza 2T MT250 / 1E66MM, 249 см³, 37 л.с., NIBBI PWK38, 6 ст.) */
+  R("Fxmoto", "Freeride 2T", "Эндуро", [["FIXCN_LON_MT250", "Loncin Lanza MT250 2T, 37 л.с."]], ["FX moto Freeride", "Freeride 2T 21/18", "ФХ мото Фрирайд"]);
+  /* Irbis TTR150: пишут и «TRR 150» */
+  (function () { var b = BIKES.filter(function (x) { return x.brand === "Irbis" && x.name === "TTR150"; })[0]; if (b) b.aka = (b.aka || []).concat(["TTR 150", "TRR 150", "TRR150", "Ирбис ТТР 150"]); })();
   /* заявки 01.12: другие написания уже имеющихся моделей */
   [["Racer", "Z4", ["Z4L", "Racer Z4L"]], ["Besuda", "008 NB300", ["008 300", "Besuda 008 300", "Бесуда 008"]],
    ["Motoland", "Enduro LT 250", ["250 Enduro LT", "XF250-B", "Enduro LT Neon", "250 Enduro LT Neon"]]].forEach(function (r) {
