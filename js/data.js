@@ -9142,6 +9142,15 @@ mergeFamily("Stels", "Delta", [
   one("Viper", "003 Pro", E, [["FIXCN_PR300_6", "300 см³, 6 ст."]], ["Sport 003 Pro", "Enduro 003 Pro"]);
   one("Sycmcc", "300-15", E, [["NC300", "177 · 300 см³, водяное охлаждение, 6 ст."]], ["SYC300-15", "300-15 водянка", "Sycmmc 300-15"]);
 })();
+/* Koshine (Wuyi Koshine Motion Apparatus, Китай) — свои 2-тактные моторы. Данные: shinebike.com (XN125: 125 2T, 6 ст., кик, CDI Moric 2M1,
+   NIBBI PWK38, смесь 35:1), alibaba/kitaychik.com.ua (XN300: 2T 300, жидкостное, карбюратор 38 мм, 45 л.с. при 9000, 42,5 Н·м при 8000, смесь 1:40),
+   pitbikemarket.ru / avantsb.ru (Avantis Koshine 2T: Mikuni PWK38, АИ-95 + 2T JASO FD). Свеча и масло КПП в открытых источниках не указаны — «по мануалу». */
+CL("KOSHINE_125", "KTM125", { code: "Koshine 2T 125", name: "Koshine 2T 125 · XN125 (жидкостное)", maker: "Koshine", groups: ["2t", "liquid", "carb", "small", "cn", "kick"],
+  fuel: "АИ-95 + 2T масло 35:1 (по данным Koshine)", oil: "Premix 35:1 (по данным Koshine)", carb: "NIBBI PWK38", ignition: "CDI (Moric 2M1)", start: "Кик",
+  spark: "по мануалу", gap: "по мануалу", oilVol: "КПП — по мануалу", coolant: "по мануалу", jp: false, torque: "по мануалу" });
+CL("KOSHINE_300", "2T300", { code: "Koshine 2T 300", name: "Koshine 2T 300 / 320 · XN300, Avantis Koshine 2T", maker: "Koshine", groups: ["2t", "liquid", "carb", "big", "cn", "kick", "estart"],
+  hp: 45, torque: "42.5 Н·м", fuel: "АИ-95 + 2T масло 1:40 (JASO FD)", oil: "Premix 1:40 (2T, JASO FD)", carb: "PWK38 (Mikuni / NIBBI, 38 мм)", start: "Кик / электро — по комплектации",
+  cam: "Лепестковый клапан", spark: "по мануалу", gap: "по мануалу", oilVol: "КПП — по мануалу", coolant: "по мануалу", jetMain: "по мануалу", jetPilot: "по мануалу", needle: "по мануалу" });
 /* ===================== Модели по заявкам с сайта («Нет моей модели») ===================== */
 /* Сюда добавляет модели задача по расписанию (раз в 2 часа читает заявки из KV «mr:…»). Формат строки:
    R("Марка", "Модель", "Эндуро", [["ID мотора из ENGINES", "подпись версии или null", { approx: true }]], ["другие названия"]);
@@ -9205,7 +9214,8 @@ mergeFamily("Stels", "Delta", [
   R("TMBK", "Envy 300", E, [["175FMM", "ZS175FMM, 25 л.с."]], ["ENVY"]);
   R("TMBK", "Envy 300 Pro", E, [["PR300", "ZS175FMN, 27 л.с."]], ["ENVY 300 PRO"]);
   R("Koshine", "XN85", K, [["KTM85", "2T 85 (по схеме KTM 85 SX), 26 л.с.", A]], ["XN 85", "Кошайн 85"]);
-  R("Koshine", "XN300 2T", E, [["2T300", "2T 300", A]], ["XN300", "XN 300", "Кошайн 300"]);
+  R("Koshine", "XN300 2T", E, [["KOSHINE_300", "Koshine 2T 300, 45 л.с."]], ["XN300", "XN 300", "XN320", "Кошайн 300"]);
+  R("Avantis", "Koshine 2T", E, [["KOSHINE_300", "Koshine 2T 300 / 320", A]], ["Авантис Кошайн", "Avantis Koshine 300"]);
   R("Rockot", "Basic 125E Jokester 2.0", P, [["FIXCN_153FMI", "YX 153FMI, 124 см³"]], ["Jokester 2.0", "Basic 125E", "Jokester"]);
   R("Rockot", "GS7 Tribute 2.0", E, [["172FMM-5", "ZS172FMM-5 (PR250), балансир, 21 л.с."]], ["GS 7 Tribute 2.0", "Tribute 2.0", "GS7 Tribute"]);
   R("Rockot", "Hi-Tech 125 Comandante", P, [["FIXCN_153FMI", "YX 153FMI, 124.6 см³"]], ["Hi-Tech 125", "HiTech 125", "Comandante 2.0"]);
@@ -9267,7 +9277,7 @@ mergeFamily("Stels", "Delta", [
   R("OXO", "Base 250 M", E, [["172FMM-3A", "Zongshen ZS172FMM-3A, 21 л.с."]], ["Base 250M", "Basic 250M", "CS250M"]);
   R("Almotor", "AL250-06", E, [["172FMM", "250 см³, 23 л.с.", A]], ["250-06", "AL 250-06"]);
   R("Koshine", "XN105", K, [["KTM85", "2T 105, 30 л.с. (как KTM 105 SX — расточенный 85)", A]], ["XN 105", "Кошайн 105"]);
-  R("Koshine", "XN125", K, [["KTM125", "2T 125, 37 л.с.", A]], ["XN 125", "Кошайн 125"]);
+  R("Koshine", "XN125", K, [["KOSHINE_125", "Koshine 2T 125, NIBBI PWK38"]], ["XN 125", "Кошайн 125"]);
   R("Koshine", "XN150", K, [["KTM150", "2T 150, жидкостное, PWK38", A]], ["XN 150", "Кошайн 150"]);
   R("Faidet", "Kayot 125E-Pro", P, [["154FMI", "Zongshen 125, 13 л.с.", A]], ["Kayot 125E", "KAYOT 125E-PRO", "Кайот 125"]);
   R("Motoland", "GPX 125", P, [["154FMI", "YX125, карбюратор Mikuni VM22, 12 л.с.", A]], ["GPX125", "Мотоленд GPX 125"]);
