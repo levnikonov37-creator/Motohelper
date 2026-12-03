@@ -315,10 +315,15 @@ const isPremix = eng => eng.stroke === "2T" && /premix/i.test(eng.oil || "");
 /* справочник «Неисправности» под мотор: без антифриза у воздушного, карбюратора у инжектора, клапанов у 2Т,
    сцепления и КПП у вариатора, цепи у ремня и кардана */
 const faultsFor = eng => !eng ? FAULTS : FAULTS.map(f => {
-  const g = x => eng.groups.indexOf(x) >= 0,
+  const g = x => eng.groups.indexOf(x) >= 0 || x === "cvt" && !!eng.cvt,
     efiOnly = g("efi") && !g("carb"),
     t2 = eng.stroke === "2T";
   if (f.area === "cooling" && /антифриз/i.test(f.s) && !g("liquid")) return null;
+  /* only / not — группы мотора, для которых поломка имеет смысл; «Скутер: …» — только вариаторным скутерам, не квадроциклам */
+  if (f.only && !f.only.some(g)) return null;
+  if (f.not && f.not.some(g)) return null;
+  if (/^Скутер/.test(f.s) && !(eng.cvt && !g("atv"))) return null;
+  if (/^2T:/.test(f.s) && !t2) return null;
   if ((f.area === "clutch" || f.area === "gearbox") && eng.cvt) return null;
   /* без аккумулятора (только кик, AC-CDI) — ни поломок «садится АКБ», ни причин «разряжен АКБ» */
   const noBat = typeof noBattery === "function" && noBattery(eng);
