@@ -9228,7 +9228,7 @@ CL("KOSHINE_300", "2T300", { code: "Koshine 2T 300", name: "Koshine 2T 300 / 320
   R("Saimo", "06 Pro 300", E, [["PR300", "ZS175FMN, 25 л.с.", A]], ["06 PRO 300CC", "300 Pro", "Саймо"]);
   R("ULAR", "F7", E, [["172FMM-3A", "ZS172FMM-3A, 23 л.с.", A]], ["Улар Ф7", "F7 250"]);
   R("ULAR", "BM300-B1", E, [["172FMM", "ZS172FMM, 250 см³"]], ["BM 300 B1", "BM300 B1"]);
-  R("Racer", "Z4", E, [["FIXCN_CB300RL_6", "Zongshen CB300RL, 27 л.с."]], ["Z4L 300", "Z4 300"]);
+  R("Racer", "Z4", E, [["FIXCN_CB300RL_6", "Zongshen CB300RL, 27 л.с."]], ["Z4 300"]);
   R("Darex", "Matay 300", E, [["PR300", "ZS PR300, балансир, 25 л.с."]], ["Матай 300"]);
   R("Wels", "RX 125", P, [["1P52FMI", "125 см³, 10–14 л.с.", A]], ["RX 125 E", "RX125"]);
   R("OXO", "Shadow 150", P, [["YX140", "Yinxiang 1P56FMJ-2, 140 см³"]], ["Shadow"]);
@@ -9324,8 +9324,22 @@ CL("KOSHINE_300", "2T300", { code: "Koshine 2T 300", name: "Koshine 2T 300 / 320
   R("Fxmoto", "Freeride 2T", "Эндуро", [["FIXCN_LON_MT250", "Loncin Lanza MT250 2T, 37 л.с."]], ["FX moto Freeride", "Freeride 2T 21/18", "ФХ мото Фрирайд"]);
   /* Irbis TTR150: пишут и «TRR 150» */
   (function () { var b = BIKES.filter(function (x) { return x.brand === "Irbis" && x.name === "TTR150"; })[0]; if (b) b.aka = (b.aka || []).concat(["TTR 150", "TRR 150", "TRR150", "Ирбис ТТР 150"]); })();
+  /* Заявки 03.12.2026. Источники: jazzmoto.ru, qmototorg.ru, enduromoto.by (JMC 300 FR PR 21/18 — Zongshen PR300, 279 см³, 22 л.с., воздушное);
+     moto-market.ru, stels-piter.ru (Motoland Voyage 200 — CG200-B, 164FML, PZ30, 14 л.с.); motoland-shop.ru, avtovelomoto.by, bvdshop.ru (Kews K24 Pro — Loncin 176MN YBS300);
+     jhlmoto.ru, motodulevo.ru (JHL MK125 — Zongshen ZS154FMI-2); jhlmoto.ru, x-m.su (JHLofr MX PR300 — ZS175FMN); mototeka.su, quadromoto.by (Racer Z4L — 176FMN YB300H, 4 клапана);
+     ym.kg (Jelmaia G7 300 — 175FMM, масляное охлаждение); motoregion.ru, avtovelomoto.by (Vento Riva II SX — 4T 110, PZ19, как Riva II RX);
+     universalmotors.ru, auto.ru (ABM Raptor 140 — 140 см³, 4 передачи, 12.5 л.с., код мотора не указан). */
+  R("JMC", "300 FR PR", E, [["PR300", "Zongshen PR300 (ZS175FMN), 279 см³", A]], ["300 FR", "300 FR PR 21/18", "JMC 300FR", "ДжиЭмСи 300 FR"]);
+  R("Motoland", "Voyage 200", C, [["CG200", "CG200-B (164FML), 200 см³", A]], ["Voyage", "Мотолэнд Вояж 200"]);
+  R("Kews", "K24 Pro", E, [["YBS300", "Loncin 176MN (YBS300)"]], ["K24 Pro YBS300F", "K24", "Кьюс К24"]);
+  R("JHL", "MK125", P, [["154FMI", "Zongshen ZS154FMI-2 (BS125)"]], ["MK 125", "MK125 14/12", "JHLMK125"]);
+  R("JHL", "OFR MX PR300", E, [["PR300", "ZS175FMN"]], ["JHLofr MX PR300", "OFR MX PR300", "JHL ofr MX"]);
+  R("Racer", "Z4L", E, [["LON_YB300H", "176FMN YB300H, 4 клапана"]], ["Z4L 21/18", "Z4 L", "Рейсер Z4L"]);
+  R("Jelmaia", "G7 300", E, [["175FMM", "175FMM, масляное охлаждение", A]], ["G7", "Jelmaia 300", "Желмайя G7"]);
+  R("Vento", "Riva II SX", "Мопед", [["139FMB", "4T 110, PZ19, как у Riva II RX", A]], ["Riva 2 SX", "Riva-II SX", "Riva II SX 50/110", "Вента Рива 2 SX"]);
+  R("ABM", "Raptor 140", P, [["YX140", "140 см³, 4 передачи, код мотора не указан", A]], ["ABM 140", "Raptor 140", "АБМ Раптор 140"]);
   /* заявки 01.12: другие написания уже имеющихся моделей */
-  [["Racer", "Z4", ["Z4L", "Racer Z4L"]], ["Besuda", "008 NB300", ["008 300", "Besuda 008 300", "Бесуда 008"]],
+  [["Racer", "Z4", ["Racer Z4 300"]], ["Besuda", "008 NB300", ["008 300", "Besuda 008 300", "Бесуда 008"]],
    ["Motoland", "Enduro LT 250", ["250 Enduro LT", "XF250-B", "Enduro LT Neon", "250 Enduro LT Neon"]]].forEach(function (r) {
     var b = BIKES.filter(function (x) { return x.brand === r[0] && x.name === r[1]; })[0];
     if (b) b.aka = (b.aka || []).concat(r[2]);
@@ -11654,4 +11668,7 @@ ATV("ATV_POL570", { code: "ProStar 570", name: "Polaris ProStar 570 · Sportsman
   Q("Segway", "Snarler AT6", "ATV_SEGWAY570", ["AT6", "Snarler AT6 L", "Snarler AT6 LE", "Сегвей AT6"]);
   Q("Polaris", "Sportsman 570", "ATV_POL570", ["Sportsman 570 EPS", "Поларис Спортсмен 570"]);
 })();
+/* Заявки 03.12.2026: Mikilon Hammer 200 — квадроцикл с вариатором, 177 см³, воздушно-масляное, 17 л.с. (mikilonrussia.com, mototek.com.ua, goldendeti.ru, motoera-progasi.by) */
+B("Mikilon", "Hammer 200", "Квадроцикл", [["ATV_163QMK", "177 см³, вариатор", { approx: true }]]);
+BIKES[BIKES.length - 1].aka = ["Hammer 200L", "Hammer 200A", "200A Hammer", "Hammer 200L Pro", "Mikilion Hammer 200A", "Микилон Хаммер 200", "Микилон Хамер 200"];
 sortBikes();
