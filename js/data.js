@@ -11751,6 +11751,29 @@ ATV("ATV_LX178MN", { code: "LX178MN", name: "Loncin LX178MN · 292 см³ жид
   Q("AU300 EFI", "ATV_LX172MNA", "Loncin LX172MN-A, 271 см³, 23 л.с., инжектор", ["AU300EFI", "Кайо AU300 EFI"]);
   Q("A300", "ATV_LX178MN", "Loncin LX178MN, 292 см³, 29 л.с., 5+R", ["Kayo A 300", "Кайо A300"]);
 })();
+/* CFMOTO CFORCE 625 Touring — тот же мотор CF580 (580 см³), что у CFORCE 600 (1000ps.de, bike.net) */
+B("CFMOTO", "CFORCE 625", "Квадроцикл", [["ATV_CF580", "CF580 EFI, 580 см³"]]);
+BIKES[BIKES.length - 1].aka = ["CFORCE 625 Touring", "CForce 625 EPS", "CF625", "Сифмото 625"];
+/* Regulmoto: модели с официального сайта regulmoto.ru, где в характеристиках указан мотор (декабрь 2026) */
+(function () {
+  var R = function (name, type, eng, label, aka, extra) {
+    if (BIKE_KEYS["Regulmoto|" + name]) return;
+    B("Regulmoto", name, type, [[eng, label, extra || {}]]);
+    if (aka && aka.length) BIKES[BIKES.length - 1].aka = aka;
+  };
+  R("Cyclone", "Тур-эндуро", "NB300", "ZS174MN-5 (NB300), 26 л.с., 6 ст., Nibbi PWK34", ["Cyclone NB300", "Cyclone 300", "Регулмото Циклон"]);
+  R("Cyclone 300 Touring", "Тур-эндуро", "NB300", "ZS174MN-5 (NB300), 26 л.с., 6 ст., Nibbi PWK34", ["Cyclone Touring", "Регулмото Циклон Туринг"]);
+  R("GTO 300 NB", "Тур-эндуро", "NB300", "NB300, 6 ст., Nibbi PWK34 (на сайте 292 см³, 28 л.с.)", ["GTO 300", "GTO NB300", "Регулмото GTO"], { approx: true });
+  R("Duke", "Нейкед", "172FMM-5", "ZS172FMM-5, 6 ст., Nibbi PE30 (на сайте 25 л.с.)", ["Duke 250", "Регулмото Дюк"], { approx: true });
+  R("Duke Pro", "Нейкед", "172FMM-5", "ZS172FMM-5, 6 ст., Nibbi PE30 (на сайте 25 л.с.)", ["Duke PRO 250", "Регулмото Дюк Про"], { approx: true });
+  R("Nibbler FE300", "Нейкед", "LON_FE300", "Loncin FE300, 6 ст. (на сайте 27 л.с.)", ["Nibbler 300", "FE300", "Регулмото Ниблер"]);
+  R("Venom", "Тур-эндуро", "NC450", "Zongshen NC450S 4V, инжектор Bosch, 40 л.с., 6 ст.", ["Venom 450", "Venom NC450", "Регулмото Веном"]);
+  R("Five EA", "Питбайк", "139FMB", "139FMB 49 см³, полуавтомат 4 ст., 17/14", ["Five", "Регулмото Файв"]);
+  R("Fly 12/10", "Питбайк", "139FMB", "139FMB 49 см³, автомат, 12/10", ["Fly", "Регулмото Флай"]);
+  R("Pilot EA 14/12", "Питбайк", "139FMB", "139FMB 49 см³, полуавтомат 4 ст., 14/12", ["Pilot EA", "Регулмото Пилот"]);
+  R("Pilot EM 17/14", "Питбайк", "139FMB", "139FMB 49 см³, механика, 17/14", ["Pilot EM"]);
+  R("Fox 17/14", "Питбайк", "YX140", "1P56FMJ 140 см³, 4 ст., 17/14", ["Fox 140", "Регулмото Фокс"]);
+})();
 /* Kayo: недостающие мото и питбайки (kayo.ru): K1-L 150 MX 2026 и K1-J 150 Road — ZS161FMJ 144.6 см³, 12 л.с., 5 ст.; Mini TS70 — YX 1P47FMD 72 см³, автомат */
 B("Kayo", "K1-L 150 MX", "Кросс-эндуро", [["CB150", "ZS161FMJ 144.6 см³, 12 л.с., 5 ст.", { approx: true }]]);
 BIKES[BIKES.length - 1].aka = ["K1-L 150 MX 19/16", "Кайо K1-L 150"];
