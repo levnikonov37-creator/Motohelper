@@ -9161,6 +9161,19 @@ CL("KOSHINE_125", "KTM125", { code: "Koshine 2T 125", name: "Koshine 2T 125 · X
 CL("KOSHINE_300", "2T300", { code: "Koshine 2T 300", name: "Koshine 2T 300 / 320 · XN300, Avantis Koshine 2T", maker: "Koshine", groups: ["2t", "liquid", "carb", "big", "cn", "kick", "estart"],
   hp: 45, torque: "42.5 Н·м", fuel: "АИ-95 + 2T масло 1:40 (JASO FD)", oil: "Premix 1:40 (2T, JASO FD)", carb: "PWK38 (Mikuni / NIBBI, 38 мм)", start: "Кик / электро — по комплектации",
   cam: "Лепестковый клапан", spark: "по мануалу", gap: "по мануалу", oilVol: "КПП — по мануалу", coolant: "по мануалу", jetMain: "по мануалу", jetPilot: "по мануалу", needle: "по мануалу" });
+/* Малые Koshine 2T (XN65 / XN85 / XN105 / XN150) — свои моторы вместо подобранных KTM. Объём, мощность, жидкостное охлаждение, 6 ст. у XN150 (40 л.с. при 12000) —
+   карточки globaldrive.ru и menstechnic.ru. Карбюратор, свеча, пропорция смеси и объёмы для этих моделей в открытых источниках не указаны — «по мануалу». */
+var KOSH_SMALL = { maker: "Koshine", jp: false, cam: "Лепестковый клапан", cooling: "Жидкостное", fuel: "АИ-95 + 2T масло (пропорция — по мануалу Koshine)",
+  oil: "Premix (2T, JASO FD), пропорция — по мануалу", carb: "по мануалу", jetMain: "по мануалу", jetPilot: "по мануалу", needle: "по мануалу", idle: "по мануалу",
+  spark: "по мануалу", gap: "по мануалу", oilVol: "КПП — по мануалу", coolant: "по мануалу", torque: "по мануалу", compression: "по мануалу", gearbox: "по мануалу" };
+CL("KOSHINE_65", "KTM65", Object.assign({}, KOSH_SMALL, { code: "Koshine 2T 65", name: "Koshine 2T 65 · XN65 (жидкостное)", groups: ["2t", "liquid", "carb", "small", "cn"],
+  cc: 65, hp: 15, start: "Кик / электро — по комплектации" }), 0.9);
+CL("KOSHINE_85", "KTM85", Object.assign({}, KOSH_SMALL, { code: "Koshine 2T 85", name: "Koshine 2T 85 · XN85 (жидкостное)", groups: ["2t", "liquid", "carb", "small", "cn", "kick"],
+  cc: 85, hp: 26, start: "Кик" }), 1.0);
+CL("KOSHINE_105", "KTM85", Object.assign({}, KOSH_SMALL, { code: "Koshine 2T 105", name: "Koshine 2T 105 · XN105 (жидкостное)", groups: ["2t", "liquid", "carb", "small", "cn", "kick"],
+  cc: 105, hp: 30, start: "Кик / электро — по комплектации (Start / Plain)" }), 1.1);
+CL("KOSHINE_150", "KOSHINE_125", Object.assign({}, KOSH_SMALL, { code: "Koshine 2T 150", name: "Koshine 2T 150 · XN150 (жидкостное)", groups: ["2t", "liquid", "carb", "small", "cn", "kick"],
+  cc: 150, hp: 40, gearbox: "6 ст.", start: "Кик", redline: 12000 }), 1.3);
 /* ===================== Модели по заявкам с сайта («Нет моей модели») ===================== */
 /* Сюда добавляет модели задача по расписанию (раз в 2 часа читает заявки из KV «mr:…»). Формат строки:
    R("Марка", "Модель", "Эндуро", [["ID мотора из ENGINES", "подпись версии или null", { approx: true }]], ["другие названия"]);
@@ -9223,7 +9236,7 @@ CL("KOSHINE_300", "2T300", { code: "Koshine 2T 300", name: "Koshine 2T 300 / 320
   R("TMBK", "Revolta 450 EFI", E, [["NC450", "ZS194MQ, 45 л.с."]], ["Revolta 450"]);
   R("TMBK", "Envy 300", E, [["175FMM", "ZS175FMM, 25 л.с."]], ["ENVY"]);
   R("TMBK", "Envy 300 Pro", E, [["PR300", "ZS175FMN, 27 л.с."]], ["ENVY 300 PRO"]);
-  R("Koshine", "XN85", K, [["KTM85", "2T 85 (по схеме KTM 85 SX), 26 л.с.", A]], ["XN 85", "Кошайн 85"]);
+  R("Koshine", "XN85", K, [["KOSHINE_85", "Koshine 2T 85, 26 л.с."]], ["XN 85", "XN85 Plain", "XN85 Plain 17/14", "Кошайн 85"]);
   R("Koshine", "XN300 2T", E, [["KOSHINE_300", "Koshine 2T 300, 45 л.с."]], ["XN300", "XN 300", "XN320", "Кошайн 300"]);
   R("Avantis", "Koshine 2T", E, [["KOSHINE_300", "Koshine 2T 300 / 320", A]], ["Авантис Кошайн", "Avantis Koshine 300"]);
   R("Rockot", "Basic 125E Jokester 2.0", P, [["FIXCN_153FMI", "YX 153FMI, 124 см³"]], ["Jokester 2.0", "Basic 125E", "Jokester"]);
@@ -9286,9 +9299,13 @@ CL("KOSHINE_300", "2T300", { code: "Koshine 2T 300", name: "Koshine 2T 300 / 320
   R("Sharmax", "Expert Pro RXP 280", E, [["172FMM", "воздушный, 21 л.с. (у владельцев — 172FMM)", A]], ["RXP 280", "Expert 280", "RXP-280"]);
   R("OXO", "Base 250 M", E, [["172FMM-3A", "Zongshen ZS172FMM-3A, 21 л.с."]], ["Base 250M", "Basic 250M", "CS250M"]);
   R("Almotor", "AL250-06", E, [["172FMM", "250 см³, 23 л.с.", A]], ["250-06", "AL 250-06"]);
-  R("Koshine", "XN105", K, [["KTM85", "2T 105, 30 л.с. (как KTM 105 SX — расточенный 85)", A]], ["XN 105", "Кошайн 105"]);
+  R("Koshine", "XN105", K, [["KOSHINE_105", "Koshine 2T 105, 30 л.с."]], ["XN 105", "XN105 Start", "XN105 Plain", "XN105 19/16", "Кошайн 105"]);
   R("Koshine", "XN125", K, [["KOSHINE_125", "Koshine 2T 125, NIBBI PWK38"]], ["XN 125", "Кошайн 125"]);
-  R("Koshine", "XN150", K, [["KTM150", "2T 150, жидкостное, PWK38", A]], ["XN 150", "Кошайн 150"]);
+  R("Koshine", "XN150", K, [["KOSHINE_150", "Koshine 2T 150, 40 л.с., 6 ст."]], ["XN 150", "XN150 21/18", "Кошайн 150"]);
+  /* Koshine XN65 — globaldrive.ru (65 см³ 2T, жидкостное, 15 л.с., колёса 14/12); KE320 и GS300 2T — объявления drom.ru (эндуро Koshine 2T 300/320) */
+  R("Koshine", "XN65", K, [["KOSHINE_65", "Koshine 2T 65, 15 л.с."]], ["XN 65", "XN65 Plain", "XN65 Plain 14/12", "Кошайн 65"]);
+  R("Koshine", "KE320", E, [["KOSHINE_300", "Koshine 2T 320", A]], ["KE 320", "Кошайн KE320"]);
+  R("Koshine", "GS300 2T", E, [["KOSHINE_300", "Koshine 2T 300", A]], ["GS300", "GS 300", "Кошайн GS300"]);
   R("Faidet", "Kayot 125E-Pro", P, [["154FMI", "Zongshen 125, 13 л.с.", A]], ["Kayot 125E", "KAYOT 125E-PRO", "Кайот 125"]);
   R("Motoland", "GPX 125", P, [["154FMI", "YX125, карбюратор Mikuni VM22, 12 л.с.", A]], ["GPX125", "Мотоленд GPX 125"]);
   /* Motoland CRF 125 — две комплектации (владелец в ТикТоке, 25.11): с электростартером и АКБ (DC) и «дрыгалка» —
