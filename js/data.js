@@ -11703,4 +11703,59 @@ ATV("ATV_POL570", { code: "ProStar 570", name: "Polaris ProStar 570 · Sportsman
 /* Заявки 03.12.2026: Mikilon Hammer 200 — квадроцикл с вариатором, 177 см³, воздушно-масляное, 17 л.с. (mikilonrussia.com, mototek.com.ua, goldendeti.ru, motoera-progasi.by) */
 B("Mikilon", "Hammer 200", "Квадроцикл", [["ATV_163QMK", "177 см³, вариатор", { approx: true }]]);
 BIKES[BIKES.length - 1].aka = ["Hammer 200L", "Hammer 200A", "200A Hammer", "Hammer 200L Pro", "Mikilion Hammer 200A", "Микилон Хаммер 200", "Микилон Хамер 200"];
+/* ===================== Квадроциклы: партия 2 — линейка Kayo ===================== */
+/* Источник: официальный сайт kayo.ru, таблицы «Технические характеристики» карточек AT110, AU125, AU150, AU150 CVT, S150, AU180,
+   AU200, S200, A200, AU300 Carb / EFI, A300 (модели 2023–2025). Остальное — «по мануалу». */
+ATV("ATV_1P56FMJ", { code: "YX1P56FMJ-2", name: "YX 1P56FMJ · 140 для подростковых квадроциклов (полуавтомат с реверсом)", maker: "Yinxiang (YX)",
+  groups: ["horiz", "air", "carb", "4t", "small", "cn", "atv", "estart"], cam: "SOHC, 2 клапана", cooling: "Воздушное",
+  cc: 140, hp: 9.2, torque: "по мануалу", carb: "Карбюратор JK PD24J", gearbox: "Полуавтомат R-N-1-2-3, цепь на задний мост", start: "Электро + кик",
+  issues: ATV_ISSUES.slice(2) });
+ATV("ATV_157QMJ", { code: "1P57QMJ (GY6 150)", name: "1P57QMJ · вариаторный 150 (GY6) для квадроциклов", maker: "Китай (семейство GY6)",
+  groups: ["horiz", "air", "carb", "4t", "small", "cn", "cvt", "atv", "estart"], cam: "SOHC, 2 клапана", cooling: "Воздушное",
+  cc: 149.6, hp: 7.8, torque: "по мануалу", carb: "Карбюратор JK PD24J", gearbox: "Вариатор с реверсом (R-N-F), цепь на задний мост", start: "Электро + ручной",
+  issues: ATV_ISSUES.slice(1) });
+ATV("ATV_LX163FML", { code: "LX163FML", name: "Loncin LX163FML · 196 см³ вариаторный для квадроциклов", maker: "Loncin",
+  groups: ["horiz", "air", "carb", "4t", "small", "cn", "cvt", "atv", "estart"], cam: "SOHC, 2 клапана", cooling: "Воздушное / воздушно-масляное",
+  cc: 196, hp: 14, torque: "по мануалу", carb: "Карбюратор PZ30", gearbox: "Вариатор с реверсом (R-N-F), цепь на задний мост",
+  issues: ATV_ISSUES.slice(1) });
+ATV("ATV_ZS165FML", { code: "ZS165FML", name: "Zongshen ZS165FML · 199 см³ с балансиром, механика 4+R", maker: "Zongshen",
+  groups: ["horiz", "air", "carb", "4t", "small", "cn", "atv", "estart"], cam: "SOHC, 2 клапана", cooling: "Воздушно-масляное",
+  cc: 199, hp: 16, torque: "по мануалу", carb: "Карбюратор Keihin PZ30", gearbox: "Механика 4 ступени + задний ход (R-N-1-2-3-4), цепь на задний мост",
+  issues: ATV_ISSUES.slice(2) });
+ATV("ATV_LX172MN", { code: "LX172MN", name: "Loncin LX172MN · 271 см³ жидкостный, вариатор", maker: "Loncin",
+  groups: ["liquid", "carb", "4t", "big", "cn", "cvt", "atv", "estart"], cam: "по мануалу", cooling: "Жидкостное",
+  cc: 271, hp: 23, torque: "по мануалу", carb: "Карбюратор PD34", gearbox: "Вариатор (L-H-N-R)", coolant: "по мануалу" });
+ATV("ATV_LX172MNA", { code: "LX172MN-A (EFI)", name: "Loncin LX172MN-A · 271 см³ жидкостный, впрыск Bosch, вариатор", maker: "Loncin",
+  groups: ["liquid", "efi", "4t", "big", "cn", "cvt", "atv", "estart"], cam: "по мануалу", cooling: "Жидкостное",
+  cc: 271.3, hp: 23, torque: "по мануалу", carb: "Впрыск Bosch EFI", gearbox: "Вариатор (L-H-N-R)", ignition: "ЭБУ", coolant: "по мануалу" });
+ATV("ATV_LX178MN", { code: "LX178MN", name: "Loncin LX178MN · 292 см³ жидкостный, впрыск, механика 5+R", maker: "Loncin",
+  groups: ["liquid", "efi", "4t", "big", "cn", "atv", "estart"], cam: "по мануалу", cooling: "Жидкостное",
+  cc: 292, hp: 29, torque: "по мануалу", carb: "Впрыск EFI", gearbox: "Механика 5 ступеней + задний ход (R-N-1-2-3-4-5)", ignition: "ЭБУ", coolant: "по мануалу",
+  issues: ATV_ISSUES.slice(0, 1).concat(ATV_ISSUES.slice(2)) });
+(function () {
+  var Q = function (name, eng, label, aka, extra) {
+    if (BIKE_KEYS["Kayo|" + name]) return;
+    B("Kayo", name, "Квадроцикл", [[eng, label, extra || {}]]);
+    if (aka && aka.length) BIKES[BIKES.length - 1].aka = aka;
+  };
+  Q("AT110", "ATV_154FMI", "YX1P53FMH-2, 107 см³, 7.2 л.с., автомат F-N-R", ["Kayo AT 110", "Кайо AT110", "Кайо квадроцикл 110"], { approx: true });
+  Q("AU125", "ATV_154FMI", "YX154FMI, 120 см³, 7.9 л.с., автомат F-N-R", ["Kayo AU 125", "Кайо AU125"]);
+  Q("AU150", "ATV_1P56FMJ", "140 см³, 9.2 л.с., полуавтомат R-N-1-2-3", ["Kayo AU 150", "Кайо AU150"]);
+  Q("AU150 CVT", "ATV_157QMJ", "JN1P57QMJ, 149.6 см³, вариатор", ["AU150CVT", "Кайо AU150 CVT"]);
+  Q("S150", "ATV_157QMJ", "JN1P57QMJ, 149.6 см³, вариатор", ["Kayo S 150", "Кайо S150"]);
+  Q("AU180", "ATV_163QMK", "1P63QMK, 177 см³, 10 л.с., вариатор", ["Kayo AU 180", "Кайо AU180"]);
+  Q("AU200", "ATV_LX163FML", "Loncin LX163FML, 196 см³, 14 л.с., вариатор", ["AU200 со спинкой", "Kayo AU 200", "Кайо AU200"]);
+  Q("S200", "ATV_LX163FML", "Loncin LX163FML, 196 см³, 15 л.с., вариатор", ["Kayo S 200", "Кайо S200"], { hp: 15 });
+  Q("A200", "ATV_ZS165FML", "ZS165FML, 199 см³, 16 л.с., 4+R", ["Kayo A 200", "Кайо A200"]);
+  Q("AU300 Carb", "ATV_LX172MN", "Loncin LX172MN, 271 см³, 23 л.с., карбюратор", ["AU300", "AU 300", "AU300 Carb", "Кайо AU300"]);
+  Q("AU300 EFI", "ATV_LX172MNA", "Loncin LX172MN-A, 271 см³, 23 л.с., инжектор", ["AU300EFI", "Кайо AU300 EFI"]);
+  Q("A300", "ATV_LX178MN", "Loncin LX178MN, 292 см³, 29 л.с., 5+R", ["Kayo A 300", "Кайо A300"]);
+})();
+/* Kayo: недостающие мото и питбайки (kayo.ru): K1-L 150 MX 2026 и K1-J 150 Road — ZS161FMJ 144.6 см³, 12 л.с., 5 ст.; Mini TS70 — YX 1P47FMD 72 см³, автомат */
+B("Kayo", "K1-L 150 MX", "Кросс-эндуро", [["CB150", "ZS161FMJ 144.6 см³, 12 л.с., 5 ст.", { approx: true }]]);
+BIKES[BIKES.length - 1].aka = ["K1-L 150 MX 19/16", "Кайо K1-L 150"];
+B("Kayo", "K1-J 150 Road", "Эндуро", [["CB150", "ZS161FMJ 144.6 см³, 12 л.с., 5 ст.", { approx: true }]]);
+BIKES[BIKES.length - 1].aka = ["K1-J 150 Road 19/16", "Кайо K1-J 150 Road"];
+B("Kayo", "Mini TS70", "Питбайк", [["147FMD", "YX 1P47FMD 72 см³, 5 л.с., автомат", { approx: true }]]);
+BIKES[BIKES.length - 1].aka = ["TS70", "Mini TS70 10/10", "Кайо TS70"];
 sortBikes();
