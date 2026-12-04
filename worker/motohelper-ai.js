@@ -1189,10 +1189,15 @@ async function saveModelReq(env, r, ip) {
   const k = mskDay() + "|" + ip, cnt = (MR_IP.get(k) || 0) + 1;
   if (MR_IP.size > 20000) MR_IP.clear();
   MR_IP.set(k, cnt);
-  if (cnt > 10) return json({ ok: false, error: "rate_limited" }, 429);
+  // у мобильных операторов один IP на многих людей — лимит щедрый, только от потока мусора
+  if (cnt > 40) return json({ ok: false, error: "rate_limited" }, 429);
   const all = item.model + " " + item.engine;
   if (/https?:|www\.|\.ru\b|\.com\b|@\w|t\.me|\+?\d[\d\s()-]{9,}\d|х[уy][йияеё]|п[иі]зд|еба[нл]|бля|сук[аи](?![а-яё])/i.test(all)) return json({ ok: true });
-  await env.FEEDBACK.put("mr:" + item.t + "-" + Math.random().toString(36).slice(2, 8), JSON.stringify(item), { expirationTtl: 60 * 60 * 24 * 90 });
+  try {
+    await env.FEEDBACK.put("mr:" + item.t + "-" + Math.random().toString(36).slice(2, 8), JSON.stringify(item), { expirationTtl: 60 * 60 * 24 * 90 });
+  } catch (e) {
+    return json({ ok: false, error: "kv" }, 503);
+  }
   return json({ ok: true });
 }
 async function modelReqsSince(env, from, to) {

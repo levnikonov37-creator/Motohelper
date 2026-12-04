@@ -2104,25 +2104,61 @@ function bfHl(text, q) {
 }
 /* «Нет моей модели»: заявка уходит на сервер (воркер), владельцу сайта — сводка в утреннем отчёте в Телеграме.
    Только название модели и, если знает, мотор — без контактов */
+/* Заявка всегда идёт на сервер сайта (ai-config.json), а не на «свой ИИ-сервер» из настроек: там заявки некуда записать.
+   Обрыв связи — одна повторная попытка; ответ: "ok" | "limit" (лимит заявок с этого IP на сегодня) | "fail" */
+async function siteEndpoint() {
+  try {
+    const r = await fetch("ai-config.json", {
+      cache: "no-cache"
+    });
+    if (r.ok) {
+      const j = await r.json();
+      if (j && j.endpoint) return String(j.endpoint);
+    }
+  } catch (e) {}
+  return findAiEndpoint();
+}
 async function sendModelReq(model, engine, q) {
-  let ep = await findAiEndpoint();
-  if (!ep) return false;
-  const r = await fetch(ep, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      modelreq: {
-        model: model,
-        engine: engine,
-        q: q,
-        page: location.pathname
-      }
-    })
-  });
-  const j = await r.json().catch(() => ({}));
-  return !!j.ok;
+  const ep = await siteEndpoint();
+  if (!ep) return "fail";
+  const once = async () => {
+    const c = typeof AbortController === "function" ? new AbortController() : null;
+    const t = setTimeout(() => c && c.abort(), 20000);
+    try {
+      const r = await fetch(ep, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          modelreq: {
+            model: model,
+            engine: engine,
+            q: q,
+            page: location.pathname
+          }
+        }),
+        signal: c ? c.signal : undefined
+      });
+      const j = await r.json().catch(() => ({}));
+      return r.status === 429 ? "limit" : j.ok ? "ok" : "fail";
+    } finally {
+      clearTimeout(t);
+    }
+  };
+  let res;
+  try {
+    res = await once();
+  } catch (e) {
+    res = "fail";
+  }
+  if (res !== "fail") return res;
+  await new Promise(ok => setTimeout(ok, 1500));
+  try {
+    return await once();
+  } catch (e) {
+    return "fail";
+  }
 }
 function ModelRequest({
   q,
@@ -2146,7 +2182,7 @@ function ModelRequest({
     if (model.trim().length < 3) return;
     setSt("busy");
     try {
-      setSt((await sendModelReq(model.trim(), engine.trim(), q || "")) ? "ok" : "fail");
+      setSt(await sendModelReq(model.trim(), engine.trim(), q || ""));
     } catch (e) {
       setSt("fail");
     }
@@ -2167,9 +2203,13 @@ function ModelRequest({
     className: "btn primary",
     disabled: st === "busy" || model.trim().length < 3,
     onClick: go
-  }, st === "busy" ? "Отправляю…" : "Отправить"), st === "fail" && /*#__PURE__*/React.createElement("p", {
+  }, st === "busy" ? "Отправляю…" : "Отправить"), (st === "fail" || st === "limit") && /*#__PURE__*/React.createElement("p", {
     className: "muted small"
-  }, "Не отправилось — проверь интернет и попробуй ещё раз."));
+  }, st === "limit" ? "Сегодня с этого интернета уже много заявок — попробуй завтра или напиши нам в " : "Не дошло до сервера. Попробуй ещё раз через минуту или напиши модель нам в ", /*#__PURE__*/React.createElement("a", {
+    href: "https://t.me/motohelperru",
+    target: "_blank",
+    rel: "noopener"
+  }, "Telegram"), "."));
 }
 function BikeFinder({
   sel,
