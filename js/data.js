@@ -9227,7 +9227,7 @@ CL("KOSHINE_150", "KOSHINE_125", Object.assign({}, KOSH_SMALL, { code: "Koshine 
      rockot-motors, tmbkmoto, jhlmoto, sharmax-moto, zid.ru, regulmoto, darexmoto, menstechnic, globaldrive, activattor,
      amoto.by, mototek, bvdshop, x-m.su, motogor, kolesa.kz, Яндекс Маркет. approx — код не указан прямо, подобран по описанию */
   var K = "Кросс-эндуро", Mo = "Мопед", N = "Нейкед", Sc = "Скутер";
-  R("Forte", "FT300-C5C", E, [["PR300", "270 см³, «175MN», 19 л.с.", A]], ["C5C", "C5C 175MN"]);
+  R("Forte", "FT300-C5C", E, [["PR300", "270 см³, «175MN», 19 л.с.", A]], ["C5C", "C5C 175MN", "300 C5C", "Forte 300 C5C"]);
   R("Motoland", "MTX300", E, [["175FMM", "ZS175FMM, 25 л.с."]], ["MTX 300", "MTX"]);
   R("Apollo", "Thunder 300", E, [["PR300", "ZS175FMN (PR300), 25 л.с."]], ["Thunder 300 PR300"]);
   R("Apollo", "RFZ Start 140L", P, [["1P52FMI", "1P52FMI"]], ["RFZ 140", "RFZ 14", "RFZ Start 140"]);
@@ -9370,6 +9370,18 @@ CL("KOSHINE_150", "KOSHINE_125", Object.assign({}, KOSH_SMALL, { code: "Koshine 
      код мотора не указан — как у всей Альфы 125, горизонтальный 1P54FMI */
   R("Regulmoto", "Alpha RM-5", "Мопед", [["154FMI", "в документах 49.5 см³, на деле 120–125", A]], ["RM-5", "RM 5", "RM5", "Alpha RM5", "Регулмото Альфа RM-5"]);
   R("ABM", "Raptor 140", P, [["YX140", "140 см³, 4 передачи, код мотора не указан", A]], ["ABM 140", "Raptor 140", "АБМ Раптор 140"]);
+  /* Заявки 04.12.2026. PWR FZ300 — motoland-shop.ru, pitland.ru: Zongshen 175FMM 4 клапана (часть дилеров пишет 175FMN — сверь);
+     GT Racer Max 300 — pro25.ru, drom.ru: ZS175FMN (PR300); Roliz Sport-003 RRC — nordkit.ru, drom.ru: Zongshen PR300 (PRO);
+     Hammer Wolf 075 — продавцы Hammer: 300 см³, 27 л.с., код мотора не указан (Wolf 72 — PRO 175FMN); Crossmaster Sport 250 — motosport21.ru,
+     steelracing.ru: Zongshen CB250 (по заявке ZS165FMM); Avantis Orion 125 — artem-tools.ru, pitbayk.club: 4T 125, 9.5 л.с., горизонтальный;
+     Yamaha Jog SA16J (Jog Z2 / Cool Style) — 50cc-moto.com, motosibir55.ru: 2T 49.9 см³, мотор A125E (семейство 5BM) */
+  R("PWR", "FZ300", E, [["175FMM", "Zongshen 175FMM, 4 клапана", A]], ["PWR300", "PWR 300", "FZ300 175FMM", "PWR FZ 300", "ПВР FZ300"]);
+  R("GT Racer", "Max 300", E, [["PR300", "ZS175FMN (PR300)", A]], ["GT Racer Max", "GTRacer Max", "Max 300", "JM-DA300T", "ГТ Рейсер Макс"]);
+  R("Roliz", "Sport-003 RRC", E, [["PR300", "Zongshen PR300 (у части партий — 172FMM-5 big bore, сверь)", A]], ["Sport 003 RRC", "Sport-003", "Ролиз Спорт 003"]);
+  R("Hammer", "Wolf 075", E, [["PR300", "300 см³, 27 л.с., код не указан", A]], ["Wolf 75", "Hammer 075", "Хаммер Вольф 075"]);
+  R("Crossmaster", "Sport 250", E, [["165FMM", "Zongshen CB250", A]], ["Crossmaster Sport", "Кроссмастер Спорт 250"]);
+  R("Avantis", "Orion 125", P, [["154FMI", "4T 125, горизонтальный, 4 передачи", A]], ["Orion 125 Lux", "Питбайк Orion 125", "Авантис Орион 125"]);
+  R("Yamaha", "Jog SA16J", "Скутер", [["YAM_3YK", "2T 49.9 см³, мотор A125E (семейство 5BM)", A]], ["Jog SA16", "Jog Z2", "Jog Cool Style", "Ямаха Джог SA16"]);
   /* заявки 01.12: другие написания уже имеющихся моделей */
   [["Racer", "Z4", ["Racer Z4 300"]], ["Besuda", "008 NB300", ["008 300", "Besuda 008 300", "Бесуда 008"]],
    ["Motoland", "Enduro LT 250", ["250 Enduro LT", "XF250-B", "Enduro LT Neon", "250 Enduro LT Neon"]]].forEach(function (r) {
@@ -11781,4 +11793,7 @@ B("Kayo", "K1-J 150 Road", "Эндуро", [["CB150", "ZS161FMJ 144.6 см³, 12
 BIKES[BIKES.length - 1].aka = ["K1-J 150 Road 19/16", "Кайо K1-J 150 Road"];
 B("Kayo", "Mini TS70", "Питбайк", [["147FMD", "YX 1P47FMD 72 см³, 5 л.с., автомат", { approx: true }]]);
 BIKES[BIKES.length - 1].aka = ["TS70", "Mini TS70 10/10", "Кайо TS70"];
+/* Заявка 04.12.2026: Avantis Hunter 125 (Hunter Lux 125) — детский квадроцикл 4T 125, электростартер (motosibir55.ru, руководство tibigun.ru) */
+B("Avantis", "Hunter 125", "Квадроцикл", [["ATV_154FMI", "4T 125, детский", { approx: true }]]);
+BIKES[BIKES.length - 1].aka = ["Hunter Lux 125", "Hunter-Lux New 125", "Hunter 8", "Авантис Хантер 125"];
 sortBikes();
