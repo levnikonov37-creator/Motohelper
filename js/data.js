@@ -1571,6 +1571,7 @@ ENGINES["175FMM"] = { id: "175FMM", code: "ZS175FMM", name: "Zongshen CB300F (ZS
   /* Motoland */
   add("Motoland", "CRF250 Enduro", E, "172FMM", A); add("Motoland", "CRF ST Enduro", E, "172FMM", { carb: "PZ32" }); add("Motoland", "Enduro 250", E, "172FMM", A);
   add("Motoland", "Enduro 300", E, "PR300", A); add("Motoland", "XT300", E, "NB300", A); add("Motoland", "Blazer 250", E, "165FMM", A); add("Motoland", "WRX250", E, "172FMM", A);
+  add("Motoland", "WRX250 Pit", P, "167FMM", { approx: true, aka: ["WRX250pit", "WRX 250 pit"] }); // обзор Motoland WRX 250 pit (YouTube): мотор 167FMM 250 см³, 5 ступ.; дилеры: 250 см³, 21 л.с., воздух, карбюратор
   add("Motoland", "XT250", E, "172FMM-3A", A); add("Motoland", "Bandit 250", T, "165FMM", A); add("Motoland", "Bandit 300", T, "175FMM", A);
   add("Motoland", "Dakar ST", E, "172FMM-3A", A); add("Motoland", "Dakar LT", E, "165FMM", A); add("Motoland", "X3 250", E, "172FMM", A); add("Motoland", "X3 300", E, "PR300", A);
   add("Motoland", "TT300", E, "PR300", A); add("Motoland", "RMZ250", E, "NC250", A); add("Motoland", "FC250", E, "172FMM", A); add("Motoland", "V-Raptor 250", E, "172FMM", A);
