@@ -118,6 +118,8 @@ export default {
     if (body.review) return saveReview(env, body.review, request.headers.get("CF-Connecting-IP") || "?");
     // «Нет моей модели» — заявка на добавление (приложение и поиск по каталогу)
     if (body.modelreq) return saveModelReq(env, body.modelreq, request.headers.get("CF-Connecting-IP") || "?");
+    // «Реклама на сайте» (/m/reklama/): заявка рекламодателя — в KV и сразу владельцу в Telegram
+    if (body.adreq) return saveAdReq(env, ctx, body.adreq, request.headers.get("CF-Connecting-IP") || "?");
     // системное сообщение (правила + карточка мотоцикла) держим всегда, реплик — до 18 последних
     const raw = Array.isArray(body.messages) ? body.messages.filter((m) => m && typeof m === "object") : [];
     const messages = raw.filter((m) => m.role === "system").slice(0, 1).concat(raw.filter((m) => m.role !== "system").slice(-18));
@@ -1181,6 +1183,28 @@ async function saveReview(env, r, ip) {
 /* --- «Нет моей модели»: заявки с сайта. Хранятся в KV «mr:<время ISO>-…» 90 дней; без контактов и IP.
    С одного адреса — не больше 10 в сутки; ссылки, телефоны и мат не принимаем --- */
 const MR_IP = new Map();
+const AD_IP = new Map();
+async function saveAdReq(env, ctx, r, ip) {
+  if (!env.FEEDBACK) return json({ ok: false, error: "no_kv" }, 501);
+  const clean = (v, n) => String(v || "").replace(/[\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+  const item = { t: new Date().toISOString(), name: clean(r.name, 120), contact: clean(r.contact, 120), text: clean(r.text, 2000), page: clean(r.page, 120) };
+  if (item.name.length < 2 || item.contact.length < 3) return json({ ok: false, error: "short" }, 400);
+  const k = mskDay() + "|" + ip, cnt = (AD_IP.get(k) || 0) + 1;
+  if (AD_IP.size > 5000) AD_IP.clear();
+  AD_IP.set(k, cnt);
+  if (cnt > 5) return json({ ok: false, error: "rate_limited" }, 429);
+  try {
+    await env.FEEDBACK.put("ad:" + item.t + "-" + Math.random().toString(36).slice(2, 8), JSON.stringify(item), { expirationTtl: 60 * 60 * 24 * 365 });
+  } catch (e) {
+    return json({ ok: false, error: "kv" }, 503);
+  }
+  // владельцу в личку бота — сразу; не вышло — заявка всё равно лежит в KV (ключ ad:…)
+  if (env.TELEGRAM_BOT_TOKEN) ctx.waitUntil((async () => {
+    const chat = await ownerChat(env).catch(() => null);
+    if (chat) await tgApi(env, "sendMessage", { chat_id: chat, text: ("💼 Заявка на рекламу\n" + item.name + "\nКонтакт: " + item.contact + (item.text ? "\n" + item.text : "")).slice(0, 4000), disable_web_page_preview: true }).catch(() => {});
+  })());
+  return json({ ok: true });
+}
 async function saveModelReq(env, r, ip) {
   if (!env.FEEDBACK) return json({ ok: false, error: "no_kv" }, 501);
   const clean = (v, n) => String(v || "").replace(/\s+/g, " ").trim().slice(0, n);

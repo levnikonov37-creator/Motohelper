@@ -70,7 +70,7 @@ const ENG_N = new Set(BIKES.flatMap((b) => b.versions.map((v) => v.engine))).siz
 
 /* заметная плашка на каждой странице: «Нет твоей модели? Не согласен с мануалом?» → раздел заявок /m/zayavka/ */
 const ZBAR = `<a class="zbar" href="/m/zayavka/"><span class="zb-t"><b>Нет твоей модели?</b> Не согласен с мануалом?</span><span class="zb-go">Напиши нам →</span></a>`;
-const ZCSS = `.zbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 14px;padding:12px 14px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(#111317,#111317) padding-box,linear-gradient(120deg,#22d3ee,#a855f7,#ec4899) border-box;border:1.5px solid transparent;box-shadow:0 0 24px -10px #a855f7}
+const ZCSS = `.pinv{display:block;margin:18px 0 6px;padding:10px 14px;border:1px dashed var(--line);border-radius:12px;color:inherit;opacity:.75;text-decoration:none;font-size:.92em}.pinv:hover{opacity:1}.partner{margin:18px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}.partner .adl{display:block;font-size:.75em;opacity:.6;margin-bottom:4px}.partner b{display:block;font-size:1.05em}.partner p{margin:6px 0 10px}.zbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 14px;padding:12px 14px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(#111317,#111317) padding-box,linear-gradient(120deg,#22d3ee,#a855f7,#ec4899) border-box;border:1.5px solid transparent;box-shadow:0 0 24px -10px #a855f7}
 .zbar .zb-t{font:500 15px/1.3 var(--cond)}.zbar b{color:#67e8f9}.zbar .zb-go{font:600 14px var(--cond);padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#22d3ee,#a855f7);color:#fff;white-space:nowrap}
 .zform{margin:14px 0 22px;padding:16px;border-radius:14px;background:#111317;border:1px solid rgba(255,255,255,.12)}.zform h2{margin-top:0}
 .zform label{display:block;margin:10px 0 4px;font:600 14px var(--cond);color:#cbd5e1}.zform input,.zform textarea{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#0b0c0f;color:#fff;font:400 16px var(--sans,inherit)}
@@ -241,6 +241,16 @@ var ib=document.querySelector(".inst"),dp=null;if(ib){addEventListener("beforein
 const SITE_CFG = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "ai-config.json"), "utf8")); } catch (e) { return {}; } })();
 const RSYA_ID = SITE_CFG.rsya && /^R-A-[\d-]+$/.test(SITE_CFG.rsya.blockId || "") ? SITE_CFG.rsya.blockId : "";
 const AD = RSYA_ID ? `<div class="ad" id="yandex_rtb_${RSYA_ID}"></div><script>window.yaContextCb=window.yaContextCb||[]</script><script src="https://yandex.ru/ads/system/context.js" async></script><script>window.yaContextCb.push(function(){Ya.Context.AdvManager.render({blockId:"${RSYA_ID}",renderTo:"yandex_rtb_${RSYA_ID}"})})</script>` : "";
+/* прямые рекламодатели — partners.json: карточка «Реклама» на страницах моделей и моторов (по мотору, марке или везде);
+   нет партнёра — скромная ссылка на /m/reklama/. Пометка «Реклама», рекламодатель и erid — требование закона о рекламе */
+const PARTNERS = (() => { try { return (JSON.parse(fs.readFileSync(path.join(ROOT, "partners.json"), "utf8")).partners || []).filter((x) => x && x.name && /^https:\/\//.test(x.url || "")); } catch (e) { return []; } })();
+function partnerHtml({ engines, brand, label }) {
+  const es = engines || [];
+  const p = PARTNERS.find((x) => (x.engines || []).some((id) => es.indexOf(id) >= 0)) || PARTNERS.find((x) => brand && (x.brands || []).indexOf(brand) >= 0) || PARTNERS.find((x) => x.all);
+  if (!p) return `<a class="pinv" href="/m/reklama/">Продаёте запчасти или чините ${esc(label)}? Разместите здесь свой магазин или сервис →</a>`;
+  const u = p.url + (p.url.indexOf("?") >= 0 ? "&" : "?") + "utm_source=motohelper&utm_medium=partner";
+  return `<aside class="partner"><span class="adl">Реклама${p.advertiser ? " · " + esc(p.advertiser) : ""}${p.erid ? " · erid: " + esc(p.erid) : ""}</span><b>${esc(p.name)}</b>${p.text ? `<p>${esc(p.text)}</p>` : ""}<a class="chip" href="${esc(u)}" target="_blank" rel="sponsored noopener">Перейти →</a></aside>`;
+}
 const METRIKA = `<!-- Yandex.Metrika counter --><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();/* счётчик — только на motohelper.ru: локальные проверки и автотесты не засчитываются как визиты */if(!/(^|\.)motohelper\.ru$/.test(location.hostname))return;for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=113844391","ym");ym(113844391,"init",{webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true,trackHash:false});</script><noscript><div><img src="https://mc.yandex.ru/watch/113844391" style="position:absolute;left:-9999px" alt="" /></div></noscript><!-- /Yandex.Metrika counter -->`;
 /* «Спроси механика» на странице: вопрос уходит на сервер ИИ (адрес — из ai-config.json) вместе с темой страницы,
    ответ печатается потоком. Скрипт — m/ask.js (ниже), общий для всех страниц, кэшируется браузером. */
@@ -302,7 +312,7 @@ const fitDesc = (d) => { if (d.length <= 200) return d; const cut = d.slice(0, 2
 /* метки версий у общих файлов каталога (m.css, скрипты): после выкладки браузер берёт новый файл сразу, а service worker —
    из кэша, пока метка та же (файлы с ?v= у него «сначала кэш»). В страницу пишем заглушку, в конце сборки — хэш файла */
 const assetV = () => ({ css: "@@V:m/m.css@@", ask: "@@V:m/ask.js@@", rv: "@@V:m/rv.js@@", fb: "@@V:m/fb.js@@", share: "@@V:m/share.js@@" });
-function page({ title, desc, canon, canonTo, crumbs, body, ld, js, sticky, ask, rv, fb, image }) {
+function page({ title, desc, canon, canonTo, crumbs, body, ld, js, sticky, ask, rv, fb, image, pt }) {
   title = fitTitle(title);
   desc = fitDesc(desc);
   return `<!doctype html>
@@ -340,11 +350,12 @@ function page({ title, desc, canon, canonTo, crumbs, body, ld, js, sticky, ask, 
 <nav class="crumbs">${crumbs.map((c) => (c[1] ? `<a href="${c[1]}">${esc(c[0])}</a>` : esc(c[0]))).join(" › ")}</nav>
 ${canon === SITE + "m/zayavka/" ? "" : ZBAR}
 ${body}
+${pt || ""}
 ${shareBar(canon, title)}
 ${ask ? askBlock(ask) : ""}
 ${SUB}
 ${AD}
-<footer>MotoHelper — ремонт, ТО и запчасти для мотоциклов, питбайков и мопедов: диагностика, инструкции, ИИ-механик. Данные справочные — перед работой сверяйся с мануалом своего мотоцикла.<nav class="fnav" aria-label="Разделы"><a href="/m/">Каталог</a><a href="/m/polomka/">Неисправности</a><a href="/m/remont/">Инструкции</a><a href="/m/motor/">Моторы</a><a href="/m/tuning/">Тюнинг</a><a href="/m/provodka/">Электрика</a><a href="/m/podborka/">Подборки</a><a href="/m/sravnenie/">Сравнения</a><a href="/">Приложение</a><a href="/#ai=1">ИИ-механик</a><a href="https://t.me/motohelperru">Канал в Telegram</a><a href="https://vk.com/motohelper_ru37">Группа ВКонтакте</a></nav></footer>
+<footer>MotoHelper — ремонт, ТО и запчасти для мотоциклов, питбайков и мопедов: диагностика, инструкции, ИИ-механик. Данные справочные — перед работой сверяйся с мануалом своего мотоцикла.<nav class="fnav" aria-label="Разделы"><a href="/m/">Каталог</a><a href="/m/polomka/">Неисправности</a><a href="/m/remont/">Инструкции</a><a href="/m/motor/">Моторы</a><a href="/m/tuning/">Тюнинг</a><a href="/m/provodka/">Электрика</a><a href="/m/podborka/">Подборки</a><a href="/m/sravnenie/">Сравнения</a><a href="/">Приложение</a><a href="/#ai=1">ИИ-механик</a><a href="https://t.me/motohelperru">Канал в Telegram</a><a href="https://vk.com/motohelper_ru37">Группа ВКонтакте</a><a href="/m/reklama/">Реклама на сайте</a></nav></footer>
 </main>
 ${sticky ? `<div class="sticky"><a class="cta" href="${sticky}">Открыть в MotoHelper: ремонт, запчасти, ИИ</a></div>` : ""}
 ${js ? `<script>${js}</script>` : ""}
@@ -817,6 +828,45 @@ b.disabled=true;MHSEND(body).then(function(){f.reset();m.textContent=f.dataset.k
     desc: "Добавить мотоцикл, питбайк, квадроцикл или электромотоцикл в MotoHelper и исправить неверные цифры. Все заявки — здесь, проверяем каждое утро.",
     canon: SITE + "m/zayavka/", crumbs, body, ld: [crumbLd(crumbs)], js: ZJS }));
 }
+/* «Реклама на сайте»: для дилеров, магазинов запчастей и сервисов — кто читает, форматы, заявка (уходит владельцу в Telegram) */
+{
+  const crumbs = [["MotoHelper", "/"], ["Реклама на сайте", null]];
+  const nModels = BIKES.length, nEng = engIds.length;
+  const top = engIds.filter((id) => !/^ATV_|^EV/.test(id)).map((id) => [id, bikesOf[id].length]).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const topBrands = Object.entries(BIKES.reduce((m, b) => (m[b.brand] = (m[b.brand] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1]).slice(0, 12);
+  const body = `<section class="hero"><div class="kick">Для дилеров, магазинов и сервисов</div><h1>Реклама на MotoHelper</h1>
+<p class="lead">MotoHelper — справочник и ИИ-механик для владельцев мотоциклов, питбайков, эндуро, мопедов и квадроциклов: ${nModels.toLocaleString("ru-RU")} моделей, ${nEng} моторов, ${GUIDES.length} инструкций по ремонту. Сюда приходят из поиска, когда нужно ТО или ремонт — то есть в момент покупки запчастей и масла.</p>
+<div class="ztabs"><a class="chip" href="#ad-form">Оставить заявку</a><a class="chip" href="#ad-formats">Форматы</a></div></section>
+<h2>Кто читает</h2>
+<p>Владельцы китайских эндуро и питбайков (Motoland, Kayo, Regulmoto, Progasi, BSE, Racer и других), мопедов «Альфа», скутеров, японской и европейской техники. Ищут масло и его объём, свечи, зазоры клапанов, моменты затяжки, причины поломок и аналоги расходников.</p>
+<h3>Больше всего моделей на моторах</h3>
+<div class="chips">${top.map(([id, n]) => `<a class="chip" href="/m/motor/${engSlug[id]}/">${esc(ENGINES[id].code)} — ${n} ${plural(n, "модель", "модели", "моделей")}</a>`).join("")}</div>
+<h3>Марки с наибольшим числом моделей</h3>
+<div class="chips">${topBrands.map(([b, n]) => `<a class="chip" href="/m/${brandSlug[b]}/">${esc(b)} — ${n}</a>`).join("")}</div>
+<h2 id="ad-formats">Форматы</h2>
+<ul>
+<li><b>Партнёр мотора.</b> Ваша карточка на странице мотора и на страницах всех моделей с ним: например, все модели на NB300 или PR300. Лучше всего для магазинов запчастей под конкретный мотор.</li>
+<li><b>Партнёр марки.</b> Карточка на страницах всех моделей марки — для дилеров и официальных сервисов.</li>
+<li><b>Партнёр раздела.</b> Карточка на всех страницах моделей и моторов.</li>
+<li><b>Пост в Telegram-канале</b> <a href="https://t.me/motohelperru">@motohelperru</a> — обзор, акция, новое поступление.</li>
+</ul>
+<p>Карточка — это название, 1–2 предложения и ссылка, без всплывающих окон и баннеров, мешающих читать. Все размещения помечаются словом «Реклама», с рекламодателем и токеном erid, как требует закон о рекламе.</p>
+<p>Стоимость и срок обсуждаем — оставьте заявку, ответим.</p>
+<form class="zform" id="ad-form"><h2>Заявка на размещение</h2>
+<label for="an">Компания или магазин</label><input id="an" name="name" required maxlength="120" placeholder="Например, магазин запчастей для питбайков в Казани">
+<label for="ac">Как с вами связаться</label><input id="ac" name="contact" required maxlength="120" placeholder="Telegram, телефон или почта">
+<label for="at">Что хотите разместить</label><textarea id="at" name="text" maxlength="2000" placeholder="Например: партнёр мотора NB300 на 3 месяца, или пост в канале"></textarea>
+<button type="submit">Отправить заявку</button><p class="zmsg" role="status"></p></form>`;
+  const js = `(function(){var f=document.getElementById("ad-form");if(!f)return;var ep=null;fetch("/ai-config.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){ep=j.endpoint}).catch(function(){});
+function send(body){var go=function(u){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){c&&c.abort()},20000);return fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:c&&c.signal}).then(function(r){clearTimeout(t);return r.json().catch(function(){return{}}).then(function(j){if(r.status===429)throw"limit";if(!j.ok)throw"server";return j})})};
+var once=function(){return(ep?Promise.resolve(ep):fetch("/ai-config.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){return ep=j.endpoint})).then(go)};return once().catch(function(e){if(e==="limit")throw e;return new Promise(function(ok){setTimeout(ok,1500)}).then(once)})}
+f.addEventListener("submit",function(ev){ev.preventDefault();var m=f.querySelector(".zmsg"),b=f.querySelector("button"),e=f.elements;m.className="zmsg";m.textContent="Отправляю…";b.disabled=true;
+send({adreq:{name:e.name.value.trim(),contact:e.contact.value.trim(),text:e.text.value.trim(),page:location.href}}).then(function(){f.reset();m.textContent="Спасибо! Заявка у нас — ответим по указанному контакту.";if(window.ym)try{ym(113844391,"reachGoal","ad_req")}catch(x){}})
+.catch(function(x){m.className="zmsg err";m.innerHTML=(x==="limit"?"Слишком много заявок с этого интернета. ":"Не дошло до сервера. ")+'Напишите нам в <a href="https://t.me/motohelperru" target="_blank" rel="noopener">Telegram</a>.'}).then(function(){b.disabled=false})})})();`;
+  files.set("m/reklama/index.html", page({ title: "Реклама на MotoHelper — для дилеров, магазинов запчастей и мотосервисов",
+    desc: "Разместите магазин запчастей, дилерский центр или мотосервис на страницах моделей и моторов MotoHelper: партнёр мотора, марки, раздела, посты в Telegram.",
+    canon: SITE + "m/reklama/", crumbs, body, ld: [crumbLd(crumbs)], js }));
+}
 BIKES.forEach((b) => {
   if (isEVBike(b)) return evModelPage(b);
   const slug = bikeSlug.get(b), canon = SITE + "m/" + slug + "/";
@@ -871,7 +921,7 @@ ${rvBlock(slug, full, b.name)}
 ${others.length ? `<h2>Другие модели ${esc(b.brand)}</h2><div class="grid models">${others.map((x) => modelCard(x)).join("")}</div><p><a class="chip" href="/m/${brandSlug[b.brand]}/">Все ${SIB[b.brand].length} ${plural(SIB[b.brand].length, "модель", "модели", "моделей")} ${esc(b.brand)} →</a></p>` : ""}`;
   const desc = `${full}: мотор ${e0.code}${e0.cc ? (/[()]/.test(e0.code) ? ", " : " (") + e0.cc + " см³" + (e0.hp ? ", " + (b.versions[0].hp || e0.hp) + " л.с." : "") + (/[()]/.test(e0.code) ? "" : ")") : ""}, масло ${two0 ? (briefOil(e0.oil) || "2T").replace(/^масло\s+/i, "").replace(/2T\s+масло(?![а-яё])/gi, "2T") + (e0.oilVol && /\d/.test(e0.oilVol) ? ", " + ((v) => /редуктор|КПП|коробк/i.test(v) ? v : (cvt0 ? "в редуктор " : "в КПП ") + v)(brief(e0.oilVol).split(",")[0]) : "") : (briefOil(e0.oil) || "—") + (e0.oilVol && /\d/.test(e0.oilVol) ? " " + brief(e0.oilVol).split(",")[0] : "")}, свеча ${brief(e0.spark).split(" / ")[0] || "—"}${briefValves(e0.valveIn, e0.valveEx) ? ", зазоры клапанов " + briefValves(e0.valveIn, e0.valveEx) : ""}. Слабые места и ремонт.`;
   const descRu = fullRu ? desc.replace(full + ":", /[()]/.test(full) ? full + " / " + fullRu + ":" : full + " (" + fullRu + "):") : desc;
-  files.set("m/" + slug + "/index.html", page({ rv: true, fb: true, image: ogOf(b), ask: full + " (мотор " + e0.code + ")", title: pickTitle(full, two0 ? [...(fullRu ? [" (" + ru + ") — масло 2T, свеча, " + jet0 + ", слабые места", " (" + ru + ") — масло 2T, свеча, " + jet0] : []), " — масло 2T, свеча, " + jet0 + ", слабые места | MotoHelper", " — масло 2T, свеча, " + jet0 + ", слабые места", " — масло 2T, свеча, " + jet0, ": масло 2T, свеча"] : [...(fullRu ? [" (" + ru + ") — масло, свечи, зазоры клапанов, слабые места", " (" + ru + ") — масло, свечи, зазоры клапанов"] : []), " — масло, свечи, зазоры клапанов, слабые места | MotoHelper", " — масло, свечи, зазоры клапанов, слабые места", " — масло, свечи, зазоры клапанов", ": масло, свечи, клапаны"]), desc: descRu, canon, crumbs, body, sticky: appLink(b, 0),
+  files.set("m/" + slug + "/index.html", page({ rv: true, fb: true, image: ogOf(b), pt: partnerHtml({ engines: b.versions.map((v) => v.engine), brand: b.brand, label: full }), ask: full + " (мотор " + e0.code + ")", title: pickTitle(full, two0 ? [...(fullRu ? [" (" + ru + ") — масло 2T, свеча, " + jet0 + ", слабые места", " (" + ru + ") — масло 2T, свеча, " + jet0] : []), " — масло 2T, свеча, " + jet0 + ", слабые места | MotoHelper", " — масло 2T, свеча, " + jet0 + ", слабые места", " — масло 2T, свеча, " + jet0, ": масло 2T, свеча"] : [...(fullRu ? [" (" + ru + ") — масло, свечи, зазоры клапанов, слабые места", " (" + ru + ") — масло, свечи, зазоры клапанов"] : []), " — масло, свечи, зазоры клапанов, слабые места | MotoHelper", " — масло, свечи, зазоры клапанов, слабые места", " — масло, свечи, зазоры клапанов", ": масло, свечи, клапаны"]), desc: descRu, canon, crumbs, body, sticky: appLink(b, 0),
     ld: [crumbLd(crumbs), { "@context": "https://schema.org", "@type": "WebPage", name: full, alternateName: fullRu || undefined, url: canon, inLanguage: "ru", description: descRu },
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((q) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) }] }));
 });
@@ -960,7 +1010,7 @@ ${fbBlock("", e.code + " [" + id + "]", ["Масло", "Объём масла", 
   const oilE = twoE ? (briefOil(e.oil) || "2T").replace(/^масло\s+/i, "").replace(/2T\s+масло(?![а-яё])/gi, "2T") + (e.oilVol && /\d/.test(e.oilVol) ? ", " + ((v) => /редуктор|КПП|коробк/i.test(v) ? v : (cvtE ? "в редуктор " : "в КПП ") + v)(brief(e.oilVol).split(",")[0]) : "")
     : (briefOil(e.oil) || "—") + (e.oilVol && /\d/.test(e.oilVol) ? " " + brief(e.oilVol).split(",")[0] : "");
   const desc = `Мотор ${dupCode[e.code] > 1 && e.name ? e.name : engTitle(e)}${e.cc ? ", " + e.cc + " см³" : ""}: масло ${oilE}, свеча ${brief(e.spark).split(" / ")[0] || "—"}${e.gap ? " (зазор " + brief(e.gap) + ")" : ""}${briefValves(e.valveIn, e.valveEx) ? ", клапаны " + briefValves(e.valveIn, e.valveEx) : ""}. На каких мотоциклах стоит, слабые места, ремонт.`;
-  files.set("m/motor/" + slug + "/index.html", page({ fb: true, ask: "мотор " + tName, title: pickTitle(tName, twoE ? [" — масло 2T, свеча, " + ((e.groups || []).indexOf("carb") >= 0 ? "жиклёры" : "ТО") + " | MotoHelper", " — масло 2T, свеча, " + ((e.groups || []).indexOf("carb") >= 0 ? "жиклёры" : "ТО"), ": масло 2T, свеча"] : [" — масло и объём, свеча, зазоры клапанов | MotoHelper", " — масло, свеча, зазоры клапанов", ": масло, свеча, клапаны"]), desc, canon, crumbs, body, sticky: appLink(b0, 0),
+  files.set("m/motor/" + slug + "/index.html", page({ fb: true, pt: partnerHtml({ engines: [id], label: "моторы " + tName }), ask: "мотор " + tName, title: pickTitle(tName, twoE ? [" — масло 2T, свеча, " + ((e.groups || []).indexOf("carb") >= 0 ? "жиклёры" : "ТО") + " | MotoHelper", " — масло 2T, свеча, " + ((e.groups || []).indexOf("carb") >= 0 ? "жиклёры" : "ТО"), ": масло 2T, свеча"] : [" — масло и объём, свеча, зазоры клапанов | MotoHelper", " — масло, свеча, зазоры клапанов", ": масло, свеча, клапаны"]), desc, canon, crumbs, body, sticky: appLink(b0, 0),
     ld: [crumbLd(crumbs), { "@context": "https://schema.org", "@type": "WebPage", name: "Мотор " + e.code, url: canon, inLanguage: "ru", description: desc }]
       .concat(faq.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((q) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) }] : []) }));
 });
