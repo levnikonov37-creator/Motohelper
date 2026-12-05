@@ -14531,7 +14531,14 @@ function Home(props) {
     className: "zb-t"
   }, /*#__PURE__*/React.createElement("b", null, "Нет твоей модели?"), " Не согласен с мануалом?"), /*#__PURE__*/React.createElement("span", {
     className: "zb-go"
-  }, "Напиши нам →")), /*#__PURE__*/React.createElement("div", {
+  }, "Напиши нам →")), /*#__PURE__*/React.createElement("a", {
+    className: "zbar zpart",
+    href: "/m/reklama/"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "zb-t"
+  }, /*#__PURE__*/React.createElement("b", null, "Ищем партнёра — магазин мотозапчастей."), " Каждый день здесь подбирают масло, свечи и запчасти — ваш магазин будет на виду"), /*#__PURE__*/React.createElement("span", {
+    className: "zb-go"
+  }, "Стать партнёром →")), /*#__PURE__*/React.createElement("div", {
     className: "actions4 home-acts"
   }, [["list", isEV(eng) ? "ТО" : "ТО и масло", () => go("repair", "to"), "", "Что и когда менять"], ["book", "Инструкции", () => go("repair", "guides"), "", "Пошагово, со схемами"], ["cart", "Запчасти", () => go("parts"), "", "Только под твой мотор"], ["tune", "Тюнинг", () => go("tuning"), "", project.length > 0 ? "В проекте " + project.length : "Что даст прибавку"], ["engine", "Мотор", () => goStage(go), "", "Заведи, дай газу, загляни внутрь"], ["check", "Проверка б/у", () => go("repair", "buy"), "", "Перед покупкой"]].filter(a => !isEV(eng) || a[0] !== "tune" && a[0] !== "engine").filter(a => !bike || bike.type !== "Квадроцикл" || a[0] !== "tune").map(a => /*#__PURE__*/React.createElement("button", {
     key: a[1],

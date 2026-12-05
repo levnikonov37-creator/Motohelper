@@ -70,7 +70,8 @@ const ENG_N = new Set(BIKES.flatMap((b) => b.versions.map((v) => v.engine))).siz
 
 /* заметная плашка на каждой странице: «Нет твоей модели? Не согласен с мануалом?» → раздел заявок /m/zayavka/ */
 const ZBAR = `<a class="zbar" href="/m/zayavka/"><span class="zb-t"><b>Нет твоей модели?</b> Не согласен с мануалом?</span><span class="zb-go">Напиши нам →</span></a>`;
-const ZCSS = `.pinv{display:block;margin:18px 0 6px;padding:10px 14px;border:1px dashed var(--line);border-radius:12px;color:inherit;opacity:.75;text-decoration:none;font-size:.92em}.pinv:hover{opacity:1}.partner{margin:18px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}.partner .adl{display:block;font-size:.75em;opacity:.6;margin-bottom:4px}.partner b{display:block;font-size:1.05em}.partner p{margin:6px 0 10px}.zbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 14px;padding:12px 14px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(#111317,#111317) padding-box,linear-gradient(120deg,#22d3ee,#a855f7,#ec4899) border-box;border:1.5px solid transparent;box-shadow:0 0 24px -10px #a855f7}
+const PBCSS = `.zbar.zpart{background:linear-gradient(#17120a,#17120a) padding-box,linear-gradient(120deg,#fbbf24,#f97316,#ef4444) border-box;border-width:2px;box-shadow:0 0 28px -6px #f97316;animation:pglow 2.4s ease-in-out infinite}.zbar.zpart b{color:#fcd34d}.zbar.zpart .zb-go{background:linear-gradient(135deg,#fbbf24,#f97316);color:#111;font-weight:700}@keyframes pglow{50%{box-shadow:0 0 38px -4px #fb923c}}@media (prefers-reduced-motion:reduce){.zbar.zpart{animation:none}}`;
+const ZCSS = `.partner{margin:18px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}.partner .adl{display:block;font-size:.75em;opacity:.6;margin-bottom:4px}.partner b{display:block;font-size:1.05em}.partner p{margin:6px 0 10px}.zbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 14px;padding:12px 14px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(#111317,#111317) padding-box,linear-gradient(120deg,#22d3ee,#a855f7,#ec4899) border-box;border:1.5px solid transparent;box-shadow:0 0 24px -10px #a855f7}
 .zbar .zb-t{font:500 15px/1.3 var(--cond)}.zbar b{color:#67e8f9}.zbar .zb-go{font:600 14px var(--cond);padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#22d3ee,#a855f7);color:#fff;white-space:nowrap}
 .zform{margin:14px 0 22px;padding:16px;border-radius:14px;background:#111317;border:1px solid rgba(255,255,255,.12)}.zform h2{margin-top:0}
 .zform label{display:block;margin:10px 0 4px;font:600 14px var(--cond);color:#cbd5e1}.zform input,.zform textarea{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#0b0c0f;color:#fff;font:400 16px var(--sans,inherit)}
@@ -247,7 +248,7 @@ const PARTNERS = (() => { try { return (JSON.parse(fs.readFileSync(path.join(ROO
 function partnerHtml({ engines, brand, label }) {
   const es = engines || [];
   const p = PARTNERS.find((x) => (x.engines || []).some((id) => es.indexOf(id) >= 0)) || PARTNERS.find((x) => brand && (x.brands || []).indexOf(brand) >= 0) || PARTNERS.find((x) => x.all);
-  if (!p) return `<a class="pinv" href="/m/reklama/">Продаёте запчасти или чините ${esc(label)}? Разместите здесь свой магазин или сервис →</a>`;
+  if (!p) return `<a class="zbar zpart" href="/m/reklama/"><span class="zb-t"><b>Ищем партнёра — магазин мотозапчастей.</b> Продаёте запчасти для ${esc(label)}? Ваш магазин — здесь, на виду у владельцев</span><span class="zb-go">Стать партнёром →</span></a>`;
   const u = p.url + (p.url.indexOf("?") >= 0 ? "&" : "?") + "utm_source=motohelper&utm_medium=partner";
   return `<aside class="partner"><span class="adl">Реклама${p.advertiser ? " · " + esc(p.advertiser) : ""}${p.erid ? " · erid: " + esc(p.erid) : ""}</span><b>${esc(p.name)}</b>${p.text ? `<p>${esc(p.text)}</p>` : ""}<a class="chip" href="${esc(u)}" target="_blank" rel="sponsored noopener">Перейти →</a></aside>`;
 }
@@ -349,8 +350,8 @@ function page({ title, desc, canon, canonTo, crumbs, body, ld, js, sticky, ask, 
 <main>
 <nav class="crumbs">${crumbs.map((c) => (c[1] ? `<a href="${c[1]}">${esc(c[0])}</a>` : esc(c[0]))).join(" › ")}</nav>
 ${canon === SITE + "m/zayavka/" ? "" : ZBAR}
-${body}
 ${pt || ""}
+${body}
 ${shareBar(canon, title)}
 ${ask ? askBlock(ask) : ""}
 ${SUB}
@@ -1379,7 +1380,7 @@ span.chip{min-height:30px;padding:3px 10px;font:500 13px var(--cond);background:
 .search input{border-radius:14px}.top{padding-inline:max(16px,calc((100% - 940px)/2 + 16px))}
 /* подвал: ссылки списком без дыр */
 .tile b.long{overflow-wrap:anywhere}.fnav{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:8px}.fnav a{display:inline-flex;align-items:center;min-height:40px;padding:0}`;
-files.set("m/m.css", fs.readFileSync(path.join(ROOT, "fonts/fonts.css"), "utf8") + "\n" + CSS + "\n" + GARAGE_CSS + "\n" + ZCSS + "\n");
+files.set("m/m.css", fs.readFileSync(path.join(ROOT, "fonts/fonts.css"), "utf8") + "\n" + CSS + "\n" + GARAGE_CSS + "\n" + ZCSS + "\n" + PBCSS + "\n");
 files.set("m/ask.js", ASK_JS + "\n");
 files.set("m/share.js", SHARE_JS + "\n");
 files.set("m/rv.js", RV_JS + "\n");
