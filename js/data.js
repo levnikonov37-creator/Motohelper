@@ -9187,6 +9187,10 @@ CL("KOSHINE_150", "KOSHINE_125", Object.assign({}, KOSH_SMALL, { code: "Koshine 
     if (aka && aka.length) BIKES[BIKES.length - 1].aka = aka;
   };
   // ↓ новые модели по заявкам — ниже этой строки
+  /* заявки 05.12: XGZ GTS-PR300 — xgzmoto.ru, globaldrive.ru: ZS 175FMN (PR300) 271 см³, 25 л.с. */
+  R("XGZ", "GTS PR300", "Эндуро", [["PR300", null, {}]], ["GTS-PR300", "XGZ GTS-PR300"]);
+  /* Racer RC-CRF125 Start Pitbike — drom.ru, market.yandex.ru: 124–125 см³, карбюратор; код мотора не указан (заявитель: ZS154FMI) */
+  R("Racer", "Pitbike RC-CRF125", "Питбайк", [["154FMI", null, { approx: true }]], ["CRF125", "Racer CRF125", "RC-CRF125 Start", "CRF125 Start"]);
   /* Kayo K1 250 (MX / Road / Enduro) на CB250F: по руководству Kayo (таблица характеристик) — 21 л.с., а не 23 (заявка владельца из ТикТока) */
   ["K1 250", "K1 250 Enduro", "K1 250 MX"].forEach(function (n) {
     var b = BIKES.find(function (x) { return x.brand === "Kayo" && x.name === n; });
@@ -11797,4 +11801,7 @@ BIKES[BIKES.length - 1].aka = ["TS70", "Mini TS70 10/10", "Кайо TS70"];
 /* Заявка 04.12.2026: Avantis Hunter 125 (Hunter Lux 125) — детский квадроцикл 4T 125, электростартер (motosibir55.ru, руководство tibigun.ru) */
 B("Avantis", "Hunter 125", "Квадроцикл", [["ATV_154FMI", "4T 125, детский", { approx: true }]]);
 BIKES[BIKES.length - 1].aka = ["Hunter Lux 125", "Hunter-Lux New 125", "Hunter 8", "Авантис Хантер 125"];
+/* заявки 05.12: Motoland Wild 125 — 9814555.ru, zel-moto.ru: 1P54FMI 125 см³, 8 л.с., воздух, карбюратор */
+B("Motoland", "Wild 125", "Квадроцикл", [["ATV_154FMI", "4T 125, детский", { approx: true }]]);
+BIKES[BIKES.length - 1].aka = ["Wild 125 X", "ATV Wild 125", "Motoland Wild 125 ATV"];
 sortBikes();
