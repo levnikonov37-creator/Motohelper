@@ -14532,11 +14532,11 @@ function Home(props) {
   }, /*#__PURE__*/React.createElement("b", null, "Нет твоей модели?"), " Не согласен с мануалом?"), /*#__PURE__*/React.createElement("span", {
     className: "zb-go"
   }, "Напиши нам →")), /*#__PURE__*/React.createElement("a", {
-    className: "zbar pbar",
+    className: "zbar zpart",
     href: "/m/reklama/"
   }, /*#__PURE__*/React.createElement("span", {
     className: "zb-t"
-  }, /*#__PURE__*/React.createElement("b", null, "Ищем партнёра — магазин мотозапчастей."), " Каждый день здесь подбирают масло, свечи и запчасти под свой мотор"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("b", null, "Ищем партнёра — магазин мотозапчастей."), " Каждый день здесь подбирают масло, свечи и запчасти — ваш магазин будет на виду"), /*#__PURE__*/React.createElement("span", {
     className: "zb-go"
   }, "Стать партнёром →")), /*#__PURE__*/React.createElement("div", {
     className: "actions4 home-acts"
