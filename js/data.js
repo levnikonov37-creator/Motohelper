@@ -9187,6 +9187,16 @@ CL("KOSHINE_150", "KOSHINE_125", Object.assign({}, KOSH_SMALL, { code: "Koshine 
     if (aka && aka.length) BIKES[BIKES.length - 1].aka = aka;
   };
   // ↓ новые модели по заявкам — ниже этой строки
+  /* заявки 06.12: Kews K12 PR300 — rollingmoto.ru: ZS PR300 175FMN-2, 271 см³; Kews K27 YBS300 PRO — kmamoto.ru, kewsmotorcycle.com: 300 см³,
+     жидкостное, 30 л.с. (мотор YBS300, поколение PRO — как у K23 YBS300 PRO); Motoland CRF 300 (175FMM) — bvdshop.ru, amoto.by: двигатель 175FMM, 25 л.с. */
+  R("Kews", "K12 PR300", "Эндуро", [["PR300", "ZS PR300 175FMN-2", {}]], ["K12 PR 300", "K12-PR300", "Kews K12 PR300 21/18", "Кевс K12 PR300"]);
+  R("Kews", "K27 YBS300 PRO", "Эндуро", [["YBS300G2", "Loncin LX176MN (YBS300), жидкостное", { approx: true }]], ["K27 YBS300", "K27-YBS300", "Kews K27", "Кевс K27"]);
+  R("Motoland", "CRF 300", "Кросс-эндуро", [["175FMM", "Zongshen 175FMM", {}]], ["CRF300", "CRF 300 175FMM", "Мотолэнд CRF 300", "Мото Ленд CRF 300"]);
+  /* заявки 06.12: другие написания уже имеющихся моделей */
+  [["Kayo", "K1-L 150 MX", ["K1 150 L", "Kayo K1 150 L", "K1L 150"]], ["Kayo", "K1-L 150 Road", ["K1 150 L Road"]], ["Avantis", "A2 Lux 250", ["A2 250", "Avantis A2 250"]]].forEach(function (r) {
+    var b = BIKES.filter(function (x) { return x.brand === r[0] && x.name === r[1]; })[0];
+    if (b) b.aka = (b.aka || []).concat(r[2]);
+  });
   /* заявки 05.12: XGZ GTS-PR300 — xgzmoto.ru, globaldrive.ru: ZS 175FMN (PR300) 271 см³, 25 л.с. */
   R("XGZ", "GTS PR300", "Эндуро", [["PR300", null, {}]], ["GTS-PR300", "XGZ GTS-PR300"]);
   /* Racer RC-CRF125 Start Pitbike — drom.ru, market.yandex.ru: 124–125 см³, карбюратор; код мотора не указан (заявитель: ZS154FMI) */
