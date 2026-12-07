@@ -9187,6 +9187,13 @@ CL("KOSHINE_150", "KOSHINE_125", Object.assign({}, KOSH_SMALL, { code: "Koshine 
     if (aka && aka.length) BIKES[BIKES.length - 1].aka = aka;
   };
   // ↓ новые модели по заявкам — ниже этой строки
+  /* заявки 07.12: Hasky F6 300 GAS 21/18 — mototeka.su: ZS CB250-F (ZS172FMM), universalmotors.ru: 172FMM с поршнем 74 мм, 292 см³, 24 л.с., Nibbi */
+  R("Hasky", "F6 300 GAS", "Эндуро", [["172FMM-3A", "ZS CB250-F (ZS172FMM), 292 см³", { approx: true }]], ["F6 GAS 300", "F6 300 GS", "Husky F6", "Husky F6 300", "Хаски F6 300", "Hasky F6 GAS"]);
+  /* заявки 07.12: другие написания уже имеющихся моделей */
+  [["JHL", "Z1 CB300F", ["GHL Z1", "JHL Z1"]], ["Besuda", "008 NB300", ["008 300", "Besuda 008 300"]], ["Минск", "X250", ["Minsk X250", "Минск X 250"]]].forEach(function (r) {
+    var b = BIKES.filter(function (x) { return x.brand === r[0] && x.name === r[1]; })[0];
+    if (b) b.aka = (b.aka || []).concat(r[2]);
+  });
   /* заявки 06.12: Kews K12 PR300 — rollingmoto.ru: ZS PR300 175FMN-2, 271 см³; Kews K27 YBS300 PRO — kmamoto.ru, kewsmotorcycle.com: 300 см³,
      жидкостное, 30 л.с. (мотор YBS300, поколение PRO — как у K23 YBS300 PRO); Motoland CRF 300 (175FMM) — bvdshop.ru, amoto.by: двигатель 175FMM, 25 л.с. */
   R("Kews", "K12 PR300", "Эндуро", [["PR300", "ZS PR300 175FMN-2", {}]], ["K12 PR 300", "K12-PR300", "Kews K12 PR300 21/18", "Кевс K12 PR300"]);

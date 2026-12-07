@@ -141,7 +141,7 @@ PARTS.forEach((p) => {
 // Объём в названии модели должен совпадать с мотором: «Sportster 1200» не может стоять на моторе 883.
 // Не считаем: числа меньше 200 при моторе больше 600 (кубические дюймы «114», индексы «T120», «M-72», «AF35»)
 // и модели, где число — индекс, а не объём (список ниже).
-const CC_OK = new Set(["Hammer Wolf 075", "Урал М-67 / ИМЗ-8.103", "Promax Inferno 380", "Sharmax PowerMax 330", "ИЖ 49", "ИЖ 56", "Ковровец К-55 / К-58", "Минск М-103", "Минск М-104", "Минск М-105", "Минск М-106",
+const CC_OK = new Set(["Hammer Wolf 075", "Hasky F6 300 GAS", "Урал М-67 / ИМЗ-8.103", "Promax Inferno 380", "Sharmax PowerMax 330", "ИЖ 49", "ИЖ 56", "Ковровец К-55 / К-58", "Минск М-103", "Минск М-104", "Минск М-105", "Минск М-106",
   "Тула ТМЗ-5.951", "Тула ТМЗ-5.952", "BMW F 650 GS (двухцилиндровый)", "Honda Dio AF62", "Honda Dio AF68", "Honda Tact AF75", "MMZ 065", "Promax MX300 BigBore", "Promax MX350PR", "Hammer Wolf 67", "Hammer Wolf 072", "Promax Daikon PR330", "Sharmax Power Max 190 Miami", "Shorner R240", "ULAR BM300-B1", "Koshine XN105", "Sycmcc 66", "Sycmcc 86", "XGZ 172-3"]);
 const ccBad = [];
 BIKES.forEach((b) => {
