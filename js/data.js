@@ -9187,6 +9187,15 @@ CL("KOSHINE_150", "KOSHINE_125", Object.assign({}, KOSH_SMALL, { code: "Koshine 
     if (aka && aka.length) BIKES[BIKES.length - 1].aka = aka;
   };
   // ↓ новые модели по заявкам — ниже этой строки
+  /* заявки 08.12: ABM (X-Moto) GX 250 — master-tehno.ru: 4T, воздушное охлаждение, 225 см³, 16 л.с. (класс 166FMM, заявитель: «аналог 166»);
+     GX 250R — moto.abm-centre.ru: 4T, водяное охлаждение, балансирный вал, 250 см³, 5 передач (по обзорам — 170MM, копия Honda CBR250R) */
+  R("ABM", "GX 250", "Нейкед", [["166FMM", "4T 225 см³, воздушное", { approx: true }]], ["X-Moto GX 250", "XMOTO GX250", "ABM X-Moto GX250", "GX250", "АБМ GX 250"]);
+  R("ABM", "GX 250R", "Спорт", [["ZS_170MM", "4T 250, жидкостное, балансир", { approx: true }]], ["XMOTO GX250R", "X-Moto GX 250R", "GX250R", "GX 250 R", "АБМ GX 250R"]);
+  /* заявки 08.12: другие написания уже имеющихся моделей */
+  [["Darex", "Alga 300 S", ["Дарекс Алга", "Alga 300 Black Edition", "Darex Alga 300", "Darex Alga 300 Black Edition", "Алга 300"]]].forEach(function (r) {
+    var b = BIKES.filter(function (x) { return x.brand === r[0] && x.name === r[1]; })[0];
+    if (b) b.aka = (b.aka || []).concat(r[2]);
+  });
   /* доработка 08.12: Gryphon (Stels) Orion 125 / City — bikerwiki.ru, drive2.com: 4T, 120 см³, ~7 л.с.; мотор YX100-4 (153FMI) — каталоги запчастей motovelodom.ru, moto-sssr.ru */
   R("Gryphon", "Orion 125", "Мопед", [["FIXCN_153FMI", "YX100-4 (153FMI), 120 см³, ~7 л.с.", { approx: true }]], ["Orion 125 City", "Orion Gryphon", "Gryphon Orion", "Грифон Орион 125", "Stels Gryphon Orion 125"]);
   /* заявки 07.12: Hasky F6 300 GAS 21/18 — mototeka.su: ZS CB250-F (ZS172FMM), universalmotors.ru: 172FMM с поршнем 74 мм, 292 см³, 24 л.с., Nibbi */
@@ -11827,4 +11836,7 @@ BIKES[BIKES.length - 1].aka = ["Wild 125 X", "ATV Wild 125", "Motoland Wild 125 
    воздушное охлаждение, смесь 1:35, карбюратор К-36Г, 4 передачи (ru.wikipedia.org «Муравей (мотороллер)», moto-sssr.ru); мотор семейства Т-200/ТМЗ */
 B("Тула", "Муравей", "Скутер", [["RU_TMZ200", "2T 199 см³, грузовой", { approx: true }]]);
 BIKES[BIKES.length - 1].aka = ["Мотороллер Муравей", "Муравей ТГА-200", "ТГА-200", "Муравей-2М", "Тула Муравей"];
+/* заявки 08.12: Racer FreeLander PRO200 XTS — квадроцикл, вариатор; rutube.ru (Racer): 163QMK с балансирным валом, 200 см³; motonachinka.ru, steelracing.ru: 13 л.с., автомат */
+B("Racer", "FreeLander PRO200 XTS", "Квадроцикл", [["ATV_163QMK", "163QMK 200 см³, вариатор", { approx: true }]]);
+BIKES[BIKES.length - 1].aka = ["Freelander Pro 200", "Freelander 200 XTS", "Racer Freelander", "Рейсер Фрилендер 200"];
 sortBikes();

@@ -1900,6 +1900,7 @@ const BF_ALIAS = {
   "кайо": "kayo",
   "каё": "kayo",
   "авантис": "avantis",
+  "дарекс": "darex",
   "регулмото": "regulmoto",
   "рейсер": "racer",
   "ирбис": "irbis",
