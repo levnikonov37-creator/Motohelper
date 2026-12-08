@@ -9187,6 +9187,8 @@ CL("KOSHINE_150", "KOSHINE_125", Object.assign({}, KOSH_SMALL, { code: "Koshine 
     if (aka && aka.length) BIKES[BIKES.length - 1].aka = aka;
   };
   // ↓ новые модели по заявкам — ниже этой строки
+  /* доработка 08.12: Gryphon (Stels) Orion 125 / City — bikerwiki.ru, drive2.com: 4T, 120 см³, ~7 л.с.; мотор YX100-4 (153FMI) — каталоги запчастей motovelodom.ru, moto-sssr.ru */
+  R("Gryphon", "Orion 125", "Мопед", [["FIXCN_153FMI", "YX100-4 (153FMI), 120 см³, ~7 л.с.", { approx: true }]], ["Orion 125 City", "Orion Gryphon", "Gryphon Orion", "Грифон Орион 125", "Stels Gryphon Orion 125"]);
   /* заявки 07.12: Hasky F6 300 GAS 21/18 — mototeka.su: ZS CB250-F (ZS172FMM), universalmotors.ru: 172FMM с поршнем 74 мм, 292 см³, 24 л.с., Nibbi */
   R("Hasky", "F6 300 GAS", "Эндуро", [["172FMM-3A", "ZS CB250-F (ZS172FMM), 292 см³", { approx: true }]], ["F6 GAS 300", "F6 300 GS", "Husky F6", "Husky F6 300", "Хаски F6 300", "Hasky F6 GAS"]);
   /* заявки 07.12: другие написания уже имеющихся моделей */
