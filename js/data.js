@@ -9187,6 +9187,12 @@ CL("KOSHINE_150", "KOSHINE_125", Object.assign({}, KOSH_SMALL, { code: "Koshine 
     if (aka && aka.length) BIKES[BIKES.length - 1].aka = aka;
   };
   // ↓ новые модели по заявкам — ниже этой строки
+  /* доработка 09.12: «TE 300 Pro, мотор 172» — Regulmoto TE 300 PRO (4 клапана, масляное охлаждение, 6 передач): drom.ru — ZS175FMM-5 300 см³ 25 л.с.;
+     vk.ru (магазин) — Zongshen 175FMM с 6-ступ. КПП → это TE 300 (175FMM); версия на NB300 — отдельная модель TE PRO NB300 */
+  [["Regulmoto", "TE 300", ["TE 300 PRO", "TE300 PRO", "Regulmoto TE 300 PRO", "TE 300 4 valve oil", "Регулмото TE 300 PRO"]]].forEach(function (r) {
+    var b = BIKES.filter(function (x) { return x.brand === r[0] && x.name === r[1]; })[0];
+    if (b) b.aka = (b.aka || []).concat(r[2]);
+  });
   /* заявки 08.12: ABM (X-Moto) GX 250 — master-tehno.ru: 4T, воздушное охлаждение, 225 см³, 16 л.с. (класс 166FMM, заявитель: «аналог 166»);
      GX 250R — moto.abm-centre.ru: 4T, водяное охлаждение, балансирный вал, 250 см³, 5 передач (по обзорам — 170MM, копия Honda CBR250R) */
   R("ABM", "GX 250", "Нейкед", [["166FMM", "4T 225 см³, воздушное", { approx: true }]], ["X-Moto GX 250", "XMOTO GX250", "ABM X-Moto GX250", "GX250", "АБМ GX 250"]);
